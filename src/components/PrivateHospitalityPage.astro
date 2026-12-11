@@ -6,8 +6,10 @@ import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const copy = privateHospitality[lang];
-const subject = encodeURIComponent(copy.consultation);
-const consultationHref = `mailto:hospitality@woacocktails.com?subject=${subject}`;
+const consultationHref = 'https://tally.so/r/QoAezG';
+const embedHref = 'https://tally.so/embed/QoAezG';
+const closeLabel = lang === 'es' ? 'Cerrar formulario' : 'Close form';
+const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'Open form in a new tab';
 ---
 
 <Layout
@@ -23,7 +25,7 @@ const consultationHref = `mailto:hospitality@woacocktails.com?subject=${subject}
         <p class="eyebrow">{copy.promise}</p>
         <h1 id="private-title" class="display h-xl">{copy.title}</h1>
         <p class="private-lede">{copy.intro}</p>
-        <a class="btn btn-solid" href="#private-consultation">{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-solid" href={consultationHref} data-private-consultation>{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -47,12 +49,85 @@ const consultationHref = `mailto:hospitality@woacocktails.com?subject=${subject}
         </div>
         <div>
           <p>{copy.contactNote}</p>
-          <a class="btn btn-solid" href={consultationHref}>{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-solid" href={consultationHref} data-private-consultation>{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
+    <dialog id="private-consultation-form" class="consultation-dialog" aria-labelledby="consultation-form-title">
+      <div class="consultation-dialog-bar">
+        <h2 id="consultation-form-title">{copy.consultation}</h2>
+        <button type="button" data-consultation-close aria-label={closeLabel} autofocus>×</button>
+        <a href={consultationHref} target="_blank" rel="noopener noreferrer">{openInNewTab}</a>
+      </div>
+      <template data-consultation-frame>
+        <iframe src={embedHref} title={copy.consultation} referrerpolicy="no-referrer"></iframe>
+      </template>
+    </dialog>
   </main>
 </Layout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#private-consultation-form');
+  const template = dialog?.querySelector<HTMLTemplateElement>('[data-consultation-frame]');
+  const close = dialog?.querySelector<HTMLButtonElement>('[data-consultation-close]');
+
+  if (dialog && template && close && typeof dialog.showModal === 'function') {
+    let frame: HTMLIFrameElement | null = null;
+    let trigger: HTMLAnchorElement | null = null;
+    let submitted = false;
+
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-private-consultation]')) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', dialog.id);
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const iframe = template.content.querySelector('iframe')?.cloneNode() as HTMLIFrameElement | undefined;
+        if (!iframe || dialog.open) return;
+
+        dialog.showModal();
+        event.preventDefault();
+        trigger = link;
+        submitted = false;
+        frame = iframe;
+        dialog.append(iframe);
+      });
+    }
+
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      frame?.remove();
+      frame = null;
+      trigger?.focus();
+      trigger = null;
+    });
+
+    window.addEventListener('message', (event) => {
+      if (!frame || !dialog.open || submitted || event.origin !== 'https://tally.so' || event.source !== frame.contentWindow) return;
+
+      let message: unknown = event.data;
+      if (typeof message === 'string') {
+        try {
+          message = JSON.parse(message);
+        } catch {
+          return;
+        }
+      }
+
+      if (!message || typeof message !== 'object' || !('event' in message) || message.event !== 'Tally.FormSubmitted') return;
+      submitted = true;
+      try {
+        if (localStorage.getItem('woa-cookie-consent') === 'rejected') return;
+      } catch {
+        // The form continues to work when browser storage is unavailable.
+        return;
+      }
+
+      // Send only a fixed event name. The Tally payload can contain form answers.
+      const analytics = window as Window & { dataLayer?: Array<{ event: string }> };
+      (analytics.dataLayer ??= []).push({ event: 'woa_private_consultation_submit' });
+    });
+  }
+</script>
 
 <style>
   .private-page h1, .private-page h2, .private-page h3 { margin: 0; }
@@ -83,6 +158,38 @@ const consultationHref = `mailto:hospitality@woacocktails.com?subject=${subject}
   .private-consultation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
   .private-consultation p { margin: 14px 0 0; max-width: 56ch; }
   .private-consultation .btn { margin-top: 20px; }
+  .consultation-dialog {
+    width: min(680px, calc(100% - 24px));
+    height: min(760px, calc(100dvh - 24px));
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--fg);
+  }
+  .consultation-dialog[open] { display: flex; flex-direction: column; }
+  .consultation-dialog::backdrop { background: rgb(11 9 7 / 80%); }
+  .consultation-dialog-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 10px 16px 12px;
+  }
+  .consultation-dialog h2 { font-size: 16px; }
+  .consultation-dialog-bar a { width: fit-content; color: var(--fg); font-size: 13px; text-decoration: underline; }
+  .consultation-dialog-bar button {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--line-strong);
+    font-size: 23px;
+    cursor: pointer;
+  }
+  .consultation-dialog iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: white; }
   @media (max-width: 720px) {
     .private-services-grid, .private-consultation-grid { grid-template-columns: 1fr; }
   }

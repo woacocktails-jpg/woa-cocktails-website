@@ -26,7 +26,7 @@ export const privateHospitality = {
     confidentialityHeading: 'Confidentiality protocols',
     confidentiality: 'We coordinate any required NDA before sensitive planning begins. Event details are shared only with authorized personnel who need them for service. We brief the assigned team on access, photography and communications before arrival. We keep client identities, venues and event details out of our public portfolio and marketing.',
     consultation: 'Request a private consultation',
-    contactNote: 'Email your preferred contact method and a convenient time to speak. Save names, addresses and event details for the private consultation.',
+    contactNote: 'Use the form to request a private consultation. Save sensitive names, addresses and event details for the conversation.',
   },
   es: {
     title: 'Hospitalidad privada y VIP',
@@ -53,6 +53,6 @@ export const privateHospitality = {
     confidentialityHeading: 'Protocolos de confidencialidad',
     confidentiality: 'Coordinamos los acuerdos de confidencialidad (NDA) necesarios antes de intercambiar información sensible. Los detalles del evento se comparten únicamente con el personal autorizado que los necesita para prestar el servicio. Antes de llegar, el equipo recibe instrucciones sobre accesos, fotografías y comunicaciones. Las identidades, los lugares y los detalles de estos eventos quedan fuera del portafolio público y del material promocional.',
     consultation: 'Solicite una consulta privada',
-    contactNote: 'Indique por correo cómo prefiere que nos comuniquemos con usted y en qué horario. Reserve los nombres, las direcciones y los detalles del evento para la consulta privada.',
+    contactNote: 'Use el formulario para solicitar una consulta privada. Reserve los nombres, las direcciones y los detalles confidenciales del evento para la conversación.',
   },
 } as const;
