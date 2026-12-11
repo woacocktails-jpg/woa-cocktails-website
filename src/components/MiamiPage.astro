@@ -16,13 +16,14 @@ import photo4 from '../assets/img/miami/mojito.webp';
 import photo5 from '../assets/img/miami/coconut.webp';
 import photo6 from '../assets/img/miami/coconut-service.webp';
 import photo7 from '../assets/img/miami/outdoor-event.webp';
-import photo8 from '../assets/img/miami/custom-cocktail.webp';
-import photo9 from '../assets/img/miami/mint-cocktail.webp';
-import photo10 from '../assets/img/miami/cocktail-menu.webp';
-import photo11 from '../assets/img/miami/wine-service.webp';
 import photo12 from '../assets/img/miami/flow-event.webp';
 import photo13 from '../assets/img/miami/drink-service.webp';
 import champagneService from '../assets/img/refresh/miami-staffing.webp';
+import highball from '../assets/img/refresh/bar-consulting-hero.webp';
+import orangeCocktail from '../assets/img/refresh/brand-experiences-hero.webp';
+import cocktailPair from '../assets/img/refresh/home-hero.webp';
+import rooftopService from '../assets/img/miami-sunset.jpg';
+import whiteAndGoldBar from '../assets/img/refresh/full-service-mobile-bar.webp';
 
 const { lang } = Astro.props as { lang: Lang };
 const spanish = lang === 'es';
@@ -45,13 +46,34 @@ const services = [
     detail: spanish ? 'Mojitos preparados al momento con menta fresca y opciones sin alcohol.' : 'Fresh mint mojitos made to order, with zero-proof options.' },
 ];
 const gallery = [
-  { title: spanish ? 'Invitados y eventos al aire libre' : 'Guests & Outdoor Events', photos: [{ image: photo5, alt: spanish ? 'Mujer con un cóctel en un coco con el logotipo de WOA' : 'Woman holding a coconut cocktail with the WOA logo visible' }, { image: photo6, alt: spanish ? 'Invitados recibiendo un cóctel servido en un coco' : 'Guests receiving a drink served in a coconut' }, { image: photo7, alt: spanish ? 'Invitados celebrando al aire libre' : 'Guests celebrating outdoors' }] },
-  { title: spanish ? 'Cócteles y detalles de barra' : 'Cocktails & Bar Details', photos: [{ image: photo8, alt: spanish ? 'Cóctel y menú de Ligne Roset' : 'Custom cocktail and menu for Ligne Roset' }, { image: photo9, alt: spanish ? 'Cóctel con menta junto a un menú' : 'Mint-garnished drink beside a menu' }, { image: photo10, alt: spanish ? 'Cócteles de colores en la barra' : 'Colorful cocktails lined up on the bar' }] },
-  { title: spanish ? 'Servicio y activaciones' : 'Event Service & Activations', photos: [{ image: photo11, alt: spanish ? 'Bartender en una estación de vinos al aire libre' : 'Bartender beside an outdoor wine station' }, { image: photo12, alt: spanish ? 'Invitada con un cóctel sin alcohol de color rosa' : 'Guest holding a pink mocktail' }, { image: photo13, alt: spanish ? 'Bartender sirviendo una bebida verde' : 'Bartender serving a green drink' }] },
+  {
+    title: spanish ? 'Invitados y eventos al aire libre' : 'Guests & Outdoor Events',
+    photos: [
+      { image: photo5, alt: spanish ? 'Invitada con un cóctel servido en un coco con el logotipo de WOA' : 'Guest holding a coconut cocktail branded with the WOA logo' },
+      { image: photo12, alt: spanish ? 'Invitada vestida de rosa con un cóctel en una recepción al aire libre' : 'Guest in pink holding a cocktail at an outdoor reception' },
+      { image: photo7, alt: spanish ? 'Invitados celebrando al aire libre con bebidas en la mano' : 'Guests celebrating outdoors with drinks in hand' },
+    ],
+  },
+  {
+    title: spanish ? 'Cócteles y detalles de barra' : 'Cocktails & Bar Details',
+    photos: [
+      { image: highball, alt: refreshPhotoAlt('bar-consulting-hero', '', lang), position: 'center 72%' },
+      { image: orangeCocktail, alt: refreshPhotoAlt('brand-experiences-hero', '', lang), position: 'center 69%' },
+      { image: cocktailPair, alt: spanish ? 'Dos cócteles sobre una barra de piedra oscura, uno con menta fresca y otro de color rojo rubí' : 'Two cocktails on a dark stone bar, one garnished with fresh mint and the other ruby red', position: '43% center' },
+    ],
+  },
+  {
+    title: spanish ? 'Servicio y activaciones' : 'Event Service & Activations',
+    photos: [
+      { image: rooftopService, alt: spanish ? 'Bartenders atendiendo a invitados en una barra al aire libre al atardecer' : 'Bartenders serving guests at an outdoor bar at sunset', position: 'center 58%' },
+      { image: photo6, alt: spanish ? 'Invitados recibiendo un cóctel servido en un coco' : 'Guests receiving a drink served in a coconut' },
+      { image: photo13, alt: spanish ? 'Bartender sirviendo una bebida verde' : 'Bartender serving a green drink' },
+    ],
+  },
   {
     title: spanish ? 'Barras y servicio de recepción' : 'Bar Setups & Reception Service',
     photos: [
-      { image: photo0, alt: spanish ? 'Una barra blanca de WOA preparada con botellas, copas y flores' : 'White WOA mobile bar stocked with bottles, glassware, and flowers' },
+      { image: whiteAndGoldBar, alt: refreshPhotoAlt('full-service-mobile-bar', '', lang) },
       { image: champagneService, alt: spanish ? 'Un bartender sirve vino espumoso en una copa flauta' : 'A bartender pours sparkling wine into a flute', position: 'center 24%' },
       { image: photo2, alt: spanish ? 'Tres profesionales de hospitalidad junto a una barra móvil en un interior color crema' : 'Three hospitality staff beside a mobile bar in a cream-colored interior' },
     ],
