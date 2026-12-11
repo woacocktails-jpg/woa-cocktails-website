@@ -1,4 +1,5 @@
 ---
+import { refreshPhoto, refreshPhotoAlt } from '../data/refresh-photos';
 import { replyTime } from '../i18n/house';
 import Layout from '../layouts/Layout.astro';
 import Pic from '../components/Pic.astro';
@@ -24,12 +25,12 @@ const BX_POINTS = [
 
 // ── CHAPTER 02 — CONSULTING ──────────────────────────────────────────
 const BX_SCOPE = [
-  { n: '01', title: 'Bar design, aesthetic & logistical', desc: 'We design the bar itself, look, layout and workflow. Where the coolers, shelving and stations go, sized and measured to your seat count and floor plan. We design and spec it; your builder builds it.' },
-  { n: '02', title: 'Menu & cocktail development', desc: 'A signature list built to your concept and your margins: costed, speced, and designed to lead the room.' },
-  { n: '03', title: 'Staff training', desc: 'Technique, speed and hospitality standards. We train your team to run the bar to a WOA standard.' },
-  { n: '04', title: 'Opening support', desc: "Pre-launch buildout, par levels, ordering and soft-open coverage. We're on the floor when it counts." },
-  { n: '05', title: 'Beverage direction', desc: 'Spirit selection, supplier relationships and seasonal refreshes that keep the program current.' },
-  { n: '06', title: 'Operations & costing', desc: "Pour costs, spec sheets and SOPs that hold the standard long after we've left the building." },
+  { n: '01', title: 'Beverage development', desc: 'Develop signature cocktails, zero-proof options and seasonal menus around your concept. We document recipes, prep and presentation so the team can execute consistently.' },
+  { n: '02', title: 'Bar design & workflow', desc: 'Plan station layout, refrigeration, shelving and equipment around your floor plan, seat count and service volume. We provide measurements and specifications for your contractor.' },
+  { n: '03', title: 'Staff training', desc: 'Train bartenders and barbacks on technique, setup, service and hospitality standards. Give managers recipe sheets and service procedures they can use to train new hires.' },
+  { n: '04', title: 'Opening support', desc: 'Set opening inventory and order quantities, coordinate supplier setup and run service rehearsals. We can support the team on site during the soft opening.' },
+  { n: '05', title: 'Operational strategy', desc: 'Build prep lists, inventory routines and staffing plans around your service volume. Define responsibilities for ordering, shift handoffs and quality checks.' },
+  { n: '06', title: 'Costing & profitability', desc: 'Cost each recipe, set menu prices against target margins and review sales mix, waste and inventory variance to identify where the program can improve profitability.' },
 ];
 
 const BX_FORMATS = [
@@ -69,7 +70,7 @@ const BX_FAQ = [
 
 <Layout
   title="Brand & Hospitality Experiences, WOA Cocktails · Bar Takeovers & Consulting"
-  description="WOA's bar takeovers and bar consulting: a one-night takeover of your bar with a custom menu and full crew, or the design, menu and training behind a brand-new bar program. NYC & Miami."
+  description="WOA Cocktails offers bar consulting in New York and Miami: beverage development, bar design, training, opening support and profitable bar operations."
   styles={['woa-service.css', 'woa-svc-brand.css']}
 >
   <main class="svc-page bx-page">
@@ -78,7 +79,7 @@ const BX_FAQ = [
       <div class="bx-hero-split">
         <a class="bx-panel" href="#takeover" aria-label="Explore bar takeovers">
           <div class="bx-panel-bg">
-            <Pic src={bxTakeoverCrew} alt="The WOA crew in custom shirts behind a venue's bar during a takeover" kind="half" priority />
+            <Pic src={refreshPhoto('brand-experiences-hero', bxTakeoverCrew)} alt={refreshPhotoAlt('brand-experiences-hero', '', 'en')} kind="half" priority />
           </div>
           <div class="bx-panel-body">
             <span class="bx-panel-num">01</span>
@@ -94,15 +95,14 @@ const BX_FAQ = [
 
         <a class="bx-panel" href="#consulting" aria-label="Explore bar consulting">
           <div class="bx-panel-bg">
-            <Pic src={bxConsultEmma2} alt="WOA founders at a restaurant bar program they designed" kind="half" />
+            <Pic src={refreshPhoto('bar-consulting-hero', bxConsultEmma2)} alt={refreshPhotoAlt('bar-consulting-hero', '', 'en')} kind="half" />
           </div>
           <div class="bx-panel-body">
             <span class="bx-panel-num">02</span>
             <span class="bx-panel-kicker">Openings · Bar programs</span>
             <h2 class="bx-panel-title">Bar <span class="it">Consulting</span></h2>
             <p class="bx-panel-line">
-              We design, build and train the bar program behind a restaurant,
-              from concept to open doors.
+              We develop your beverage program, design the bar and train your team for service.
             </p>
             <span class="bx-panel-go">Explore consulting <span class="ar">→</span></span>
           </div>
@@ -243,21 +243,21 @@ const BX_FAQ = [
 
         <div class="bx-lead rev">
           <figure class="bx-lead-photo">
-            <Pic src={bxConsultKoncon} alt="A WOA-designed restaurant bar program in service. Koncon Quemao" kind="half" />
-            <figcaption>Bar program · designed</figcaption>
+            <Pic src={refreshPhoto('bar-consulting', bxConsultKoncon)} alt={refreshPhotoAlt('bar-consulting', "The WOA-designed bar in service at Koncon Quemao", 'en')} kind="half" />
+            <figcaption>Beverage development · cocktail finishing</figcaption>
           </figure>
           <div class="bx-lead-copy">
             <p class="bx-lede">
-              Opening a bar, or fixing one? We build the <span class="it">program</span> behind it.
+              Bar consulting for <span class="it">openings</span> and established venues.
             </p>
             <p>
-              We partner with restaurants, hotels and venues to design, or elevate,
-              their bar from the ground up: the room, the menu, the workflow, the people.
+              WOA works with restaurants, hotels and hospitality operators to develop beverage
+              programs, design service-ready bars and train the teams that run them.
             </p>
             <p>
-              From a single menu refresh to a full pre-opening program, WOA brings the
-              same standard we hold at our own events into <b>your house</b>, and trains
-              your team to keep it there long after we leave.
+              From a seasonal menu refresh to a full opening, we turn the concept into a
+              costed menu, a practical workflow and clear operating standards your team can
+              use from the first service.
             </p>
           </div>
         </div>
@@ -287,6 +287,7 @@ const BX_FAQ = [
             </article>
           ))}
         </div>
+        <a class="btn btn-solid bx-consult-cta" href="/contact#inquiry-form">Discuss your bar program</a>
       </div>
     </section>
 

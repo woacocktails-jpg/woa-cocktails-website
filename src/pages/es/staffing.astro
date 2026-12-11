@@ -1,4 +1,6 @@
 ---
+import PrivateHospitalityLink from '../../components/PrivateHospitalityLink.astro';
+import { refreshPhoto } from '../../data/refresh-photos';
 import { replyTime } from '../../i18n/house';
 import Layout from '../../layouts/Layout.astro';
 import Pic from '../../components/Pic.astro';
@@ -287,7 +289,7 @@ const ST_FAQ = [
     {/* ── CTA + prev/next ── */}
     <section class="svp-cta">
       <div class="svp-cta-bg">
-        <Pic src={galRooftopTeam} alt="" kind="bg" aria-hidden="true" />
+        <Pic src={refreshPhoto('bartending-staffing', galRooftopTeam)} alt="" kind="bg" aria-hidden="true" />
       </div>
       <div class="wrap">
         <span class="eyebrow">Solicite</span>
@@ -301,6 +303,7 @@ const ST_FAQ = [
           <a href="/es/contact#inquiry-form" class="btn btn-solid">Solicite una cotización</a>
           <a href="/es/contact" class="btn btn-ghost">Todas las formas de contactarnos</a>
         </div>
+        <p><PrivateHospitalityLink lang="es" /></p>
       </div>
     </section>
     <nav class="svp-nav" aria-label="Otros servicios">

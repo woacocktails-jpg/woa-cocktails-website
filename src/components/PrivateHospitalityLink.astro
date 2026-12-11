@@ -1,0 +1,15 @@
+---
+import { privateHospitality, privateHospitalityPath } from '../i18n/private-hospitality';
+import type { Lang } from '../i18n/ui';
+import { localizePath } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  label?: string;
+}
+
+const { lang, label = privateHospitality[lang].explore } = Astro.props;
+---
+<a class="link-arrow" href={localizePath(privateHospitalityPath, lang)}>
+  {label} <span aria-hidden="true">→</span>
+</a>

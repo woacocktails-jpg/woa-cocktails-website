@@ -1,4 +1,5 @@
 ---
+import { refreshPhoto, refreshPhotoAlt } from '../data/refresh-photos';
 import { replyTime } from '../i18n/house';
 import Layout from '../layouts/Layout.astro';
 import Pic from '../components/Pic.astro';
@@ -86,7 +87,7 @@ const C_FAQ = [
           <PriceTag service="classes" lang="en" />
         </div>
         <figure class="c-hero-photo">
-          <Pic src={classHero} alt="A WOA mixologist leading a hands-on cocktail class" kind="half" priority />
+          <Pic src={refreshPhoto('mixology-classes', classHero)} alt={refreshPhotoAlt('mixology-classes', "A WOA mixologist leading a hands-on cocktail class", 'en')} kind="half" priority />
           <span class="c-hero-tape">CLASS · IN SESSION</span>
         </figure>
       </div>

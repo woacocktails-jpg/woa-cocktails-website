@@ -2,6 +2,8 @@
 // Page body copy is translated inline in each src/pages/**/*.astro file.
 // Latin-American Spanish. CTAs use "usted" formality; neutral elsewhere.
 
+import { privateHospitality, privateHospitalityPath } from './private-hospitality';
+
 export const languages = { en: 'English', es: 'Español' } as const;
 export const defaultLang = 'en';
 export type Lang = 'en' | 'es';
@@ -13,6 +15,7 @@ export const services = [
   { num: '03', path: '/staffing', en: 'Bartending & Hospitality Staffing', es: 'Personal de bar y hospitalidad' },
   { num: '04', path: '/classes', en: 'Mixology Private Classes', es: 'Clases privadas de coctelería' },
   { num: '05', path: '/bar-rentals', en: 'Bar Rentals', es: 'Renta de barras' },
+  { num: '06', path: privateHospitalityPath, en: privateHospitality.en.title, es: privateHospitality.es.title },
 ] as const;
 
 export const ui = {

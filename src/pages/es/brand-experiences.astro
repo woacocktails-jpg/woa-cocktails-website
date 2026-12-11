@@ -1,4 +1,5 @@
 ---
+import { refreshPhoto, refreshPhotoAlt } from '../../data/refresh-photos';
 import { replyTime } from '../../i18n/house';
 import Layout from '../../layouts/Layout.astro';
 import Pic from '../../components/Pic.astro';
@@ -24,12 +25,12 @@ const BX_POINTS = [
 
 // ── CHAPTER 02 — CONSULTING ──────────────────────────────────────────
 const BX_SCOPE = [
-  { n: '01', title: 'Diseño de barra: estético y logístico', desc: 'Diseñamos la barra en sí: su aspecto, distribución y flujo de trabajo. Dónde van los refrigeradores, la estantería y las estaciones, dimensionados y medidos según tu aforo y tu plano. Nosotros la diseñamos y especificamos; tu constructor la construye.' },
-  { n: '02', title: 'Desarrollo de carta y cócteles', desc: 'Una carta de autor creada según tu concepto y tus márgenes: costeada, especificada y diseñada para destacar en el salón.' },
-  { n: '03', title: 'Capacitación del personal', desc: 'Técnica, velocidad y estándares de hospitalidad. Entrenamos a tu equipo para manejar la barra al estándar WOA.' },
-  { n: '04', title: 'Apoyo en la apertura', desc: 'Montaje previo al lanzamiento, niveles de par, pedidos y cobertura del soft opening. Estamos en el piso cuando más importa.' },
-  { n: '05', title: 'Dirección de bebidas', desc: 'Selección de destilados, relaciones con proveedores y renovaciones de temporada que mantienen el programa vigente.' },
-  { n: '06', title: 'Operaciones y costeo', desc: 'Costos de pour, hojas de especificaciones y procedimientos (SOP) que mantienen el estándar mucho después de que nos hayamos ido.' },
+  { n: '01', title: 'Desarrollo de bebidas', desc: 'Creamos cócteles de autor, opciones sin alcohol y cartas de temporada acordes con el concepto. Documentamos las recetas, la preparación y la presentación para mantener la consistencia del servicio.' },
+  { n: '02', title: 'Diseño de barra y flujo de trabajo', desc: 'Planificamos estaciones, refrigeración, estanterías y equipo según el plano, el aforo y el volumen de servicio. Entregamos medidas y especificaciones al contratista.' },
+  { n: '03', title: 'Capacitación del personal', desc: 'Capacitamos a bartenders y asistentes de barra en técnica, montaje, servicio y hospitalidad. Los responsables reciben fichas de recetas y procedimientos para formar a nuevas incorporaciones.' },
+  { n: '04', title: 'Apoyo en la apertura', desc: 'Definimos el inventario inicial y las cantidades de pedido, coordinamos con proveedores y ensayamos el servicio. Podemos acompañar al equipo en el local durante la preapertura.' },
+  { n: '05', title: 'Estrategia operativa', desc: 'Preparamos listas de producción, rutinas de inventario y planes de personal según el volumen de servicio. Definimos responsabilidades para pedidos, cambios de turno y controles de calidad.' },
+  { n: '06', title: 'Costeo y rentabilidad', desc: 'Calculamos el costo de cada receta, fijamos precios según los márgenes objetivo y revisamos las ventas por producto, las mermas y las diferencias de inventario para detectar oportunidades de mejorar la rentabilidad.' },
 ];
 
 const BX_FORMATS = [
@@ -70,7 +71,7 @@ const BX_FAQ = [
 <Layout
   lang="es"
   title="Experiencias de Marca y Hospitalidad, WOA Cocktails · Tomas de Bar y Consultoría"
-  description="Las tomas de bar y la consultoría de barra de WOA: una toma de tu bar por una noche con carta a la medida y equipo completo, o el diseño, la carta y la capacitación detrás de un programa de barra nuevo. Nueva York y Miami."
+  description="Consultoría de barra de WOA Cocktails en Nueva York y Miami para desarrollar bebidas, diseñar barras, capacitar equipos y mejorar la rentabilidad."
   styles={['woa-service.css', 'woa-svc-brand.css']}
 >
   <main class="svc-page bx-page">
@@ -79,7 +80,7 @@ const BX_FAQ = [
       <div class="bx-hero-split">
         <a class="bx-panel" href="#takeover" aria-label="Explorar tomas de bar">
           <div class="bx-panel-bg">
-            <Pic src={bxTakeoverCrew} alt="El equipo de WOA con camisas personalizadas detrás de la barra de un local durante una toma de bar" kind="half" priority />
+            <Pic src={refreshPhoto('brand-experiences-hero', bxTakeoverCrew)} alt={refreshPhotoAlt('brand-experiences-hero', '', 'es')} kind="half" priority />
           </div>
           <div class="bx-panel-body">
             <span class="bx-panel-num">01</span>
@@ -95,15 +96,15 @@ const BX_FAQ = [
 
         <a class="bx-panel" href="#consulting" aria-label="Explorar consultoría de barra">
           <div class="bx-panel-bg">
-            <Pic src={bxConsultEmma2} alt="Los fundadores de WOA en un programa de barra de restaurante que diseñaron" kind="half" />
+            <Pic src={refreshPhoto('bar-consulting-hero', bxConsultEmma2)} alt={refreshPhotoAlt('bar-consulting-hero', '', 'es')} kind="half" />
           </div>
           <div class="bx-panel-body">
             <span class="bx-panel-num">02</span>
             <span class="bx-panel-kicker">Aperturas · Programas de barra</span>
             <h2 class="bx-panel-title">Consultoría de <span class="it">Barra</span></h2>
             <p class="bx-panel-line">
-              Diseñamos, construimos y capacitamos el programa de barra detrás de un
-              restaurante, del concepto a las puertas abiertas.
+              Desarrollamos el programa de bebidas, diseñamos la barra y capacitamos
+              al equipo para el servicio.
             </p>
             <span class="bx-panel-go">Explorar consultoría <span class="ar">→</span></span>
           </div>
@@ -246,21 +247,21 @@ const BX_FAQ = [
 
         <div class="bx-lead rev">
           <figure class="bx-lead-photo">
-            <Pic src={bxConsultKoncon} alt="Un programa de barra de restaurante diseñado por WOA en servicio. Koncon Quemao" kind="half" />
-            <figcaption>Programa de barra · diseñado</figcaption>
+            <Pic src={refreshPhoto('bar-consulting', bxConsultKoncon)} alt={refreshPhotoAlt('bar-consulting', "La barra diseñada por WOA en pleno servicio en Koncon Quemao", 'es')} kind="half" />
+            <figcaption>Desarrollo de bebidas · acabado del cóctel</figcaption>
           </figure>
           <div class="bx-lead-copy">
             <p class="bx-lede">
-              ¿Abriendo una barra, o arreglando una? Construimos el <span class="it">programa</span> detrás de ella.
+              Consultoría de barra para <span class="it">aperturas</span> y locales en funcionamiento.
             </p>
             <p>
-              Nos asociamos con restaurantes, hoteles y locales para diseñar, o elevar,
-              su barra desde cero: el salón, la carta, el flujo de trabajo, la gente.
+              WOA trabaja con restaurantes, hoteles y operadores de hospitalidad para desarrollar
+              programas de bebidas, diseñar barras funcionales y capacitar a sus equipos.
             </p>
             <p>
-              Desde una sola renovación de carta hasta un programa completo previo a la
-              apertura, WOA lleva el mismo estándar que mantenemos en nuestros propios eventos
-              a <b>tu casa</b>, y entrena a tu equipo para mantenerlo ahí mucho después de irnos.
+              Desde una renovación de temporada hasta una apertura completa, convertimos el
+              concepto en una carta con costos definidos, un flujo de trabajo práctico y
+              estándares operativos que el equipo puede aplicar desde el primer servicio.
             </p>
           </div>
         </div>
@@ -290,6 +291,7 @@ const BX_FAQ = [
             </article>
           ))}
         </div>
+        <a class="btn btn-solid bx-consult-cta" href="/es/contact#inquiry-form">Hablemos sobre su programa de barra</a>
       </div>
     </section>
 

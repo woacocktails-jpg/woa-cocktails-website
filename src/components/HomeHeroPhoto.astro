@@ -1,0 +1,21 @@
+---
+import { getImage } from 'astro:assets';
+import heroBridge from '../assets/img/hero-bridge.jpg';
+import mobileHero from '../assets/img/refresh/home-hero-mobile.webp';
+import { refreshPhoto, refreshPhotoAlt } from '../data/refresh-photos';
+import type { Lang } from '../i18n/ui';
+import Pic from './Pic.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const mobile = await getImage({
+  src: mobileHero,
+  width: mobileHero.width,
+  widths: [400, 640, mobileHero.width],
+  format: 'webp',
+});
+---
+<picture>
+  <source media="(max-width: 600px)" sizes="100vw" srcset={mobile.srcSet.attribute} />
+  <Pic class="refresh-home-hero" src={refreshPhoto('home-hero', heroBridge)} alt={refreshPhotoAlt('home-hero', '', lang)} kind="hero" priority />
+</picture>

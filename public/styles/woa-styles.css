@@ -92,6 +92,9 @@ section{position:relative}
 .btn-solid{background:var(--crimson);color:#fff;border-color:var(--crimson)}
 .btn-solid:hover{background:var(--crimson-deep);border-color:var(--crimson-deep)}
 
+.btn-hero-outline{color:#fff}
+.btn-hero-outline:focus-visible{background:var(--crimson);color:#fff}
+
 .btn-ghost{border-color:var(--line-strong);color:var(--fg-dim)}
 .btn-ghost:hover{background:transparent;color:var(--fg);border-color:var(--fg)}
 
@@ -118,6 +121,7 @@ section{position:relative}
   -webkit-backdrop-filter:blur(22px) saturate(160%);
   border-bottom-color:var(--line);
 }
+.nav.nav-solid{background:rgba(11,9,7,0.96);border-bottom-color:var(--line)}
 @media (max-width:720px){.nav{padding:14px 24px}}
 
 .logo{
@@ -213,7 +217,9 @@ section{position:relative}
 .nav-svc.open .nav-svc-menu{
   opacity:1;visibility:visible;pointer-events:auto;
   transform:translate(-50%, 0);
+  transition:opacity .3s ease, transform .3s ease;
 }
+.nav-solid .nav-svc-menu{background:var(--bg)}
 /* hover bridge so cursor moving toward menu doesn't dismiss */
 .nav-svc-menu::before{
   content:"";position:absolute;top:-22px;left:0;right:0;height:22px;
@@ -395,9 +401,15 @@ section{position:relative}
 .hero{position:relative;min-height:100vh;overflow:hidden;background:#000}
 .hero-bg{position:absolute;inset:0;z-index:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-bg picture{display:block;height:100%}
+.hero-bg .refresh-home-hero{object-position:center 58%}
+@media (601px <= width <= 980px){.hero-bg .refresh-home-hero{object-position:64% center}}
+@media (max-width:600px){.hero-bg .refresh-home-hero{object-position:center}}
+#svc-classes .svc-thumb img{object-position:center 25%}
 .hero-bg::after{
   content:"";position:absolute;inset:0;
   background:
+    linear-gradient(rgba(11,9,7,0.16), rgba(11,9,7,0.16)),
     linear-gradient(180deg, rgba(11,9,7,0.55) 0%, rgba(11,9,7,0.18) 30%, rgba(11,9,7,0.55) 70%, rgba(11,9,7,0.96) 100%),
     linear-gradient(90deg, rgba(11,9,7,0.6) 0%, rgba(11,9,7,0.15) 55%, rgba(11,9,7,0) 100%);
 }
@@ -417,6 +429,10 @@ section{position:relative}
 .hero-rule{display:inline-block;width:64px;height:1px;background:var(--crimson);margin-bottom:24px}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
 .hero-aside{align-self:end;color:var(--fg-dim);font-size:13px;line-height:1.65;max-width:34ch}
+.hero-lede{margin:0;color:var(--fg);font-size:1.1em}
+.hero-private{border-top:1px solid var(--line-strong);margin-top:22px;padding-top:16px}
+.hero-private h2{margin:0}
+.hero-private .eyebrow{margin:8px 0 10px;color:var(--fg)}
 .hero-aside .stat-row{display:flex;gap:32px;margin-top:24px;flex-wrap:wrap}
 .hero-aside .stat{}
 .hero-aside .stat b{display:block;font-family:var(--display);font-size:56px;font-weight:300;color:var(--fg);letter-spacing:-0.02em;line-height:1}
@@ -878,14 +894,12 @@ html,body{overflow-x:hidden}
   .price-tag-link{margin-left:0;width:100%}
 }
 
-/* Four-up services rail (home). Added Oct 2026 when bar rentals became a core
-   service line: 2x2 on desktop so the cards keep their editorial scale, four
-   across only on very wide screens. */
-.svc.cols-4{grid-template-columns:repeat(2,1fr)}
-.svc.cols-4 .svc-card:nth-child(2n){border-right:none}
-@media (min-width:1500px){
-  .svc.cols-4{grid-template-columns:repeat(4,1fr)}
-  .svc.cols-4 .svc-card:nth-child(2n){border-right:1px solid var(--line)}
-  .svc.cols-4 .svc-card:last-child{border-right:none}
+/* The five homepage cards fill one row on wide screens and two at mid widths. */
+.svc.cols-5{grid-template-columns:1fr}
+@media (921px <= width < 1500px){
+  .svc.cols-5{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .svc.cols-5 .svc-card{grid-column:span 2}
+  .svc.cols-5 .svc-card:nth-child(n+4){grid-column:span 3}
+  .svc.cols-5 .svc-card:nth-child(3){border-right:none}
 }
-@media (max-width:920px){.svc.cols-4{grid-template-columns:1fr}}
+@media (min-width:1500px){.svc.cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}

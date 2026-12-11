@@ -1,7 +1,10 @@
 ---
+import { refreshPhoto, refreshPhotoAlt } from '../data/refresh-photos';
 import Layout from '../layouts/Layout.astro';
 import Pic from './Pic.astro';
 import GoogleReviews from './GoogleReviews.astro';
+import ExperienceGallery from './ExperienceGallery.astro';
+import PrivateHospitalityLink from './PrivateHospitalityLink.astro';
 import { areaPath, coverage, coverageLabels } from '../i18n/south-florida';
 import { localizePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -13,12 +16,14 @@ import photo4 from '../assets/img/miami/mojito.webp';
 import photo5 from '../assets/img/miami/coconut.webp';
 import photo6 from '../assets/img/miami/coconut-service.webp';
 import photo7 from '../assets/img/miami/outdoor-event.webp';
-import photo8 from '../assets/img/miami/custom-cocktail.webp';
-import photo9 from '../assets/img/miami/mint-cocktail.webp';
-import photo10 from '../assets/img/miami/cocktail-menu.webp';
-import photo11 from '../assets/img/miami/wine-service.webp';
 import photo12 from '../assets/img/miami/flow-event.webp';
 import photo13 from '../assets/img/miami/drink-service.webp';
+import champagneService from '../assets/img/refresh/miami-staffing.webp';
+import highball from '../assets/img/refresh/bar-consulting-hero.webp';
+import orangeCocktail from '../assets/img/refresh/brand-experiences-hero.webp';
+import cocktailPair from '../assets/img/refresh/home-hero.webp';
+import rooftopService from '../assets/img/miami-sunset.jpg';
+import whiteAndGoldBar from '../assets/img/refresh/full-service-mobile-bar.webp';
 
 const { lang } = Astro.props as { lang: Lang };
 const spanish = lang === 'es';
@@ -28,23 +33,55 @@ const description = spanish
   ? 'Barras móviles y bartenders profesionales para bodas, eventos corporativos y fiestas privadas en Miami y Miami Beach.'
   : 'Book mobile bars and professional bartenders for weddings, corporate events, and private parties in Miami and Miami Beach.';
 const services = [
-  { path: '/bar-rentals', image: photo1, title: spanish ? 'Renta de barras' : 'Bar Rentals',
+  { path: '/bar-rentals', image: photo1, alt: '', title: spanish ? 'Renta de barras' : 'Bar Rentals',
     detail: spanish ? 'Barras portátiles para eventos en Miami, con opciones de entrega y montaje.' : 'Rent a portable bar for your Miami event, with delivery and setup options.' },
-  { path: '/staffing', image: photo2, title: spanish ? 'Bartenders y personal' : 'Bartending & Staffing',
+  { path: '/staffing', image: refreshPhoto('miami-gallery-welcome-service', refreshPhoto('miami-staffing', photo2)),
+    alt: refreshPhotoAlt('miami-gallery-welcome-service', refreshPhotoAlt('miami-staffing', '', lang), lang), title: spanish ? 'Bartenders y personal' : 'Bartending & Staffing',
     detail: spanish ? 'Bartenders y personal de servicio para su evento en Miami.' : 'Professional bartenders and event staff for your Miami event.' },
-  { path: '/mobile-bar', image: photo3, title: spanish ? 'Barra móvil con servicio completo' : 'Full-Service Mobile Bar',
+  { path: '/mobile-bar', image: refreshPhoto('miami-full-service-mobile-bar', photo3),
+    alt: refreshPhotoAlt('miami-full-service-mobile-bar', spanish ? 'Equipo de WOA junto a una barra móvil blanca en una recepción al aire libre' : 'WOA hospitality team beside a white mobile bar at an outdoor reception', lang),
+    title: spanish ? 'Barra móvil con servicio completo' : 'Full-Service Mobile Bar',
     detail: spanish ? 'Montaje de barra, cócteles a medida, opciones sin alcohol y servicio profesional. El cliente proporciona el alcohol.' : 'Bar setup, custom cocktails, zero-proof options, and professional service. You provide the alcohol.' },
-  { path: 'https://sites.google.com/view/miami-mojito-cart/home', image: photo4, title: spanish ? 'Carrito de mojitos' : 'Mojito Cart',
+  { path: 'https://sites.google.com/view/miami-mojito-cart/home', image: refreshPhoto('miami-mojito-cart', photo4), alt: refreshPhotoAlt('miami-mojito-cart', '', lang), title: spanish ? 'Carrito de mojitos' : 'Mojito Cart',
     detail: spanish ? 'Mojitos preparados al momento con menta fresca y opciones sin alcohol.' : 'Fresh mint mojitos made to order, with zero-proof options.' },
 ];
 const gallery = [
-  { title: spanish ? 'Invitados y eventos al aire libre' : 'Guests & Outdoor Events', photos: [{ image: photo5, alt: spanish ? 'Mujer con un cóctel en un coco con el logotipo de WOA' : 'Woman holding a coconut cocktail with the WOA logo visible' }, { image: photo6, alt: spanish ? 'Invitados recibiendo un cóctel servido en un coco' : 'Guests receiving a drink served in a coconut' }, { image: photo7, alt: spanish ? 'Invitados celebrando al aire libre' : 'Guests celebrating outdoors' }] },
-  { title: spanish ? 'Cócteles y detalles de barra' : 'Cocktails & Bar Details', photos: [{ image: photo8, alt: spanish ? 'Cóctel y menú de Ligne Roset' : 'Custom cocktail and menu for Ligne Roset' }, { image: photo9, alt: spanish ? 'Cóctel con menta junto a un menú' : 'Mint-garnished drink beside a menu' }, { image: photo10, alt: spanish ? 'Cócteles de colores en la barra' : 'Colorful cocktails lined up on the bar' }] },
-  { title: spanish ? 'Servicio y activaciones' : 'Event Service & Activations', photos: [{ image: photo11, alt: spanish ? 'Bartender en una estación de vinos al aire libre' : 'Bartender beside an outdoor wine station' }, { image: photo12, alt: spanish ? 'Invitada con un cóctel sin alcohol de color rosa' : 'Guest holding a pink mocktail' }, { image: photo13, alt: spanish ? 'Bartender sirviendo una bebida verde' : 'Bartender serving a green drink' }] },
+  {
+    title: spanish ? 'Invitados y eventos al aire libre' : 'Guests & Outdoor Events',
+    photos: [
+      { image: photo5, alt: spanish ? 'Invitada con un cóctel servido en un coco con el logotipo de WOA' : 'Guest holding a coconut cocktail branded with the WOA logo' },
+      { image: photo12, alt: spanish ? 'Invitada vestida de rosa con un cóctel en una recepción al aire libre' : 'Guest in pink holding a cocktail at an outdoor reception' },
+      { image: photo7, alt: spanish ? 'Invitados celebrando al aire libre con bebidas en la mano' : 'Guests celebrating outdoors with drinks in hand' },
+    ],
+  },
+  {
+    title: spanish ? 'Cócteles y detalles de barra' : 'Cocktails & Bar Details',
+    photos: [
+      { image: highball, alt: refreshPhotoAlt('bar-consulting-hero', '', lang), position: 'center 72%' },
+      { image: orangeCocktail, alt: refreshPhotoAlt('brand-experiences-hero', '', lang), position: 'center 69%' },
+      { image: cocktailPair, alt: spanish ? 'Dos cócteles sobre una barra de piedra oscura, uno con menta fresca y otro de color rojo rubí' : 'Two cocktails on a dark stone bar, one garnished with fresh mint and the other ruby red', position: '43% center' },
+    ],
+  },
+  {
+    title: spanish ? 'Servicio y activaciones' : 'Event Service & Activations',
+    photos: [
+      { image: rooftopService, alt: spanish ? 'Bartenders atendiendo a invitados en una barra al aire libre al atardecer' : 'Bartenders serving guests at an outdoor bar at sunset', position: 'center 58%' },
+      { image: photo6, alt: spanish ? 'Invitados recibiendo un cóctel servido en un coco' : 'Guests receiving a drink served in a coconut' },
+      { image: photo13, alt: spanish ? 'Bartender sirviendo una bebida verde' : 'Bartender serving a green drink' },
+    ],
+  },
+  {
+    title: spanish ? 'Barras y servicio de recepción' : 'Bar Setups & Reception Service',
+    photos: [
+      { image: whiteAndGoldBar, alt: refreshPhotoAlt('full-service-mobile-bar', '', lang) },
+      { image: champagneService, alt: spanish ? 'Un bartender sirve vino espumoso en una copa flauta' : 'A bartender pours sparkling wine into a flute', position: 'center 24%' },
+      { image: photo2, alt: spanish ? 'Tres profesionales de hospitalidad junto a una barra móvil en un interior color crema' : 'Three hospitality staff beside a mobile bar in a cream-colored interior' },
+    ],
+  },
 ];
 ---
 
-<Layout lang={lang} title={spanish ? 'Barras móviles y bartenders en Miami | WOA Cocktails' : 'Mobile Bars & Bartenders in Miami | WOA Cocktails'} description={description} styles={['woa-service.css']}>
+<Layout lang={lang} title={spanish ? 'Barras móviles y bartenders en Miami | WOA Cocktails' : 'Mobile Bars & Bartenders in Miami | WOA Cocktails'} description={description} styles={['woa-service.css']} solidNav>
   <main class="svc-page">
     <section class="miami-hero">
       <div class="miami-intro">
@@ -53,7 +90,7 @@ const gallery = [
         <p>{description}</p>
         <a class="btn btn-solid" href={L('/contact#inquiry-form')}>{quote}</a>
       </div>
-      <Pic src={photo0} alt={spanish ? 'Dos bartenders de WOA detrás de la barra de siete pies' : 'Two WOA bartenders behind the seven-foot bar'} kind="hero" priority />
+      <Pic src={refreshPhoto('miami-hero', photo0)} alt={refreshPhotoAlt('miami-hero', spanish ? 'Dos bartenders de WOA detrás de la barra de siete pies' : 'Two WOA bartenders behind the seven-foot bar', lang)} kind="half" priority />
     </section>
 
     <section class="wrap miami-section">
@@ -61,15 +98,16 @@ const gallery = [
       <div class="miami-services">
         {services.map(service => (
           <a class="svc-card" href={service.path.startsWith('/') ? L(service.path) : service.path}>
-            <div class="svc-thumb"><Pic src={service.image} alt="" kind="card" /></div>
+            <div class="svc-thumb"><Pic src={service.image} alt={service.alt} kind="card" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 50vw, 664px" /></div>
             <div class="svc-body">
               <h3 class="svc-title">{service.title}</h3>
               <p class="svc-desc">{service.detail}</p>
-              <span class="link-arrow">{spanish ? 'Ver servicio' : 'Explore service'}</span>
+              <span class="link-arrow" aria-hidden="true">{spanish ? 'Ver servicio' : 'Explore Service'} <span>→</span></span>
             </div>
           </a>
         ))}
       </div>
+      <p class="private-service-link"><PrivateHospitalityLink lang={lang} /></p>
     </section>
 
     <section class="wrap miami-section">
@@ -85,17 +123,7 @@ const gallery = [
       </article>
     </section>
 
-    <section class="wrap miami-section">
-      <h2 class="display h-md">{spanish ? 'Galería de eventos' : 'Event Gallery'}</h2>
-      {gallery.map(group => (
-        <div class="miami-gallery-group">
-          <h3 class="display">{group.title}</h3>
-          <div class="miami-gallery">
-            {group.photos.map(photo => <figure><Pic src={photo.image} alt={photo.alt} kind="card" /></figure>)}
-          </div>
-        </div>
-      ))}
-    </section>
+    <ExperienceGallery id="miami-gallery" title={spanish ? 'Galería de eventos' : 'Event Gallery'} groups={gallery} />
 
     <section class="wrap miami-section" id="areas-we-serve">
       <h2 class="display h-md">{spanish ? 'Áreas de servicio del sur de Florida' : 'Areas We Serve in South Florida'}</h2>
@@ -122,6 +150,7 @@ const gallery = [
 </Layout>
 
 <style>
+  .private-service-link {margin:24px 0 0}
   .miami-hero {display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border-bottom:1px solid var(--line)}
   .miami-intro {align-self:center;padding:clamp(96px,12vw,160px) clamp(24px,5vw,80px) 48px}
   .miami-intro h1 {font-size:clamp(44px,6vw,94px);margin:14px 0}
@@ -131,23 +160,20 @@ const gallery = [
   .miami-hero :global(img) {width:100%;height:100%;max-height:760px;object-fit:cover;object-position:center 52%;display:block}
   .miami-section {padding-block:clamp(50px,8vw,110px)}
   .miami-services {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+  .miami-services .svc-body {display:flex;flex-direction:column;align-items:flex-start}
+  .miami-services .link-arrow {margin-top:auto}
+  .miami-services .svc-card:is(:hover, :focus-visible) .link-arrow {color:var(--crimson-text)}
+  .miami-services .svc-card:focus-visible {outline:2px solid var(--crimson-text);outline-offset:2px}
   .miami-feature {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,80px);padding-block:38px;border-bottom:1px solid var(--line)}
   .miami-services .svc-card:nth-child(1) :global(img) {object-position:center 62%}
+  .miami-services .svc-card:nth-child(2) :global(img) {object-position:center 50%}
+  .miami-services .svc-card:nth-child(4) :global(img) {object-position:center 44%}
   .miami-services .svc-card:nth-child(3) :global(img) {object-position:center 52%}
   .miami-feature video {display:block;width:100%;height:clamp(360px,55vw,600px);object-fit:contain;background:#111}
-  .miami-gallery-group {margin-top:clamp(26px,5vw,52px)}
-  .miami-gallery-group h3 {font-size:clamp(26px,4vw,39px);margin:0 0 12px}
-  .miami-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .miami-gallery figure {margin:0;min-width:0}
-  .miami-gallery :global(img) {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-  .miami-gallery-group:first-of-type .miami-gallery :global(img) {aspect-ratio:1/1}
   @media(max-width:760px) {
     .miami-hero,.miami-services,.miami-feature {grid-template-columns:1fr}
     .miami-hero :global(img) {height:auto;max-height:none;aspect-ratio:4/5;object-position:center 53%}
     .miami-feature video {height:min(120vw,540px)}
-    .miami-gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .miami-gallery figure:first-child {grid-column:1/-1}
-    .miami-gallery figure:first-child :global(img) {aspect-ratio:4/3}
   }
   #areas-we-serve {scroll-margin-top:96px}
   #areas-we-serve p {margin-top:12px;color:var(--fg-dim)}
