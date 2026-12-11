@@ -7,7 +7,7 @@ Astro generates responsive WebP variants from these source files.
 | File | Placement | Crop to review |
 | --- | --- | --- |
 | `home-hero.webp` | Homepage hero | Full bleed with text over the image |
-| `home-hero-mobile.webp` | Homepage hero on phones | Vertical crop from the same original, centered on the red cocktail |
+| `home-hero-mobile.webp` | Homepage hero on phones | Square crop from the same original that keeps both cocktails visible |
 | `home-mixology-classes.webp` | Homepage Mixology Classes card | Wide crop of the corporate workshop and mixing stations |
 | `mixology-classes.webp` | Classes hero | Tall composition with the bartender and cocktail pour |
 | `miami-hero.webp` | Miami hero | Split desktop hero and 4:5 mobile crop |
