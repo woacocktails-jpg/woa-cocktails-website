@@ -35,8 +35,8 @@ const SERVICES = [
   },
   {
     id: 'svc-staffing',
-    n: '02', img: refreshPhoto('bartending-staffing', svcTeam),
-    alt: refreshPhotoAlt('bartending-staffing', '', 'en'), tag: 'Staffing', href: '/staffing',
+    n: '02', img: refreshPhoto('home-bartending-staffing', refreshPhoto('bartending-staffing', svcTeam)),
+    alt: refreshPhotoAlt('home-bartending-staffing', refreshPhotoAlt('bartending-staffing', '', 'en'), 'en'), tag: 'Staffing', href: '/staffing',
     title: ['Bartending &', 'Hospitality'], it: ' Staffing',
     desc: 'Experienced bartenders and hospitality professionals trained in elevated, guest-focused service for private, corporate and luxury events.',
     list: ['Bartenders', 'Hosts & captains', 'Barbacks', 'Event leads'],

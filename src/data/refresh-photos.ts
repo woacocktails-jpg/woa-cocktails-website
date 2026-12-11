@@ -4,6 +4,7 @@ import type { Lang } from '../i18n/ui';
 type RefreshSlot =
   | 'home-hero'
   | 'home-mixology-classes'
+  | 'home-bartending-staffing'
   | 'mixology-classes'
   | 'miami-hero'
   | 'miami-staffing'
@@ -27,8 +28,12 @@ const descriptions: Partial<Record<RefreshSlot, Record<Lang, string>>> = {
     es: 'Un cóctel rojo rubí en un vaso de cristal tallado sobre una barra de piedra oscura',
   },
   'home-mixology-classes': {
-    en: 'A WOA bartender fills a jigger at a bar stocked with citrus, herbs, and mixing tools',
-    es: 'Un bartender de WOA llena un medidor en una barra con cítricos, hierbas y utensilios de coctelería',
+    en: 'Corporate mixology workshop participants gather around a long table set with shakers, mixers, ice, and garnishes',
+    es: 'Participantes de un taller corporativo de coctelería alrededor de una mesa con cocteleras, mezcladores, hielo y decoraciones',
+  },
+  'home-bartending-staffing': {
+    en: 'Bartender in a black vest pours a red cocktail between two shaker tins in front of guests',
+    es: 'Un bartender con chaleco negro vierte un cóctel rojo entre dos vasos de coctelera frente a los invitados',
   },
   'mixology-classes': {
     en: 'A WOA mixologist pours a cocktail from a stainless-steel shaker through a fine-mesh strainer',

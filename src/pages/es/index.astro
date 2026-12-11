@@ -35,8 +35,8 @@ const SERVICES = [
   },
   {
     id: 'svc-staffing',
-    n: '02', img: refreshPhoto('bartending-staffing', svcTeam),
-    alt: refreshPhotoAlt('bartending-staffing', '', 'es'), tag: 'Personal', href: '/es/staffing',
+    n: '02', img: refreshPhoto('home-bartending-staffing', refreshPhoto('bartending-staffing', svcTeam)),
+    alt: refreshPhotoAlt('home-bartending-staffing', refreshPhotoAlt('bartending-staffing', '', 'es'), 'es'), tag: 'Personal', href: '/es/staffing',
     title: ['Bartending y', 'Personal de'], it: ' Hospitalidad',
     desc: 'Bartenders experimentados y profesionales de la hospitalidad capacitados en un servicio elevado y centrado en el invitado para eventos privados, corporativos y de lujo.',
     list: ['Bartenders', 'Anfitriones y capitanes', 'Barbacks', 'Líderes de evento'],
