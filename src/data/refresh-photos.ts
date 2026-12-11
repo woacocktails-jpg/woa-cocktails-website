@@ -3,6 +3,7 @@ import type { Lang } from '../i18n/ui';
 
 type RefreshSlot =
   | 'home-hero'
+  | 'home-mixology-classes'
   | 'mixology-classes'
   | 'miami-hero'
   | 'miami-staffing'
@@ -10,6 +11,8 @@ type RefreshSlot =
   | 'miami-mojito-cart'
   | 'bartending-staffing'
   | 'full-service-mobile-bar'
+  | 'brand-experiences-hero'
+  | 'bar-consulting-hero'
   | 'bar-consulting';
 
 const images = import.meta.glob<ImageMetadata>('../assets/img/refresh/*.webp', {
@@ -17,8 +20,52 @@ const images = import.meta.glob<ImageMetadata>('../assets/img/refresh/*.webp', {
   import: 'default',
 });
 
-// Describe the actual supplied photos when the files are added.
-const descriptions: Partial<Record<RefreshSlot, Record<Lang, string>>> = {};
+const descriptions: Partial<Record<RefreshSlot, Record<Lang, string>>> = {
+  'home-hero': {
+    en: 'A ruby-red cocktail in a cut-glass rocks glass on a dark stone bar',
+    es: 'Un cóctel rojo rubí en un vaso de cristal tallado sobre una barra de piedra oscura',
+  },
+  'home-mixology-classes': {
+    en: 'A WOA bartender fills a jigger at a bar stocked with citrus, herbs, and mixing tools',
+    es: 'Un bartender de WOA llena un medidor en una barra con cítricos, hierbas y utensilios de coctelería',
+  },
+  'mixology-classes': {
+    en: 'A WOA mixologist pours a cocktail from a stainless-steel shaker through a fine-mesh strainer',
+    es: 'Un mixólogo de WOA vierte un cóctel de una coctelera de acero inoxidable a través de un colador fino',
+  },
+  'miami-hero': {
+    en: 'A WOA bartender behind a curved cream bar set with glassware and a brass ice bucket',
+    es: 'Un bartender de WOA detrás de una barra curva color crema, con copas y una cubeta de hielo de latón',
+  },
+  'miami-staffing': {
+    en: 'A WOA bartender pours sparkling wine into a flute beside a chilled bottle service station',
+    es: 'Un bartender de WOA sirve vino espumoso en una copa flauta junto a una cubeta con botellas frías',
+  },
+  'miami-mojito-cart': {
+    en: 'A bartender grates fresh lime zest over an iced highball with a green leaf garnish',
+    es: 'Un bartender ralla cáscara de lima fresca sobre un cóctel en vaso alto con hielo y una hoja verde',
+  },
+  'bartending-staffing': {
+    en: 'Two WOA bartenders at a station set with glassware, fresh citrus, and bar tools',
+    es: 'Dos bartenders de WOA en una estación preparada con cristalería, cítricos frescos y utensilios de bar',
+  },
+  'full-service-mobile-bar': {
+    en: 'Four WOA staff behind a white mobile bar with a gold lattice, menu, and fully stocked bar station',
+    es: 'Cuatro integrantes del equipo de WOA detrás de una barra móvil blanca con entramado dorado, menú y estación equipada',
+  },
+  'brand-experiences-hero': {
+    en: 'A bartender sets an orange cocktail in a stemmed glass on a dark stone bar',
+    es: 'Un bartender coloca un cóctel naranja en una copa de tallo sobre una barra de piedra oscura',
+  },
+  'bar-consulting-hero': {
+    en: 'A clear highball over ice with a single green leaf garnish',
+    es: 'Un cóctel transparente en vaso alto con hielo y una hoja verde',
+  },
+  'bar-consulting': {
+    en: 'A bartender sprays a fine aromatic mist over a foamy cocktail in a stemmed glass',
+    es: 'Un bartender rocía una bruma aromática sobre un cóctel espumoso en una copa de tallo',
+  },
+};
 
 export function refreshPhoto(slot: RefreshSlot, fallback: ImageMetadata) {
   return images[`../assets/img/refresh/${slot}.webp`] ?? fallback;

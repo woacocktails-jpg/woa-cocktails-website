@@ -1,5 +1,5 @@
 ---
-import { refreshPhoto } from '../../data/refresh-photos';
+import { refreshPhoto, refreshPhotoAlt } from '../../data/refresh-photos';
 import Layout from '../../layouts/Layout.astro';
 import Pic from '../../components/Pic.astro';
 import ClientLogos from '../../components/ClientLogos.astro';
@@ -11,7 +11,7 @@ import { privateHospitality } from '../../i18n/private-hospitality';
 import HospitalityOpportunities from '../../components/HospitalityOpportunities.astro';
 import PressFeature from '../../components/PressFeature.astro';
 import { founderBios, houseStats, replyTime } from '../../i18n/house';
-import heroBridge from '../../assets/img/hero-bridge.jpg';
+import HomeHeroPhoto from '../../components/HomeHeroPhoto.astro';
 import framedFounders from '../../assets/img/framed-founders.png';
 import heroPour from '../../assets/img/hero-pour.jpg';
 import svcTeam from '../../assets/img/svc-team.jpg';
@@ -28,7 +28,7 @@ import { priceFrom } from '../../i18n/pricing';
 const SERVICES = [
   {
     id: 'svc-mobile-bar',
-    n: '01', img: refreshPhoto('full-service-mobile-bar', heroPour), tag: 'Insignia', href: '/es/mobile-bar',
+    n: '01', img: heroPour, tag: 'Insignia', href: '/es/mobile-bar',
     title: ['Barra Móvil ', 'de Servicio'], it: ' Completo',
     desc: 'Nuestra experiencia de autor. Barras móviles de lujo, cócteles de autor y un equipo completo de hospitalidad, producidos de principio a fin para bodas, eventos privados y momentos de marca.',
     list: ['Montaje de barra de lujo', 'Cócteles de autor', 'Mezcladores y decoración premium', 'Bartenders y anfitriones', 'Montaje y desmontaje'],
@@ -36,7 +36,8 @@ const SERVICES = [
   },
   {
     id: 'svc-staffing',
-    n: '02', img: refreshPhoto('bartending-staffing', svcTeam), tag: 'Personal', href: '/es/staffing',
+    n: '02', img: refreshPhoto('bartending-staffing', svcTeam),
+    alt: refreshPhotoAlt('bartending-staffing', '', 'es'), tag: 'Personal', href: '/es/staffing',
     title: ['Bartending y', 'Personal de'], it: ' Hospitalidad',
     desc: 'Bartenders experimentados y profesionales de la hospitalidad capacitados en un servicio elevado y centrado en el invitado para eventos privados, corporativos y de lujo.',
     list: ['Bartenders', 'Anfitriones y capitanes', 'Barbacks', 'Líderes de evento'],
@@ -44,7 +45,8 @@ const SERVICES = [
   },
   {
     id: 'svc-classes',
-    n: '03', img: refreshPhoto('mixology-classes', classHero), tag: 'Experiencias', href: '/es/classes',
+    n: '03', img: refreshPhoto('home-mixology-classes', refreshPhoto('mixology-classes', classHero)),
+    alt: refreshPhotoAlt('home-mixology-classes', refreshPhotoAlt('mixology-classes', '', 'es'), 'es'), tag: 'Experiencias', href: '/es/classes',
     title: ['Clases de'], it: ' Coctelería',
     desc: 'Clases interactivas de cócteles que combinan entretenimiento, educación y hospitalidad, dirigidas por mixólogos profesionales, prácticas desde el primer agite hasta el último trago.',
     list: ['Team building', 'Activaciones de marca', 'Grupos privados', 'Off-sites'],
@@ -73,7 +75,7 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
   {/* ── Hero ── */}
   <section class="hero" id="top">
     <div class="hero-bg">
-      <Pic src={refreshPhoto('home-hero', heroBridge)} alt="" kind="hero" priority />
+      <HomeHeroPhoto lang="es" />
     </div>
     <div class="hero-content wrap">
       <div class="hero-top">
@@ -177,7 +179,7 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
           SERVICES.map((s) => (
             <a class="svc-card" id={s.id} href={s.href}>
               <div class="svc-thumb">
-                <Pic src={s.img} alt="" kind="service-card" />
+                <Pic src={s.img} alt={s.alt ?? ''} kind="service-card" />
                 <span class="svc-num">{s.n}</span>
                 <span class="svc-tag">{s.tag}</span>
               </div>

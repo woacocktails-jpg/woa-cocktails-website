@@ -6,21 +6,23 @@ Astro generates responsive WebP variants from these source files.
 
 | File | Placement | Crop to review |
 | --- | --- | --- |
-| `home-hero.webp` | Homepage hero | Full bleed with text over the image, including on narrow screens |
-| `mixology-classes.webp` | Classes hero and homepage service card | Tall hero and wide card |
+| `home-hero.webp` | Homepage hero | Full bleed with text over the image |
+| `home-hero-mobile.webp` | Homepage hero on phones | Vertical crop from the same original, centered on the red cocktail |
+| `home-mixology-classes.webp` | Homepage Mixology Classes card | Wide crop centered on the bartender and mixing tools |
+| `mixology-classes.webp` | Classes hero | Tall composition with the bartender and cocktail pour |
 | `miami-hero.webp` | Miami hero | Split desktop hero and 4:5 mobile crop |
 | `miami-staffing.webp` | Miami Bartending & Staffing card | 16:10 crop with the WOA team in service |
-| `miami-full-service-mobile-bar.webp` | Miami Full-Service Mobile Bar card | 16:10 crop with the complete bar setup visible |
-| `miami-mojito-cart.webp` | Miami Mojito Cart card | 16:10 crop of a WOA bartender handling a mint-garnished cocktail |
+| `miami-full-service-mobile-bar.webp` | Optional Miami-only Full-Service Mobile Bar image | 16:10 crop. The card currently uses the same photo as the Mobile Bar setup feature |
+| `miami-mojito-cart.webp` | Miami Mojito Cart card | 16:10 crop focused on the bartender zesting lime over an iced highball |
 | `bartending-staffing.webp` | Homepage staffing card and Staffing closing banner | Wide card and full-width banner |
-| `full-service-mobile-bar.webp` | Mobile Bar setup feature and homepage service card | Tall feature and wide card |
+| `full-service-mobile-bar.webp` | Mobile Bar setup feature and Miami Full-Service Mobile Bar card | Tall feature and wide card |
+| `brand-experiences-hero.webp` | Brand & Hospitality Experiences hero, Bar Takeovers panel | Keep the glass and the bartender’s hand in view |
+| `bar-consulting-hero.webp` | Brand & Hospitality Experiences hero, Bar Consulting panel | Keep the highball in view beneath the heading |
 | `bar-consulting.webp` | Consulting feature on Brand & Hospitality Experiences | Editorial feature crop |
 
-Set English and Spanish descriptions of the supplied photos in `src/data/refresh-photos.ts`
-for the Miami hero, Classes hero, Mobile Bar feature, and Consulting feature.
-The Miami Bar Rentals card keeps its existing photograph.
-The homepage hero, service card images, and Staffing closing banner use empty alt
-text because the surrounding copy already identifies the content.
+Keep English and Spanish descriptions current in `src/data/refresh-photos.ts`.
+The Staffing closing banner is a decorative background. The Miami Bar Rentals card
+keeps its existing photograph.
 
 Add approved Ripmart and ilili marks as `public/client-logos/ripmart.webp` and
 `public/client-logos/ilili.webp`. Match the presentation of the existing marks.
