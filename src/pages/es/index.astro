@@ -7,7 +7,7 @@ import GoogleReviews from '../../components/GoogleReviews.astro';
 import HomeTrust from '../../components/HomeTrust.astro';
 import PrivateHospitalityIntro from '../../components/PrivateHospitalityIntro.astro';
 import PrivateHospitalityLink from '../../components/PrivateHospitalityLink.astro';
-import { privateHospitality } from '../../i18n/private-hospitality';
+import { privateHospitality, privateHospitalityPath } from '../../i18n/private-hospitality';
 import HospitalityOpportunities from '../../components/HospitalityOpportunities.astro';
 import PressFeature from '../../components/PressFeature.astro';
 import { founderBios, houseStats, replyTime } from '../../i18n/house';
@@ -16,15 +16,14 @@ import framedFounders from '../../assets/img/framed-founders.png';
 import heroPour from '../../assets/img/hero-pour.jpg';
 import svcTeam from '../../assets/img/svc-team.jpg';
 import classHero from '../../assets/img/class-hero.webp';
-import miamiSunset from '../../assets/img/miami-sunset.jpg';
+import champagneBar from '../../assets/img/refresh/miami-hero.webp';
+import hospitalityCocktail from '../../assets/img/refresh/bar-consulting-hero.webp';
 import cocktailHectorMocktail from '../../assets/img/cocktail-hector-mocktail.webp';
 import founderFabioPortrait from '../../assets/img/founder-fabio-portrait.jpg';
 import cocktailSunsetMarg from '../../assets/img/cocktail-sunset-marg.webp';
 import evGrandopeningWoabar from '../../assets/img/ev-grandopening-woabar.webp';
 import { priceFrom } from '../../i18n/pricing';
 
-// Carrusel de servicios. Las cuatro líneas principales, cada una con su precio
-// inicial tomado del módulo compartido (src/i18n/pricing.ts).
 const SERVICES = [
   {
     id: 'svc-mobile-bar',
@@ -59,6 +58,15 @@ const SERVICES = [
     desc: 'Solo la barra. La entregamos, la montamos estilizada y lista para servir, y la recogemos después. Usted la abastece, la atiende y maneja la noche a su manera.',
     list: ['Entrega y montaje', 'Estilizada al llegar', 'Recogida incluida', 'Agregue personal'],
     meta: priceFrom('rentals', 'es'),
+  },
+  {
+    id: 'svc-private-hospitality',
+    n: '05', img: hospitalityCocktail, alt: 'Cóctel transparente en vaso alto con hielo y una hoja verde',
+    tag: 'Servicio discreto', href: '/es' + privateHospitalityPath,
+    title: ['Hospitalidad'], it: ' Privada y VIP',
+    desc: privateHospitality.es.intro,
+    list: ['Residencias privadas', 'Hospitalidad ejecutiva', 'Acuerdos de confidencialidad'],
+    meta: 'Previa consulta',
   },
 ];
 
@@ -169,12 +177,12 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
           <div class="eyebrow" style="margin-top:18px">Lo que hacemos</div>
         </div>
         <h2 class="display h-lg" style="max-width:16ch">
-          Cuatro servicios, <span class="it" style="color:var(--crimson-text)">un</span> estándar.
+          Cinco servicios, <span class="it" style="color:var(--crimson-text)">un</span> estándar.
         </h2>
       </div>
     </div>
     <div class="wrap" style="padding:0">
-      <div class="svc cols-4">
+      <div class="svc cols-5">
         {
           SERVICES.map((s) => (
             <a class="svc-card" id={s.id} href={s.href}>
@@ -208,8 +216,8 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
   <section id="miami">
     <div class="miami">
       <div class="miami-img">
-        <Pic src={miamiSunset} alt="Barra de WOA en rooftop al atardecer, Miami" kind="half" />
-        <span class="miami-cap">[ rooftop · hora dorada · barra móvil WOA ]</span>
+        <Pic src={champagneBar} alt="Servicio de champán en una barra curva color crema con copas flauta y una cubeta de latón" kind="half" />
+        <span class="miami-cap">[ servicio de champán · WOA Cocktails ]</span>
       </div>
       <div class="miami-body">
         <div class="ix" style="font-family:var(--mono);font-size:11px;color:var(--crimson-text);letter-spacing:0.06em">[ 02 / Miami ]</div>

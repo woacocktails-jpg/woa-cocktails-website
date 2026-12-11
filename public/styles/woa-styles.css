@@ -894,14 +894,12 @@ html,body{overflow-x:hidden}
   .price-tag-link{margin-left:0;width:100%}
 }
 
-/* Four-up services rail (home). Added Oct 2026 when bar rentals became a core
-   service line: 2x2 on desktop so the cards keep their editorial scale, four
-   across only on very wide screens. */
-.svc.cols-4{grid-template-columns:repeat(2,1fr)}
-.svc.cols-4 .svc-card:nth-child(2n){border-right:none}
-@media (min-width:1500px){
-  .svc.cols-4{grid-template-columns:repeat(4,1fr)}
-  .svc.cols-4 .svc-card:nth-child(2n){border-right:1px solid var(--line)}
-  .svc.cols-4 .svc-card:last-child{border-right:none}
+/* The five homepage cards fill one row on wide screens and two at mid widths. */
+.svc.cols-5{grid-template-columns:1fr}
+@media (921px <= width < 1500px){
+  .svc.cols-5{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .svc.cols-5 .svc-card{grid-column:span 2}
+  .svc.cols-5 .svc-card:nth-child(n+4){grid-column:span 3}
+  .svc.cols-5 .svc-card:nth-child(3){border-right:none}
 }
-@media (max-width:920px){.svc.cols-4{grid-template-columns:1fr}}
+@media (min-width:1500px){.svc.cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}

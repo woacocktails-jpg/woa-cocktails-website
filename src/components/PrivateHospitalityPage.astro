@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Pic from './Pic.astro';
+import privateCocktail from '../assets/img/refresh/bar-consulting.webp';
 import { privateHospitality } from '../i18n/private-hospitality';
 import type { Lang } from '../i18n/ui';
 
@@ -21,11 +23,16 @@ const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'O
 >
   <main class="private-page">
     <section class="private-hero" aria-labelledby="private-title">
-      <div class="wrap">
-        <p class="eyebrow">{copy.promise}</p>
-        <h1 id="private-title" class="display h-xl">{copy.title}</h1>
-        <p class="private-lede">{copy.intro}</p>
-        <a class="btn btn-solid" href={consultationHref} data-private-consultation>{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
+      <div class="wrap private-hero-grid">
+        <div>
+          <p class="eyebrow">{copy.promise}</p>
+          <h1 id="private-title" class="display h-xl">{copy.title}</h1>
+          <p class="private-lede">{copy.intro}</p>
+          <a class="btn btn-solid" href={consultationHref} data-private-consultation>{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <figure>
+          <Pic src={privateCocktail} alt={lang === 'es' ? 'Bruma aromática sobre un cóctel espumoso en una copa de tallo' : 'Aromatic mist over a frothy cocktail in a stemmed glass'} kind="half" priority />
+        </figure>
       </div>
     </section>
 
@@ -137,6 +144,22 @@ const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'O
     text-align: center;
     padding-block: clamp(126px, 16vw, 220px) clamp(64px, 9vw, 128px);
   }
+  .private-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .75fr);
+    gap: clamp(30px, 6vw, 90px);
+    align-items: center;
+  }
+  .private-hero-grid figure { margin: 0; min-width: 0; }
+  .private-hero-grid figure :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    max-height: 580px;
+    object-fit: cover;
+    object-position: 58% center;
+  }
   .private-hero h1 { max-width: 13ch; margin: 18px auto 0; }
   .private-hero .eyebrow { margin: 0; }
   .private-lede { max-width: 50ch; margin: 24px auto; color: var(--fg); font-size: clamp(16px, 2vw, 19px); }
@@ -191,6 +214,7 @@ const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'O
   }
   .consultation-dialog iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: white; }
   @media (max-width: 720px) {
-    .private-services-grid, .private-consultation-grid { grid-template-columns: 1fr; }
+    .private-hero-grid, .private-services-grid, .private-consultation-grid { grid-template-columns: 1fr; }
+    .private-hero-grid figure :global(img) { max-height: 420px; }
   }
 </style>

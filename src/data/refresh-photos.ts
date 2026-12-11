@@ -7,6 +7,7 @@ type RefreshSlot =
   | 'mixology-classes'
   | 'miami-hero'
   | 'miami-staffing'
+  | 'miami-gallery-welcome-service'
   | 'miami-full-service-mobile-bar'
   | 'miami-mojito-cart'
   | 'bartending-staffing'
@@ -36,6 +37,10 @@ const descriptions: Partial<Record<RefreshSlot, Record<Lang, string>>> = {
   'miami-hero': {
     en: 'A WOA bartender behind a curved cream bar set with glassware and a brass ice bucket',
     es: 'Un bartender de WOA detrás de una barra curva color crema, con copas y una cubeta de hielo de latón',
+  },
+  'miami-gallery-welcome-service': {
+    en: 'A WOA bartender hands a tall citrus cocktail to a guest across the bar',
+    es: 'Un bartender de WOA entrega un cóctel alto de cítricos a una persona al otro lado de la barra',
   },
   'miami-staffing': {
     en: 'A WOA bartender pours sparkling wine into a flute beside a chilled bottle service station',

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Pic from './Pic.astro';
 import GoogleReviews from './GoogleReviews.astro';
+import ExperienceGallery from './ExperienceGallery.astro';
 import PrivateHospitalityLink from './PrivateHospitalityLink.astro';
 import { newYorkCoverage, nyAreaPath } from '../i18n/new-york-areas';
 import { localizePath } from '../i18n/utils';
@@ -11,6 +12,15 @@ import bar from '../assets/img/new-york-full-bar.webp';
 import cocktails from '../assets/img/new-york-cocktails.webp';
 import mocktails from '../assets/img/new-york-mocktail-service.webp';
 import residential from '../assets/img/new-york-residential.webp';
+import dumboService from '../assets/img/gal-rooftop-bartender.jpg';
+import dumboShake from '../assets/img/gal-rooftop-shake.jpg';
+import dumboTeam from '../assets/img/gal-rooftop-team.jpg';
+import hectorPortrait from '../assets/img/cocktail-hector-mocktail.webp';
+import fabioPreparingDrinks from '../assets/img/founder-fabio-portrait.jpg';
+import foundersAtWork from '../assets/img/team-fabio-hector.webp';
+import highball from '../assets/img/refresh/bar-consulting-hero.webp';
+import orangeCocktail from '../assets/img/refresh/brand-experiences-hero.webp';
+import cocktailPair from '../assets/img/refresh/home-hero.webp';
 
 const { lang } = Astro.props as { lang: Lang };
 const spanish = lang === 'es';
@@ -26,6 +36,32 @@ const services = [
     detail: spanish ? 'Bartenders y equipo de servicio para su evento.' : 'Professional bartenders and event staff for your venue and service plan.' },
   { path: '/mobile-bar', image: mocktails, title: spanish ? 'Barra móvil con servicio completo' : 'Full-Service Mobile Bar',
     detail: spanish ? 'Montaje, cócteles y bebidas sin alcohol con un equipo de servicio.' : 'A complete bar setup with a custom cocktail and zero-proof menu and a dedicated team.' },
+];
+const gallery = [
+  {
+    title: spanish ? 'Servicio en Nueva York' : 'New York Event Service',
+    photos: [
+      { image: dumboService, alt: spanish ? 'Equipo de WOA preparando bebidas en una terraza de DUMBO con vistas a Manhattan' : 'WOA team preparing drinks on a DUMBO rooftop overlooking Manhattan' },
+      { image: dumboShake, alt: spanish ? 'Bartender usando una coctelera en una barra en la terraza de DUMBO' : 'Bartender using a cocktail shaker at a DUMBO rooftop bar' },
+      { image: dumboTeam, alt: spanish ? 'Equipo de hospitalidad de WOA reunido junto a la barra en DUMBO' : 'WOA hospitality team together at the bar in DUMBO' },
+    ],
+  },
+  {
+    title: spanish ? 'Los fundadores detrás de la barra' : 'The Founders Behind the Bar',
+    photos: [
+      { image: hectorPortrait, alt: spanish ? 'Hector Taveras sostiene un cóctel rojo en la barra' : 'WOA co-founder Hector Taveras holding a red cocktail at the bar' },
+      { image: fabioPreparingDrinks, alt: spanish ? 'Fabio Perez midiendo una bebida con un medidor de coctelería' : 'WOA co-founder Fabio Perez measuring a pour into a jigger behind the bar' },
+      { image: foundersAtWork, alt: spanish ? 'Fabio y Hector trabajando juntos detrás de una barra durante el servicio' : 'Fabio and Hector working together behind the bar during service', position: '58% 38%' },
+    ],
+  },
+  {
+    title: spanish ? 'Cócteles de autor' : 'Signature Cocktails',
+    photos: [
+      { image: cocktailPair, alt: spanish ? 'Dos cócteles sobre una barra de piedra oscura, uno con menta fresca' : 'Two cocktails on a dark stone bar, one garnished with fresh mint' },
+      { image: orangeCocktail, alt: spanish ? 'Bartender colocando un cóctel naranja en una copa de tallo sobre una barra de piedra' : 'Bartender setting down an orange cocktail in a stemmed glass on a stone bar', position: 'center 67%' },
+      { image: highball, alt: spanish ? 'Cóctel transparente en vaso alto con hielo y una hoja verde' : 'Clear highball over ice with a single green leaf garnish' },
+    ],
+  },
 ];
 ---
 
@@ -81,6 +117,8 @@ const services = [
         </div>
       </article>
     </section>
+
+    <ExperienceGallery id="new-york-experience" title={spanish ? 'La experiencia de Nueva York' : 'The New York Experience'} groups={gallery} />
 
     <section class="wrap nyc-section" id="areas-we-serve">
       <h2 class="display h-md">{spanish ? 'Áreas de servicio de Nueva York y alrededores' : 'New York & Nearby Service Areas'}</h2>
