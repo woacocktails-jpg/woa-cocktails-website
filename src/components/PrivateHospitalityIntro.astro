@@ -1,0 +1,38 @@
+---
+import { privateHospitality } from '../i18n/private-hospitality';
+import type { Lang } from '../i18n/ui';
+import PrivateHospitalityLink from './PrivateHospitalityLink.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = privateHospitality[lang];
+---
+<section class="private-intro" id="vip-hospitality" aria-labelledby="private-intro-title">
+  <div class="wrap private-intro-grid">
+    <div>
+      <p class="eyebrow">{copy.promise}</p>
+      <h2 id="private-intro-title" class="display h-lg">{copy.title}</h2>
+    </div>
+    <div>
+      <p class="private-intro-copy">{copy.intro}</p>
+      <PrivateHospitalityLink lang={lang} label={copy.ndaLink} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .private-intro { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .private-intro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 24px clamp(32px, 7vw, 112px);
+    padding-block: clamp(48px, 8vw, 112px);
+  }
+  .eyebrow { margin: 0 0 16px; }
+  h2 { margin: 0; max-width: 15ch; }
+  .private-intro-copy { margin: 0 0 18px; max-width: 47ch; color: var(--fg-dim); line-height: 1.7; }
+  @media (max-width: 720px) {
+    .private-intro-grid { grid-template-columns: 1fr; }
+  }
+</style>

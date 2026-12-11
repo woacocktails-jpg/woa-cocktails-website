@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Pic from './Pic.astro';
 import GoogleReviews from './GoogleReviews.astro';
+import PrivateHospitalityLink from './PrivateHospitalityLink.astro';
 import { newYorkCoverage, nyAreaPath } from '../i18n/new-york-areas';
 import { localizePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -54,6 +55,7 @@ const services = [
           </a>
         ))}
       </div>
+      <p class="private-service-link"><PrivateHospitalityLink lang={lang} /></p>
     </section>
 
     <section class="wrap nyc-section">
@@ -105,6 +107,7 @@ const services = [
 </Layout>
 
 <style>
+  .private-service-link {margin:24px 0 0}
   .nyc-hero {display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border-bottom:1px solid var(--line)}
   .nyc-intro {align-self:center;padding:clamp(96px,12vw,160px) clamp(24px,5vw,80px) 48px}
   .nyc-intro h1 {font-size:clamp(44px,6vw,94px);margin:14px 0}

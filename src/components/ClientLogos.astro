@@ -4,16 +4,17 @@ import { existsSync } from 'node:fs';
 interface Props { lang?: 'en' | 'es' }
 const { lang = 'en' } = Astro.props;
 const brands = [['Nike','nike'],['Adobe','adobe'],['Adidas','adidas'],['StockX','stockx'],['PUMA','puma'],['Soho House','soho-house'],['Ligne Roset','ligne-roset'],['Fujifilm','fujifilm'],['Solana','solana'],['Inbox Monster','inbox-monster'],['Mijenta Tequila','mijenta'],['Bosscal Mezcal','bosscal'],['Chinola','chinola']];
-const newBrands = [['Ripmart', 'ripmart'], ['ilili', 'ilili']];
+const pendingLogos = [['Ripmart', 'ripmart'], ['ilili', 'ilili']];
+const brandNames = [...brands, ...pendingLogos].map(([name]) => name).concat('Ann Sacks', 'My Elyssian');
 const logoPath = (file: string) => `/client-logos/${file}.webp`;
-const logos = [...brands, ...newBrands.filter(([, file]) => existsSync(`public${logoPath(file)}`))];
+const logos = [...brands, ...pendingLogos.filter(([, file]) => existsSync(`public${logoPath(file)}`))];
 const spanish = lang === 'es';
 ---
 <section class="client-strip" id="brands-weve-worked-with" aria-labelledby="client-strip-title">
   <div class="client-heading">
     <h2 id="client-strip-title">{spanish ? 'Marcas con las que hemos trabajado' : 'Brands We’ve Worked With'}</h2>
     <ul class="brand-names" role="list">
-      {[...brands, ...newBrands].map(([name]) => <li>{name}</li>)}
+      {brandNames.map(name => <li>{name}</li>)}
     </ul>
   </div>
   <div class="logo-window" id="client-logos" aria-hidden="true">
@@ -43,7 +44,7 @@ const spanish = lang === 'es';
 <style>
 .client-strip { position:relative; background:var(--cream, #f7f5ef); color:#24221f; padding:52px 0 36px; overflow:hidden; border-block:1px solid rgba(70,60,45,.12); }
 .client-heading { text-align:center; margin:0 auto 34px; padding:0 20px; }
-.brand-names { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 20px; list-style:none; padding:0; margin:18px auto 0; max-width:780px; font-size:14px; line-height:1.55; color:#655d50; }
+.brand-names { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 20px; list-style:none; padding:0; margin:18px auto 0; max-width:780px; font-size:16px; line-height:1.55; color:#463c30; }
 h2 { font-family:Georgia, 'Times New Roman', serif; font-size:clamp(26px,3vw,38px); font-weight:400; letter-spacing:-.025em; line-height:1.15; margin:0; }
 .logo-window { overflow:hidden; max-width:1440px; margin:auto; mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent); }
 .logo-track { display:flex; width:max-content; gap:0; padding:0; margin:0; animation:client-scroll 76s linear infinite; }

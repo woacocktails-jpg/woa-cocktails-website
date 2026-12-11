@@ -1,4 +1,5 @@
 ---
+import PrivateHospitalityLink from '../components/PrivateHospitalityLink.astro';
 import { refreshPhoto } from '../data/refresh-photos';
 import { replyTime } from '../i18n/house';
 import Layout from '../layouts/Layout.astro';
@@ -300,6 +301,7 @@ const ST_FAQ = [
           <a href="/contact#inquiry-form" class="btn btn-solid">Get a Quote</a>
           <a href="/contact" class="btn btn-ghost">All ways to reach us</a>
         </div>
+        <p><PrivateHospitalityLink lang="en" /></p>
       </div>
     </section>
     <nav class="svp-nav" aria-label="Other services">

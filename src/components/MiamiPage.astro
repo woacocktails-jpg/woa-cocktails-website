@@ -3,6 +3,7 @@ import { refreshPhoto, refreshPhotoAlt } from '../data/refresh-photos';
 import Layout from '../layouts/Layout.astro';
 import Pic from './Pic.astro';
 import GoogleReviews from './GoogleReviews.astro';
+import PrivateHospitalityLink from './PrivateHospitalityLink.astro';
 import { areaPath, coverage, coverageLabels } from '../i18n/south-florida';
 import { localizePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
@@ -31,11 +32,11 @@ const description = spanish
 const services = [
   { path: '/bar-rentals', image: photo1, title: spanish ? 'Renta de barras' : 'Bar Rentals',
     detail: spanish ? 'Barras portátiles para eventos en Miami, con opciones de entrega y montaje.' : 'Rent a portable bar for your Miami event, with delivery and setup options.' },
-  { path: '/staffing', image: photo2, title: spanish ? 'Bartenders y personal' : 'Bartending & Staffing',
+  { path: '/staffing', image: refreshPhoto('miami-staffing', photo2), title: spanish ? 'Bartenders y personal' : 'Bartending & Staffing',
     detail: spanish ? 'Bartenders y personal de servicio para su evento en Miami.' : 'Professional bartenders and event staff for your Miami event.' },
-  { path: '/mobile-bar', image: photo3, title: spanish ? 'Barra móvil con servicio completo' : 'Full-Service Mobile Bar',
+  { path: '/mobile-bar', image: refreshPhoto('miami-full-service-mobile-bar', photo3), title: spanish ? 'Barra móvil con servicio completo' : 'Full-Service Mobile Bar',
     detail: spanish ? 'Montaje de barra, cócteles a medida, opciones sin alcohol y servicio profesional. El cliente proporciona el alcohol.' : 'Bar setup, custom cocktails, zero-proof options, and professional service. You provide the alcohol.' },
-  { path: 'https://sites.google.com/view/miami-mojito-cart/home', image: photo4, title: spanish ? 'Carrito de mojitos' : 'Mojito Cart',
+  { path: 'https://sites.google.com/view/miami-mojito-cart/home', image: refreshPhoto('miami-mojito-cart', photo4), title: spanish ? 'Carrito de mojitos' : 'Mojito Cart',
     detail: spanish ? 'Mojitos preparados al momento con menta fresca y opciones sin alcohol.' : 'Fresh mint mojitos made to order, with zero-proof options.' },
 ];
 const gallery = [
@@ -45,7 +46,7 @@ const gallery = [
 ];
 ---
 
-<Layout lang={lang} title={spanish ? 'Barras móviles y bartenders en Miami | WOA Cocktails' : 'Mobile Bars & Bartenders in Miami | WOA Cocktails'} description={description} styles={['woa-service.css']}>
+<Layout lang={lang} title={spanish ? 'Barras móviles y bartenders en Miami | WOA Cocktails' : 'Mobile Bars & Bartenders in Miami | WOA Cocktails'} description={description} styles={['woa-service.css']} solidNav>
   <main class="svc-page">
     <section class="miami-hero">
       <div class="miami-intro">
@@ -66,11 +67,12 @@ const gallery = [
             <div class="svc-body">
               <h3 class="svc-title">{service.title}</h3>
               <p class="svc-desc">{service.detail}</p>
-              <span class="link-arrow">{spanish ? 'Ver servicio' : 'Explore service'}</span>
+              <span class="link-arrow" aria-hidden="true">{spanish ? 'Ver servicio' : 'Explore Service'} <span>→</span></span>
             </div>
           </a>
         ))}
       </div>
+      <p class="private-service-link"><PrivateHospitalityLink lang={lang} /></p>
     </section>
 
     <section class="wrap miami-section">
@@ -123,6 +125,7 @@ const gallery = [
 </Layout>
 
 <style>
+  .private-service-link {margin:24px 0 0}
   .miami-hero {display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border-bottom:1px solid var(--line)}
   .miami-intro {align-self:center;padding:clamp(96px,12vw,160px) clamp(24px,5vw,80px) 48px}
   .miami-intro h1 {font-size:clamp(44px,6vw,94px);margin:14px 0}
@@ -132,6 +135,10 @@ const gallery = [
   .miami-hero :global(img) {width:100%;height:100%;max-height:760px;object-fit:cover;object-position:center 52%;display:block}
   .miami-section {padding-block:clamp(50px,8vw,110px)}
   .miami-services {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+  .miami-services .svc-body {display:flex;flex-direction:column;align-items:flex-start}
+  .miami-services .link-arrow {margin-top:auto}
+  .miami-services .svc-card:is(:hover, :focus-visible) .link-arrow {color:var(--crimson-text)}
+  .miami-services .svc-card:focus-visible {outline:2px solid var(--crimson-text);outline-offset:2px}
   .miami-feature {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,80px);padding-block:38px;border-bottom:1px solid var(--line)}
   .miami-services .svc-card:nth-child(1) :global(img) {object-position:center 62%}
   .miami-services .svc-card:nth-child(3) :global(img) {object-position:center 52%}

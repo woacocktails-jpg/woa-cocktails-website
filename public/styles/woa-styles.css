@@ -92,6 +92,9 @@ section{position:relative}
 .btn-solid{background:var(--crimson);color:#fff;border-color:var(--crimson)}
 .btn-solid:hover{background:var(--crimson-deep);border-color:var(--crimson-deep)}
 
+.btn-hero-outline{color:#fff}
+.btn-hero-outline:focus-visible{background:var(--crimson);color:#fff}
+
 .btn-ghost{border-color:var(--line-strong);color:var(--fg-dim)}
 .btn-ghost:hover{background:transparent;color:var(--fg);border-color:var(--fg)}
 
@@ -118,6 +121,7 @@ section{position:relative}
   -webkit-backdrop-filter:blur(22px) saturate(160%);
   border-bottom-color:var(--line);
 }
+.nav.nav-solid{background:rgba(11,9,7,0.96);border-bottom-color:var(--line)}
 @media (max-width:720px){.nav{padding:14px 24px}}
 
 .logo{
@@ -213,7 +217,9 @@ section{position:relative}
 .nav-svc.open .nav-svc-menu{
   opacity:1;visibility:visible;pointer-events:auto;
   transform:translate(-50%, 0);
+  transition:opacity .3s ease, transform .3s ease;
 }
+.nav-solid .nav-svc-menu{background:var(--bg)}
 /* hover bridge so cursor moving toward menu doesn't dismiss */
 .nav-svc-menu::before{
   content:"";position:absolute;top:-22px;left:0;right:0;height:22px;
@@ -417,6 +423,10 @@ section{position:relative}
 .hero-rule{display:inline-block;width:64px;height:1px;background:var(--crimson);margin-bottom:24px}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
 .hero-aside{align-self:end;color:var(--fg-dim);font-size:13px;line-height:1.65;max-width:34ch}
+.hero-lede{margin:0;color:var(--fg);font-size:1.1em}
+.hero-private{border-top:1px solid var(--line-strong);margin-top:22px;padding-top:16px}
+.hero-private h2{margin:0}
+.hero-private .eyebrow{margin:8px 0 10px;color:var(--fg)}
 .hero-aside .stat-row{display:flex;gap:32px;margin-top:24px;flex-wrap:wrap}
 .hero-aside .stat{}
 .hero-aside .stat b{display:block;font-family:var(--display);font-size:56px;font-weight:300;color:var(--fg);letter-spacing:-0.02em;line-height:1}

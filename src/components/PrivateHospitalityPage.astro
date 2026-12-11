@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { privateHospitality } from '../i18n/private-hospitality';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = privateHospitality[lang];
+const subject = encodeURIComponent(copy.consultation);
+const consultationHref = `mailto:hospitality@woacocktails.com?subject=${subject}`;
+---
+
+<Layout
+  lang={lang}
+  title={`${copy.title} | WOA Cocktails`}
+  description={copy.description}
+  breadcrumbLabel={copy.title}
+  useBrandShareImage
+>
+  <main class="private-page">
+    <section class="private-hero" aria-labelledby="private-title">
+      <div class="wrap">
+        <p class="eyebrow">{copy.promise}</p>
+        <h1 id="private-title" class="display h-xl">{copy.title}</h1>
+        <p class="private-lede">{copy.intro}</p>
+        <a class="btn btn-solid" href="#private-consultation">{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="wrap private-services" aria-labelledby="private-services-title">
+      <h2 id="private-services-title" class="display h-md">{copy.approachHeading}</h2>
+      <div class="private-services-grid">
+        {copy.services.map(({ title, body }) => (
+          <div>
+            <h3 class="display h-sm">{title}</h3>
+            <p>{body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="private-consultation" id="private-consultation" aria-labelledby="private-consultation-title">
+      <div class="wrap private-consultation-grid">
+        <div>
+          <h2 id="private-consultation-title" class="display h-md">{copy.confidentialityHeading}</h2>
+          <p>{copy.confidentiality}</p>
+        </div>
+        <div>
+          <p>{copy.contactNote}</p>
+          <a class="btn btn-solid" href={consultationHref}>{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .private-page h1, .private-page h2, .private-page h3 { margin: 0; }
+  .private-hero {
+    background: linear-gradient(120deg, var(--surface), var(--bg) 72%);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    padding-block: clamp(126px, 16vw, 220px) clamp(64px, 9vw, 128px);
+  }
+  .private-hero h1 { max-width: 13ch; margin: 18px auto 0; }
+  .private-hero .eyebrow { margin: 0; }
+  .private-lede { max-width: 50ch; margin: 24px auto; color: var(--fg); font-size: clamp(16px, 2vw, 19px); }
+  .private-page .btn { justify-content: center; text-align: center; }
+  .private-services, .private-consultation-grid { padding-block: clamp(48px, 8vw, 100px); }
+  .private-services-grid, .private-consultation-grid {
+    display: grid;
+    gap: 24px clamp(32px, 6vw, 84px);
+  }
+  .private-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .private-services-grid p, .private-consultation p { color: var(--fg-dim); line-height: 1.7; }
+  .private-services-grid p { margin: 12px 0 0; }
+  .private-consultation { background: var(--surface); border-block: 1px solid var(--line); scroll-margin-top: 96px; }
+  .private-consultation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .private-consultation p { margin: 14px 0 0; max-width: 56ch; }
+  .private-consultation .btn { margin-top: 20px; }
+  @media (max-width: 720px) {
+    .private-services-grid, .private-consultation-grid { grid-template-columns: 1fr; }
+  }
+</style>

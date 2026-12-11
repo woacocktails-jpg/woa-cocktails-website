@@ -6,6 +6,9 @@ import ClientLogos from '../components/ClientLogos.astro';
 import GoogleReviews from '../components/GoogleReviews.astro';
 import PressFeature from '../components/PressFeature.astro';
 import HomeTrust from '../components/HomeTrust.astro';
+import PrivateHospitalityIntro from '../components/PrivateHospitalityIntro.astro';
+import PrivateHospitalityLink from '../components/PrivateHospitalityLink.astro';
+import { privateHospitality } from '../i18n/private-hospitality';
 import HospitalityOpportunities from '../components/HospitalityOpportunities.astro';
 import { founderBios, houseStats, replyTime } from '../i18n/house';
 import heroBridge from '../assets/img/hero-bridge.jpg';
@@ -74,9 +77,9 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
     </div>
     <div class="hero-content wrap">
       <div class="hero-top">
-        <span class="eyebrow">A Hospitality &amp; Beverage House · Est. 2020</span>
+        <span class="eyebrow">LUXURY MOBILE BAR &amp; HOSPITALITY · EST. 2020</span>
         <span class="eyebrow dim" style="text-align:right;line-height:1.7">
-          New York · Tri-State<br />Miami · Downtown
+          New York · Tri-State<br />Miami · South Florida
         </span>
       </div>
 
@@ -86,18 +89,23 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
           <h1 class="display h-xl">A work of <em>art</em><br />in every pour.</h1>
           <div class="hero-cta">
             <a href="/contact#inquiry-form" class="btn btn-solid">Get a Quote</a>
-            <a href="#services" class="btn btn-ghost">Explore services</a>
+            <a href="#services" class="btn btn-hero-outline">Explore Services</a>
           </div>
         </div>
         <aside class="hero-aside">
-          WOA is a full-service luxury hospitality &amp; beverage house,
-          crafting elevated mobile bar experiences, cocktail programs and
-          curated activations for weddings, corporate events and brand moments
-          across <b style="color:var(--fg)">New York</b> and <b style="color:var(--fg)">Miami</b>.
+          <p class="hero-lede">
+            WOA brings luxury mobile bars, professional bartending, private hospitality
+            and curated brand experiences to <b>Miami</b> and <b>New York</b>.
+          </p>
           <div class="stat-row">
             {[houseStats.en.experience, houseStats.en.events].map((stat) => (
               <div class="stat"><b>{stat.b}</b><span>{stat.label}</span></div>
             ))}
+          </div>
+          <div class="hero-private">
+            <h2 class="display h-sm">{privateHospitality.en.title}</h2>
+            <p class="eyebrow">{privateHospitality.en.promise}</p>
+            <PrivateHospitalityLink lang="en" label={privateHospitality.en.ndaLink} />
           </div>
         </aside>
       </div>
@@ -105,7 +113,7 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
       <div class="hero-meta">
         <div class="markets">
           <a class="link-arrow" href="/new-york"><span class="dotmark" aria-hidden="true"></span>Explore New York →</a>
-          <a class="link-arrow" href="/miami"><span class="dotmark" aria-hidden="true"></span>Explore Miami</a>
+          <a class="link-arrow" href="/miami"><span class="dotmark" aria-hidden="true"></span>Explore Miami →</a>
         </div>
         <span>Featured · Weddings · Corporate · Brand Activations</span>
       </div>
@@ -284,6 +292,7 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
 
   <HomeTrust lang="en" />
   <ClientLogos lang="en" />
+  <PrivateHospitalityIntro lang="en" />
   <GoogleReviews lang="en" />
   <PressFeature lang="en" />
   <HospitalityOpportunities lang="en" />

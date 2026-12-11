@@ -5,6 +5,9 @@ type RefreshSlot =
   | 'home-hero'
   | 'mixology-classes'
   | 'miami-hero'
+  | 'miami-staffing'
+  | 'miami-full-service-mobile-bar'
+  | 'miami-mojito-cart'
   | 'bartending-staffing'
   | 'full-service-mobile-bar'
   | 'bar-consulting';

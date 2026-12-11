@@ -1,5 +1,6 @@
 ---
 // Shared site footer.
+import { privateHospitality, privateHospitalityPath } from '../i18n/private-hospitality';
 import type { Lang } from '../i18n/ui';
 import { t, localizePath } from '../i18n/utils';
 
@@ -40,6 +41,7 @@ const year = new Date().getFullYear();
           <li><a href={L('/staffing')}>{t(lang, 'footer.svc.bartenders')}</a></li>
           <li><a href={L('/classes')}>{t(lang, 'footer.svc.classes')}</a></li>
           <li><a href={L('/bar-rentals')}>{t(lang, 'footer.svc.rentals')}</a></li>
+          <li><a href={L(privateHospitalityPath)}>{privateHospitality[lang].title}</a></li>
         </ul>
       </div>
       <div>

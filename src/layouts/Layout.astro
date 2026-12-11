@@ -13,6 +13,8 @@ export interface Props {
   title: string;
   description?: string;
   breadcrumbLabel?: string;
+  useBrandShareImage?: boolean;
+  solidNav?: boolean;
   /** Locale override; defaults to detection from the URL (/es → es). */
   lang?: Lang;
   /** Extra stylesheet paths (under /styles) loaded after the global sheet. */
@@ -31,6 +33,8 @@ const defaultDescription = {
 const {
   title,
   breadcrumbLabel,
+  useBrandShareImage = false,
+  solidNav = false,
   description = defaultDescription[lang],
   styles = [],
   headScripts = [],
@@ -47,7 +51,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_LA';
 // Spanish-language knowledge result, and it carries no LinkedIn (per brand).
 const origin = Astro.site ? Astro.site.origin : 'https://www.woacocktails.com';
 const logoUrl = new URL(logoImg.src, Astro.site).href;
-const imageUrl = new URL(ogImage.src, Astro.site).href;
+const imageUrl = useBrandShareImage ? logoUrl : new URL(ogImage.src, Astro.site).href;
 const homeUrl = lang === 'es' ? `${origin}/es/` : `${origin}/`;
 const orgId = `${origin}/#organization`;
 
@@ -173,8 +177,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlt} />
-    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content={useBrandShareImage ? 'summary' : 'summary_large_image'} />
 
     {/* Structured data — Organization + WebSite (sitewide) and a localized
         BreadcrumbList on inner pages. Strongest on-page signal for sitelinks. */}
@@ -198,7 +202,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T74DWRHV"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <Nav lang={lang} />
+    <Nav lang={lang} solid={solidNav} />
     <slot />
     <Footer lang={lang} />
     <CookieConsent lang={lang} />

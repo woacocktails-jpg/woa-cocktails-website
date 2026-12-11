@@ -4,7 +4,7 @@
 import { services, type Lang } from '../i18n/ui';
 import { t, localizePath, stripLocale } from '../i18n/utils';
 
-const { lang = 'en' } = Astro.props as { lang?: Lang };
+const { lang = 'en', solid = false } = Astro.props as { lang?: Lang; solid?: boolean };
 
 const base = stripLocale(Astro.url.pathname);
 const isHome = base === '/';
@@ -12,6 +12,8 @@ const L = (path: string) => localizePath(path, lang);
 
 const otherLang: Lang = lang === 'es' ? 'en' : 'es';
 const switchHref = localizePath(base, otherLang);
+const languageLabel = t(lang, 'lang.label');
+const switchLabel = t(lang, 'lang.switchTo');
 
 const navServices = services.map((s) => ({
   num: s.num,
@@ -20,7 +22,7 @@ const navServices = services.map((s) => ({
 }));
 ---
 
-<nav class="nav" data-nav>
+<nav class:list={['nav', { 'nav-solid': solid }]} data-nav>
   <a href={L('/')} class="logo">
     <span class="seg"><span class="cap">W</span><span class="tail">ork</span></span>
     <span class="sep">·</span>
@@ -57,8 +59,8 @@ const navServices = services.map((s) => ({
     <a href={L('/contact#inquiry-form')}>{t(lang, 'nav.contact')}</a>
   </div>
   <div class="nav-right">
-    <a href={switchHref} class="nav-lang" aria-label={t(lang, 'lang.switchTo')} title={t(lang, 'lang.switchTo')}>
-      {t(lang, 'lang.label')}
+    <a href={switchHref} class="nav-lang" lang={otherLang} hreflang={otherLang} aria-label={`${languageLabel} · ${switchLabel}`} title={switchLabel}>
+      {languageLabel}
     </a>
     {
       !isHome && (
