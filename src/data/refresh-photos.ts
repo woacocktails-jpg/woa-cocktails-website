@@ -24,8 +24,8 @@ const images = import.meta.glob<ImageMetadata>('../assets/img/refresh/*.webp', {
 
 const descriptions: Partial<Record<RefreshSlot, Record<Lang, string>>> = {
   'home-hero': {
-    en: 'A ruby-red cocktail in a cut-glass rocks glass on a dark stone bar',
-    es: 'Un cóctel rojo rubí en un vaso de cristal tallado sobre una barra de piedra oscura',
+    en: 'Two cocktails on a dark stone bar, one with fresh mint and one ruby red',
+    es: 'Dos cócteles sobre una barra de piedra oscura, uno con menta fresca y otro de color rojo rubí',
   },
   'home-mixology-classes': {
     en: 'Corporate mixology workshop participants gather around a long table set with shakers, mixers, ice, and garnishes',

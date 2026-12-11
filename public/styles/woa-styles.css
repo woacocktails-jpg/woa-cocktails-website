@@ -404,7 +404,15 @@ section{position:relative}
 .hero-bg picture{display:block;height:100%}
 .hero-bg .refresh-home-hero{object-position:center 58%}
 @media (601px <= width <= 980px){.hero-bg .refresh-home-hero{object-position:64% center}}
-@media (max-width:600px){.hero-bg .refresh-home-hero{object-position:center}}
+@media (max-width:600px){
+  .hero-bg picture{
+    position:absolute;inset:clamp(95px,27vw,155px) 0 auto;
+    height:auto;aspect-ratio:1;
+    opacity:.78;
+    mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 34%,#000c 54%,#000c 65%,#000 81%,transparent);
+  }
+  .hero-bg .refresh-home-hero{object-position:center}
+}
 #svc-classes .svc-thumb img{object-position:center 25%}
 .hero-bg::after{
   content:"";position:absolute;inset:0;
