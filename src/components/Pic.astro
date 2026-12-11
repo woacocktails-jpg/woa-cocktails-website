@@ -12,7 +12,7 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   /** Layout role → drives the `sizes` hint and the candidate widths. */
-  kind?: 'hero' | 'full' | 'half' | 'card' | 'portrait' | 'bg' | 'thumb';
+  kind?: 'hero' | 'full' | 'half' | 'card' | 'service-card' | 'portrait' | 'bg' | 'thumb';
   /** LCP/hero image only: eager + fetchpriority=high. Everything else stays lazy. */
   priority?: boolean;
   class?: string;
@@ -37,6 +37,7 @@ const SIZES: Record<NonNullable<Props['kind']>, string> = {
   full: '100vw',
   half: '(max-width: 980px) 100vw, 50vw',
   card: '(max-width: 980px) 100vw, 33vw',
+  'service-card': '(max-width: 920px) 100vw, (max-width: 1499px) 50vw, 25vw',
   portrait: '(max-width: 980px) 50vw, 25vw',
   thumb: '(max-width: 980px) 180px, 240px',
 };
@@ -49,6 +50,7 @@ const CANDIDATES: Record<NonNullable<Props['kind']>, number[]> = {
   full: [640, 960, 1280, 1600, 1920],
   half: [480, 768, 1024, 1280],
   card: [400, 640, 768, 960],
+  'service-card': [400, 640, 768, 960, 1280],
   portrait: [320, 480, 640, 800],
   // Small fixed-size cards (e.g. the About constellation, ≤230px). Capped — the
   // native width is intentionally NOT appended, so a 200px slot never pulls a
@@ -56,19 +58,16 @@ const CANDIDATES: Record<NonNullable<Props['kind']>, number[]> = {
   thumb: [200, 320, 440],
 };
 
-const maxW = src.width;
-const base = (CANDIDATES[kind] ?? CANDIDATES.card).filter((w) => w < maxW);
-// For thumbnails, cap at the candidate list (don't serve the full-res source);
-// otherwise include the native width as the top candidate for retina sharpness.
-let widths = kind === 'thumb' ? [...new Set(base)] : [...new Set([...base, maxW])];
-if (widths.length === 0) widths = [maxW];
-widths.sort((a, b) => a - b);
+const candidates = CANDIDATES[kind];
+const maxWidth = Math.min(src.width, candidates[candidates.length - 1]);
+const widths = [...candidates.filter(width => width < maxWidth), maxWidth];
 const sizes = SIZES[kind] ?? SIZES.card;
 ---
 
 <Image
   src={src}
   alt={alt}
+  width={maxWidth}
   widths={widths}
   sizes={sizes}
   format="webp"

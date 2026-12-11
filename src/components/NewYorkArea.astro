@@ -20,10 +20,12 @@ const photos = import.meta.glob<{ default: ImageMetadata }>(
 );
 const image = (name: string) => photos[`../assets/img/${name}`].default;
 const group = newYorkCoverage.find(group => group.areas.includes(area));
-const nearby = (group?.areas ?? []).filter(item => item !== area);
+const nearby = area.slug === 'connecticut'
+  ? newYorkAreas.filter(item => ['westchester', 'new-rochelle', 'white-plains'].includes(item.slug))
+  : (group?.areas ?? []).filter(item => item !== area);
 ---
 
-<Layout lang={lang} title={`${title} | WOA Cocktails`} description={`${title}. ${focus}`} styles={['woa-service.css']}>
+<Layout lang={lang} title={`${title} | WOA Cocktails`} description={focus} breadcrumbLabel={name} styles={['woa-service.css']}>
   <main class:list={['svc-page', 'area', `layout-${variant}`]}>
     <section class="wrap area-hero">
       <div>
@@ -34,7 +36,7 @@ const nearby = (group?.areas ?? []).filter(item => item !== area);
         <p>{spanish ? 'Certificado de seguro disponible a solicitud.' : 'Certificate of insurance available on request.'}</p>
       </div>
       <figure>
-        <Pic src={image(area.event)} alt={spanish ? 'Ejemplo de servicio de barra de WOA' : 'Example of WOA event bar service'} kind="hero" priority />
+        <Pic src={image(area.event)} alt={spanish ? 'Ejemplo de servicio de barra de WOA' : 'Example of WOA event bar service'} kind="half" priority />
         <figcaption>{spanish ? 'Ejemplo de nuestro portafolio de eventos' : 'From the WOA event portfolio'}</figcaption>
       </figure>
     </section>
@@ -58,7 +60,7 @@ const nearby = (group?.areas ?? []).filter(item => item !== area);
     </section>
     <section class="svp-cta">
       <div class="wrap">
-        <h2 class="display">{spanish ? `Cuéntenos sobre su evento en ${name}` : `Tell us about your ${name} event`}</h2>
+        <h2 class="display">{spanish ? `Cuéntenos sobre su evento en ${name}` : `Tell us about your event in ${name}`}</h2>
         <p>{spanish ? 'Comparta la fecha, el lugar, el número de invitados y el servicio que necesita.' : 'Share your date, venue, guest count, and the service you need.'}</p>
         <a class="btn btn-solid" href={L('/contact#inquiry-form')}>{quote}</a>
       </div>

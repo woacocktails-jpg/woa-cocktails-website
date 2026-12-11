@@ -1,0 +1,45 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = {
+  en: {
+    heading: 'Let’s talk hospitality.',
+    body: 'If you’re a bartender or hospitality entrepreneur building a bar concept or looking for your next collaboration, we’d like to hear what you’re working on. Introduce yourself and tell us what you’d like to explore with WOA.',
+    action: 'Email WOA about opportunities',
+    subject: 'Hospitality opportunities with WOA',
+  },
+  es: {
+    heading: 'Hablemos de hospitalidad.',
+    body: 'Si es bartender o emprende en hospitalidad y está desarrollando un concepto de bar o buscando su próxima colaboración, nos interesa conocer su proyecto. Preséntese y cuéntenos qué le gustaría explorar con WOA.',
+    action: 'Escriba a WOA sobre oportunidades',
+    subject: 'Oportunidades de hospitalidad con WOA',
+  },
+}[lang];
+---
+<section class="opportunities" id="hospitality-opportunities" aria-labelledby="opportunities-title">
+  <div class="wrap opportunities-content">
+    <h2 class="display h-md" id="opportunities-title">{copy.heading}</h2>
+    <div>
+      <p>{copy.body}</p>
+      <a class="link-arrow" href={`mailto:hospitality@woacocktails.com?subject=${encodeURIComponent(copy.subject)}`}>
+        {copy.action} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .opportunities { border-top: 1px solid var(--line); }
+  .opportunities-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px clamp(32px, 7vw, 96px);
+    padding-block: clamp(36px, 6vw, 72px);
+  }
+  p { color: var(--fg-dim); max-width: 54ch; line-height: 1.7; margin-bottom: 14px; }
+  @media (max-width: 720px) {
+    .opportunities-content { grid-template-columns: 1fr; }
+  }
+</style>

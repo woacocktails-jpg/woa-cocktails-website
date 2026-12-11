@@ -1,4 +1,5 @@
 ---
+import { refreshPhoto, refreshPhotoAlt } from '../data/refresh-photos';
 import Layout from '../layouts/Layout.astro';
 import Pic from './Pic.astro';
 import GoogleReviews from './GoogleReviews.astro';
@@ -53,7 +54,7 @@ const gallery = [
         <p>{description}</p>
         <a class="btn btn-solid" href={L('/contact#inquiry-form')}>{quote}</a>
       </div>
-      <Pic src={photo0} alt={spanish ? 'Dos bartenders de WOA detrás de la barra de siete pies' : 'Two WOA bartenders behind the seven-foot bar'} kind="hero" priority />
+      <Pic src={refreshPhoto('miami-hero', photo0)} alt={refreshPhotoAlt('miami-hero', spanish ? 'Dos bartenders de WOA detrás de la barra de siete pies' : 'Two WOA bartenders behind the seven-foot bar', lang)} kind="half" priority />
     </section>
 
     <section class="wrap miami-section">

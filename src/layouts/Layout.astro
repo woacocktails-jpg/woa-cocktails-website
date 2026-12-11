@@ -12,6 +12,7 @@ import logoImg from '../assets/img/logo.png';
 export interface Props {
   title: string;
   description?: string;
+  breadcrumbLabel?: string;
   /** Locale override; defaults to detection from the URL (/es → es). */
   lang?: Lang;
   /** Extra stylesheet paths (under /styles) loaded after the global sheet. */
@@ -29,6 +30,7 @@ const defaultDescription = {
 
 const {
   title,
+  breadcrumbLabel,
   description = defaultDescription[lang],
   styles = [],
   headScripts = [],
@@ -67,6 +69,8 @@ const graph: Record<string, unknown>[] = [
     areaServed: [
       { '@type': 'City', name: 'New York City' },
       { '@type': 'City', name: 'Miami' },
+      { '@type': 'AdministrativeArea', name: 'Westchester County' },
+      { '@type': 'State', name: 'Connecticut' },
     ],
     knowsLanguage: ['en', 'es'],
     contactPoint: [
@@ -120,13 +124,23 @@ const routeLabel: Record<string, Record<Lang, string>> = {
   '/privacy': { en: 'Privacy Policy', es: 'Política de privacidad' },
   '/terms': { en: 'Terms', es: 'Términos' },
 };
-if (base !== '/' && routeLabel[base]) {
+const currentLabel = breadcrumbLabel ?? routeLabel[base]?.[lang];
+if (base !== '/' && currentLabel) {
+  const trail = [{ name: lang === 'es' ? 'Inicio' : 'Home', item: homeUrl }];
+  if (base.startsWith('/new-york/')) {
+    trail.push({
+      name: routeLabel['/new-york'][lang],
+      item: alternates('/new-york', Astro.site)[lang],
+    });
+  }
+  trail.push({ name: currentLabel, item: canonical });
   graph.push({
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: lang === 'es' ? 'Inicio' : 'Home', item: homeUrl },
-      { '@type': 'ListItem', position: 2, name: routeLabel[base][lang], item: canonical },
-    ],
+    itemListElement: trail.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      ...crumb,
+    })),
   });
 }
 const jsonLd = { '@context': 'https://schema.org', '@graph': graph };

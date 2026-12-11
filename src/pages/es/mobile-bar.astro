@@ -1,4 +1,5 @@
 ---
+import { refreshPhoto, refreshPhotoAlt } from '../../data/refresh-photos';
 import { replyTime, bookingMinimum } from '../../i18n/house';
 import Layout from '../../layouts/Layout.astro';
 import Pic from '../../components/Pic.astro';
@@ -8,6 +9,8 @@ import mbOfficeWhite from '../../assets/img/mb-office-white.jpg';
 import cocktailFoam from '../../assets/img/cocktail-foam.jpg';
 import PriceTag from '../../components/PriceTag.astro';
 import { priceFrom } from '../../i18n/pricing';
+
+const fullServicePhoto = refreshPhoto('full-service-mobile-bar', mbServices);
 
 const rentalRange = priceFrom('rentals', 'es');
 
@@ -187,8 +190,8 @@ const MB_FAQ = [
 
         <div class="mb-setup-spread">
           <figure class="mb-photo-tall">
-            <Pic src={mbServices} alt="Bartenders de WOA atendiendo una barra móvil en un rooftop con el skyline de Nueva York detrás" kind="portrait" />
-            <figcaption><span class="mono">[ barra móvil · rooftop, NYC ]</span></figcaption>
+            <Pic src={fullServicePhoto} alt={refreshPhotoAlt('full-service-mobile-bar', "Bartenders de WOA atendiendo una barra móvil en un rooftop con el skyline de Nueva York detrás", 'es')} kind="half" />
+            <figcaption><span class="mono">{fullServicePhoto === mbServices ? '[ barra móvil · rooftop, NYC ]' : '[ barra móvil WOA ]'}</span></figcaption>
           </figure>
           <div class="mb-setup-copy">
             <p class="mb-lede">

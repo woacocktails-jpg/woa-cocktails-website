@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href={L('/mobile-bar')}>{t(lang, 'footer.svc.mobilebar')}</a></li>
           <li><a href={L('/brand-experiences')}>{t(lang, 'footer.svc.takeovers')}</a></li>
-          <li><a href={L('/brand-experiences')}>{t(lang, 'footer.svc.consulting')}</a></li>
+          <li><a href={L('/brand-experiences#consulting')}>{t(lang, 'footer.svc.consulting')}</a></li>
           <li><a href={L('/staffing')}>{t(lang, 'footer.svc.bartenders')}</a></li>
           <li><a href={L('/classes')}>{t(lang, 'footer.svc.classes')}</a></li>
           <li><a href={L('/bar-rentals')}>{t(lang, 'footer.svc.rentals')}</a></li>
@@ -56,7 +56,7 @@ const year = new Date().getFullYear();
         <h2>{t(lang, 'footer.markets')}</h2>
         <ul>
           <li>
-            <b style="color:var(--fg)">{t(lang, 'footer.ny')}</b><br />
+            <a href={L('/new-york#areas-we-serve')} style="color:var(--fg)">{t(lang, 'footer.ny')}</a><br />
             <span style="color:var(--fg-mute);font-size:12px">{t(lang, 'footer.ny.sub')}</span>
           </li>
           <li style="margin-top:8px">

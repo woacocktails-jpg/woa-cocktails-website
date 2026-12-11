@@ -1,10 +1,12 @@
 ---
+import { refreshPhoto } from '../data/refresh-photos';
 import Layout from '../layouts/Layout.astro';
 import Pic from '../components/Pic.astro';
 import ClientLogos from '../components/ClientLogos.astro';
 import GoogleReviews from '../components/GoogleReviews.astro';
 import PressFeature from '../components/PressFeature.astro';
 import HomeTrust from '../components/HomeTrust.astro';
+import HospitalityOpportunities from '../components/HospitalityOpportunities.astro';
 import { founderBios, houseStats, replyTime } from '../i18n/house';
 import heroBridge from '../assets/img/hero-bridge.jpg';
 import framedFounders from '../assets/img/framed-founders.png';
@@ -23,7 +25,7 @@ import { priceFrom } from '../i18n/pricing';
 const SERVICES = [
   {
     id: 'svc-mobile-bar',
-    n: '01', img: heroPour, tag: 'Flagship', href: '/mobile-bar',
+    n: '01', img: refreshPhoto('full-service-mobile-bar', heroPour), tag: 'Flagship', href: '/mobile-bar',
     title: ['Full-Service ', 'Mobile Bar'], it: ' Experience',
     desc: 'Our signature experience. Luxury mobile bars, signature cocktails and a full hospitality team, curated end-to-end for weddings, private events and brand moments.',
     list: ['Luxury bar setup', 'Signature cocktails', 'Premium mixers & garnish', 'Bartenders & hosts', 'Setup & breakdown'],
@@ -31,7 +33,7 @@ const SERVICES = [
   },
   {
     id: 'svc-staffing',
-    n: '02', img: svcTeam, tag: 'Staffing', href: '/staffing',
+    n: '02', img: refreshPhoto('bartending-staffing', svcTeam), tag: 'Staffing', href: '/staffing',
     title: ['Bartending &', 'Hospitality'], it: ' Staffing',
     desc: 'Experienced bartenders and hospitality professionals trained in elevated, guest-focused service for private, corporate and luxury events.',
     list: ['Bartenders', 'Hosts & captains', 'Barbacks', 'Event leads'],
@@ -39,7 +41,7 @@ const SERVICES = [
   },
   {
     id: 'svc-classes',
-    n: '03', img: classHero, tag: 'Experiences', href: '/classes',
+    n: '03', img: refreshPhoto('mixology-classes', classHero), tag: 'Experiences', href: '/classes',
     title: ['Mixology'], it: ' Classes',
     desc: 'Interactive cocktail classes that combine entertainment, education and hospitality, led by professional mixologists, hands-on from first shake to final pour.',
     list: ['Team building', 'Brand activations', 'Private groups', 'Off-sites'],
@@ -68,7 +70,7 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
   {/* ── Hero ── */}
   <section class="hero" id="top">
     <div class="hero-bg">
-      <Pic src={heroBridge} alt="WOA Cocktails, luxury mobile bar service" kind="hero" priority />
+      <Pic src={refreshPhoto('home-hero', heroBridge)} alt="" kind="hero" priority />
     </div>
     <div class="hero-content wrap">
       <div class="hero-top">
@@ -167,7 +169,7 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
           SERVICES.map((s) => (
             <a class="svc-card" id={s.id} href={s.href}>
               <div class="svc-thumb">
-                <Pic src={s.img} alt={s.title.join('') + s.it} kind="card" />
+                <Pic src={s.img} alt="" kind="service-card" />
                 <span class="svc-num">{s.n}</span>
                 <span class="svc-tag">{s.tag}</span>
               </div>
@@ -284,6 +286,7 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
   <ClientLogos lang="en" />
   <GoogleReviews lang="en" />
   <PressFeature lang="en" />
+  <HospitalityOpportunities lang="en" />
 
   {/* ── CTA Band ── */}
   <section class="cta-band" id="contact">
