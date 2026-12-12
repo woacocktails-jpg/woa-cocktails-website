@@ -5,6 +5,7 @@ import CookieConsent from './CookieConsent.astro';
 import Footer from './Footer.astro';
 import GoogleReviews from './GoogleReviews.astro';
 import Pic from './Pic.astro';
+import WoaWordmark from './WoaWordmark.astro';
 import { googleReviews } from '../data/google-reviews';
 import { houseStats } from '../i18n/house';
 import { lpCartContent } from '../i18n/lp-cart';
@@ -13,6 +14,7 @@ import type { Lang } from '../i18n/ui';
 import { localizePath } from '../i18n/utils';
 import heroPhoto from '../assets/img/refresh/miami-staffing.webp';
 import barPhoto from '../assets/img/refresh/full-service-mobile-bar.webp';
+import sprayPhoto from '../assets/img/refresh/bar-consulting.webp';
 import eventPhoto from '../assets/img/miami/coconut-service.webp';
 import cocktailPhoto from '../assets/img/refresh/home-hero.webp';
 import creamBarPhoto from '../assets/img/refresh/miami-hero.webp';
@@ -51,7 +53,7 @@ const faqSchema = {
 <div class="lp">
   <header class="lp-nav">
     <div class="lp-wrap lp-nav-inner">
-      <a href={local('/')} class="lp-wordmark" aria-label={c.brand}>WOA<span aria-hidden="true"></span></a>
+      <WoaWordmark href={local('/')} class="lp-wordmark lp-header-mark" label={`${c.brand} · Work of Art`} />
       <div class="lp-nav-actions">
         <a class="lp-language" href={spanish ? '/mobile-bar-cart' : '/es/mobile-bar-cart'} hreflang={spanish ? 'en' : 'es'} lang={spanish ? 'en' : 'es'}>
           {spanish ? 'English' : 'Español'}
@@ -100,10 +102,15 @@ const faqSchema = {
     </section>
 
     <section class="lp-wrap lp-section lp-split lp-experience" id="experience">
-      <figure>
-        <Pic src={barPhoto} alt={c.experience.photoAlt} kind="half" />
-      </figure>
-      <div>
+      <div class="lp-experience-photos">
+        <figure data-lp-reveal>
+          <Pic src={barPhoto} alt={c.experience.photoAlt} kind="half" />
+        </figure>
+        <figure class="lp-spray-photo" data-lp-reveal>
+          <Pic src={sprayPhoto} alt={c.experience.sprayAlt} kind="portrait" sizes="(max-width: 540px) 58vw, 250px" />
+        </figure>
+      </div>
+      <div class="lp-experience-copy" data-lp-reveal>
         <h2>{c.experience.title}</h2>
         <p class="lp-intro">{c.experience.intro}</p>
         <h3>{c.experience.included}</h3>
@@ -113,7 +120,7 @@ const faqSchema = {
         <h3>{c.experience.upgrades}</h3>
         <p>{c.experience.upgradeDetails}</p>
         <div class="lp-price" id="prices">
-          <h3>{c.experience.price}</h3>
+          <h3>{c.experience.priceLabel} <span>{c.experience.price}</span></h3>
           <p>{c.experience.quote}</p>
           <p class="lp-package-terms">{c.experience.terms}</p>
           <a href="#book" class="btn btn-solid" data-cta="prices">{c.cta}</a>
@@ -157,7 +164,7 @@ const faqSchema = {
       </dl>
     </section>
 
-    <GoogleReviews lang={lang} market="miami" featuredOnly />
+    <GoogleReviews lang={lang} market="miami" featuredOnly carousel />
 
     <section class="lp-wrap lp-section" id="how">
       <h2>{c.how.title}</h2>
@@ -166,6 +173,7 @@ const faqSchema = {
           <li><h3>{title}</h3><p>{description}</p></li>
         ))}
       </ol>
+      <a href="#book" class="btn btn-solid lp-how-cta" data-cta="how">{c.cta} <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="lp-band lp-book" id="book" tabindex="-1" aria-labelledby="book-title">
@@ -239,7 +247,9 @@ const faqSchema = {
     </section>
   </main>
 
-  <Footer lang={lang} />
+  <Footer lang={lang}>
+    <WoaWordmark slot="brand" href="#top" class="lp-wordmark lp-footer-mark" label={`${c.brand} · Work of Art`} />
+  </Footer>
   <div class="lp-sticky">
     <a href="#book" class="btn btn-solid" data-cta="sticky">{c.cta}</a>
     <a href={phone} class="btn btn-ghost" data-cta="sticky-call">{c.book.call}</a>
@@ -251,17 +261,70 @@ const faqSchema = {
 <script>
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  const headerMark = document.querySelector('.lp-header-mark');
+  if (headerMark && !reducedMotion.matches) {
+    window.setTimeout(() => {
+      if (reducedMotion.matches) return;
+      headerMark.classList.add('peek');
+      window.setTimeout(() => headerMark.classList.remove('peek'), 1800);
+    }, 320);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-review-carousel]').forEach(carousel => {
+    const track = carousel.querySelector<HTMLElement>('.lp-review-track');
+    const controls = carousel.querySelector<HTMLElement>('.lp-review-controls');
+    const status = carousel.querySelector<HTMLElement>('[data-review-status]');
+    if (!track || !controls || !status) return;
+
+    const cards = [...track.querySelectorAll<HTMLElement>('.testi-card')];
+    if (cards.length < 2) return;
+
+    let current = 0;
+    let scrollFrame = 0;
+    const position = (index: number) => cards[index].offsetLeft - cards[0].offsetLeft;
+    const show = (step: number) => {
+      const index = (current + step + cards.length) % cards.length;
+      track.scrollTo({ left: position(index), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    };
+
+    cards[0].classList.add('is-current');
+    controls.hidden = false;
+    controls.querySelector('[data-review-prev]')?.addEventListener('click', () => show(-1));
+    controls.querySelector('[data-review-next]')?.addEventListener('click', () => show(1));
+    track.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    track.addEventListener('scroll', () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const index = cards.reduce((closest, _, candidate) =>
+          Math.abs(position(candidate) - track.scrollLeft) < Math.abs(position(closest) - track.scrollLeft)
+            ? candidate : closest, current);
+        if (index === current) return;
+        cards[current].classList.remove('is-current');
+        cards[index].classList.add('is-current');
+        current = index;
+        status.textContent = cards[index].querySelector('figcaption')?.textContent ?? '';
+      });
+    }, { passive: true });
+  });
+
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const sectionObserver = new IntersectionObserver((entries, observer) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        entry.target.classList.add('lp-entered');
+        entry.target.classList.add(entry.target.matches('.lp-footer-mark') ? 'peek' : 'lp-entered');
         observer.unobserve(entry.target);
       }
     }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-    document.querySelectorAll('.lp main > section:not(.lp-hero)').forEach(section => {
+    document.querySelectorAll('.lp main > section:not(.lp-hero, .lp-experience), [data-lp-reveal], .lp-footer-mark').forEach(section => {
       // Above-the-fold content is already visible when the page starts.
-      if (section.getBoundingClientRect().top >= innerHeight) sectionObserver.observe(section);
+      if (section.matches('.lp-footer-mark, #how, #testimonials') || section.getBoundingClientRect().top >= innerHeight) {
+        sectionObserver.observe(section);
+      }
     });
 
     const formatCount = new Intl.NumberFormat('en-US');

@@ -30,7 +30,7 @@ export const lpCartContent = {
     },
     experience: {
       title: 'The Full Mobile Bar Experience',
-      intro: 'A bar designed for your event, a personalized cocktail menu and a team that looks after your guests from the first pour to the last.',
+      intro: 'A custom cocktail menu and attentive bar service, tailored to your event.',
       included: 'What’s included',
       items: [
         'Professional WOA mixologists and bartenders',
@@ -41,10 +41,12 @@ export const lpCartContent = {
       ],
       upgrades: 'Optional upgrades',
       upgradeDetails: 'Premium glassware, custom ice, additional staffing and personalized event enhancements.',
-      price: `Full Mobile Bar Experiences Starting at ${full}`,
+      priceLabel: 'Full Mobile Bar Experiences Starting at',
+      price: full,
       quote: 'Your proposal reflects your guest count, service duration, location and event requirements.',
       terms: 'We work with licensed third-party vendors when applicable. Your proposal identifies any package exclusions and separate vendor charges before you book.',
       photoAlt: 'Four WOA staff behind a white mobile bar with a gold front and a fully stocked station.',
+      sprayAlt: 'A fine aromatic mist is sprayed over a frothy cocktail in a stemmed glass.',
     },
     events: {
       title: 'Events We Serve',
@@ -120,7 +122,7 @@ export const lpCartContent = {
     },
     experience: {
       title: 'La experiencia completa de barra móvil',
-      intro: 'Una barra pensada para su evento, una carta de cócteles a medida y un equipo que cuida de sus invitados desde la primera copa hasta la última.',
+      intro: 'Una carta de cócteles a medida y un servicio de barra atento para su evento.',
       included: 'Qué incluye',
       items: [
         'Mixólogos y bartenders profesionales de WOA',
@@ -131,10 +133,12 @@ export const lpCartContent = {
       ],
       upgrades: 'Servicios opcionales',
       upgradeDetails: 'Cristalería premium, hielo personalizado, personal adicional y detalles a medida para su evento.',
-      price: `Experiencias completas de barra móvil desde ${full}`,
+      priceLabel: 'Experiencias completas de barra móvil desde',
+      price: full,
       quote: 'Su propuesta se ajusta al número de invitados, la duración del servicio, la ubicación y los detalles de su evento.',
       terms: 'Cuando corresponde, colaboramos con proveedores externos autorizados. Antes de reservar, su propuesta indicará qué queda fuera del paquete y cualquier cargo adicional de estos proveedores.',
       photoAlt: 'Cuatro integrantes de WOA detrás de una barra móvil blanca con frente dorado y una estación bien equipada.',
+      sprayAlt: 'Una fina bruma aromática sobre un cóctel espumoso en una copa de tallo.',
     },
     events: {
       title: 'Eventos que atendemos',

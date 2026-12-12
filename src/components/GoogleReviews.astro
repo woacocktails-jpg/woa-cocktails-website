@@ -6,19 +6,26 @@ interface Props {
   lang: Lang;
   market?: ReviewMarket;
   featuredOnly?: boolean;
+  carousel?: boolean;
 }
 
-const { lang, market, featuredOnly = false } = Astro.props;
+const { lang, market, featuredOnly = false, carousel = false } = Astro.props;
 const markets: ReviewMarket[] = market ? [market] : ['nyc', 'miami'];
 const copy = {
   en: {
     label: 'From our hosts',
+    previous: 'Previous review',
+    next: 'Next review',
+    browse: 'Browse customer reviews',
     title: 'Google Reviews',
     google: featuredOnly ? 'Read More Google Reviews' : 'View on Google Maps',
     rating: (value: number) => `${value} out of 5 stars`,
   },
   es: {
     label: 'De nuestros anfitriones',
+    previous: 'Reseña anterior',
+    next: 'Siguiente reseña',
+    browse: 'Explorar reseñas de clientes',
     title: 'Reseñas de Google',
     google: featuredOnly ? 'Leer más reseñas en Google' : 'Ver en Google Maps',
     rating: (value: number) => `${value} de 5 estrellas`,
@@ -34,15 +41,25 @@ const copy = {
     </div>
     {markets.map((key) => {
       const location = googleReviews[key];
+      const reviews = market && !featuredOnly ? location.reviews : location.featured;
+      const trackId = carousel ? `review-track-${key}` : undefined;
       return (
-        <section class="review-market" aria-labelledby={`reviews-${key}`}>
+        <section class="review-market" aria-labelledby={`reviews-${key}`} data-review-carousel={carousel || undefined}>
           <div class="market-heading">
             <h3 id={`reviews-${key}`} class="display">{location.name[lang]}</h3>
-            <a class="link-arrow" href={location.mapsUrl}
+            <a class:list={['link-arrow', { 'lp-reviews-link': carousel }]} href={location.mapsUrl}
                aria-label={`${copy.google} · ${location.name[lang]}`}>{copy.google}</a>
           </div>
-          <div class="testi-grid google-reviews">
-            {(market && !featuredOnly ? location.reviews : location.featured).map((review) => (
+          {carousel && (
+            <div class="lp-review-controls" hidden>
+              <button type="button" aria-label={copy.previous} aria-controls={trackId} data-review-prev>←</button>
+              <button type="button" aria-label={copy.next} aria-controls={trackId} data-review-next>→</button>
+              <span class="visually-hidden" aria-live="polite" aria-atomic="true" data-review-status></span>
+            </div>
+          )}
+          <div class:list={['testi-grid google-reviews', { 'lp-review-track': carousel }]} id={trackId}
+            tabindex={carousel ? 0 : undefined} role={carousel ? 'group' : undefined} aria-label={carousel ? copy.browse : undefined}>
+            {reviews.map((review) => (
               <figure class="testi-card">
                 <div class="stars">
                   <span aria-hidden="true">{'★ '.repeat(review.rating).trim()}</span>
