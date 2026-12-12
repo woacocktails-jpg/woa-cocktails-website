@@ -21,8 +21,7 @@ const AMOUNT = {
   bartending: '$275',
   mobileBar: '$850',
   classes: '$55',
-  rentalsFrom: '$125',
-  rentalsTo: '$650',
+  rentals: '$275',
 } as const;
 
 export const NYC_RENTAL_PRICES = {
@@ -46,7 +45,7 @@ export interface ServicePrice {
   amount: string;
   /**
    * Qualifier that follows the figure, where one adds information:
-   * "per person", "to $650". Services that are simply "starting at X" have
+   * "per person". Services that are simply "starting at X" have
    * no qualifier, so the label alone reads correctly.
    */
   unit?: Record<Lang, string>;
@@ -88,20 +87,28 @@ export const PRICING: Record<ServiceKey, ServicePrice> = {
   rentals: {
     key: 'rentals',
     path: '/bar-rentals',
-    amount: AMOUNT.rentalsFrom,
-    unit: { en: `to ${AMOUNT.rentalsTo}`, es: `a ${AMOUNT.rentalsTo}` },
-    from: {
-      en: `${AMOUNT.rentalsFrom} to ${AMOUNT.rentalsTo}`,
-      es: `de ${AMOUNT.rentalsFrom} a ${AMOUNT.rentalsTo}`,
-    },
+    amount: AMOUNT.rentals,
+    from: { en: `from ${AMOUNT.rentals}`, es: `desde ${AMOUNT.rentals}` },
     name: { en: 'Bar rentals', es: 'Renta de barras' },
   },
 };
 
+export const MIAMI_RENTAL = {
+  en: {
+    starting: `Luxury Bar Rentals Starting at ${AMOUNT.rentals}`,
+    included: 'Delivery, professional setup, breakdown and pickup included.',
+    tagline: 'You provide the space — we take care of the rest.',
+  },
+  es: {
+    starting: `Renta de barras de lujo desde ${AMOUNT.rentals}`,
+    included: 'Incluye entrega, montaje profesional, desmontaje y recogida.',
+    tagline: 'Usted pone el espacio y nosotros nos encargamos del resto.',
+  },
+} as const;
+
 /**
  * The four core service lines, in the order the client presents them.
- * Used by the pricing page, the home rail and the landing page strip so the
- * running order never drifts between surfaces either.
+ * Used by the shared pricing page.
  */
 export const PRICE_ORDER: ServiceKey[] = ['bartending', 'mobilebar', 'classes', 'rentals'];
 

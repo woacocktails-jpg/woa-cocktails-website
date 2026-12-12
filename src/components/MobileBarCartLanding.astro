@@ -1,429 +1,252 @@
 ---
-// MobileBarCartLanding — every section of the paid Mobile Bar Cart landing
-// page, rendered from a locale content object so EN and ES stay structurally
-// identical. Ported from woa-lp-cart.jsx (React) → static Astro markup. The
-// tracking surface + deferred Calendly/Tally loaders live in LandingLayout.
 import { getImage } from 'astro:assets';
-import Pic from './Pic.astro';
-import Footer from './Footer.astro';
 import CookieConsent from './CookieConsent.astro';
+import Footer from './Footer.astro';
+import GoogleReviews from './GoogleReviews.astro';
+import Pic from './Pic.astro';
+import { googleReviews } from '../data/google-reviews';
+import { houseStats } from '../i18n/house';
+import { lpCartContent } from '../i18n/lp-cart';
+import { areaPath, coverage } from '../i18n/south-florida';
+import type { Lang } from '../i18n/ui';
 import { localizePath } from '../i18n/utils';
-import type { LpContent, Lang } from '../i18n/lp-cart';
-import { priceLines } from '../i18n/pricing';
-import { isPromoLive, promoCopy } from '../i18n/promo';
-// Real event photography delivered Oct 2026. The hero is a live wedding
-// service shot; the gallery below carries setups, service and guests.
-import heroDuo from '../assets/img/ev-wedding-duo.webp';
-import shotBartender from '../assets/img/ev-wedding-bartender.webp';
-import shotMenu from '../assets/img/ev-wedding-menu.webp';
-import shotHappyHour from '../assets/img/ev-happyhour-bar.webp';
-import shotOpening from '../assets/img/ev-opening-team.webp';
-import shotActivation from '../assets/img/ev-activation-mocktails.jpg';
-import shotWine from '../assets/img/ev-opening-wine.webp';
-import heroPuma from '../assets/img/mb-hero-puma.webp';
+import heroPhoto from '../assets/img/refresh/miami-staffing.webp';
+import barPhoto from '../assets/img/refresh/full-service-mobile-bar.webp';
+import eventPhoto from '../assets/img/refresh/home-mixology-classes.webp';
+import cocktailPhoto from '../assets/img/refresh/home-hero.webp';
+import creamBarPhoto from '../assets/img/refresh/miami-hero.webp';
 
-export interface Props {
+interface Props {
   lang: Lang;
-  content: LpContent;
 }
 
-const { lang, content: c } = Astro.props;
-const TEL = 'tel:+12159390476';
-const callAria = lang === 'es' ? 'Llamar a WOA' : 'Call WOA';
-const homeHref = localizePath('/', lang);
-
-// Limited-time offer. One flag in src/i18n/promo.ts drops the band, the hero
-// pill and nothing else; it also expires itself after the book-by date.
-const promoLive = isPromoLive();
-const promo = promoCopy[lang];
-
-// Starting prices for all four service lines, straight from the rate card.
-const rates = priceLines(lang);
-
-// Gallery photography, in the order the captions are written. The hero shot is
-// deliberately not repeated here.
-const shots = [shotBartender, shotMenu, shotHappyHour, shotOpening, shotActivation, shotWine];
-
-// Hero = the LCP element. Build the optimized image up front so we can BOTH
-// render it and emit a matching <link rel=preload> (kicks the fetch off during
-// CSS parse instead of after layout → faster LCP for the paid ad). Quality 72
-// is plenty under the dark scrim; extra width steps let phones pick a lighter file.
+const { lang } = Astro.props;
+const c = lpCartContent[lang];
+const spanish = lang === 'es';
+const local = (path: string) => localizePath(path, lang);
+const phone = 'tel:+12159390476';
+const heroSizes = '(max-width: 760px) 100vw, (max-width: 1440px) 53vw, 760px';
 const hero = await getImage({
-  src: heroDuo,
-  widths: [480, 640, 768, 960],
-  sizes: '100vw',
+  src: heroPhoto,
+  widths: [360, 480, 640, 800, 1000].filter(width => width < heroPhoto.width).concat(Math.min(heroPhoto.width, 1280)),
   format: 'webp',
-  quality: 72,
 });
+const markets = ['miami-beach', 'brickell', 'coral-gables', 'key-biscayne', 'fort-lauderdale', 'boca-raton'];
+const brands = [
+  { name: 'PUMA', asset: 'puma' },
+  { name: 'Ligne Roset', asset: 'ligne-roset' },
+  { name: 'Solana', asset: 'solana' },
+];
+const services = ['/staffing', '/bar-rentals', '/classes'];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: c.faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
 ---
 
-{/* LCP preload — matches the hero <img> below (same getImage result). */}
-<link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />
+<link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcSet.attribute} imagesizes={heroSizes} fetchpriority="high" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
 <div class="lp">
-  {/* ── Simplified header: animated WOA logo + ONE cta ── */}
-  <nav class="lp-nav" data-nav>
-    <a href={homeHref} class="logo">
-      <span class="seg"><span class="cap">W</span><span class="tail">ork</span></span>
-      <span class="sep">·</span>
-      <span class="seg"><span class="cap">O</span><span class="tail">f</span></span>
-      <span class="sep">·</span>
-      <span class="seg"><span class="cap">A</span><span class="tail">rt</span></span>
-      <span class="diamond" aria-hidden="true"></span>
-    </a>
-    <a href="#book" class="btn btn-solid lp-nav-cta" data-cta="nav">
-      {c.cta} <span class="arr">→</span>
-    </a>
-  </nav>
+  <header class="lp-nav">
+    <div class="lp-wrap lp-nav-inner">
+      <a href={local('/')} class="lp-wordmark" aria-label={c.brand}>WOA<span aria-hidden="true"></span></a>
+      <div class="lp-nav-actions">
+        <a class="lp-language" href={spanish ? '/mobile-bar-cart' : '/es/mobile-bar-cart'} hreflang={spanish ? 'en' : 'es'} lang={spanish ? 'en' : 'es'}>
+          {spanish ? 'English' : 'Español'}
+        </a>
+        <a href="#book" class="btn btn-solid" data-cta="nav">{c.cta}</a>
+      </div>
+    </div>
+  </header>
 
-  <main>
-    {/* ── Hero — the cart is the hero. LCP = the cart photo. ── */}
-    <section class="lp-hero" id="top">
-      <div class="lp-hero-bg">
+  <main id="top">
+    <section class="lp-hero lp-wrap" aria-labelledby="hero-title">
+      <div class="lp-hero-copy">
+        <p class="lp-kicker">WOA COCKTAILS <span aria-hidden="true">/</span> MIAMI</p>
+        <h1 id="hero-title">{c.hero.title}</h1>
+        <p class="lp-intro">{c.hero.intro}</p>
+        <div class="lp-actions">
+          <a href="#book" class="btn btn-solid" data-cta="hero">{c.cta}</a>
+          <a href="#experience" class="lp-text-link" data-cta="hero-experience">{c.hero.explore}<span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="lp-hero-media">
         <img
           src={hero.src}
           srcset={hero.srcSet.attribute}
-          sizes="100vw"
-          alt={c.hero.bgAlt}
-          width={heroDuo.width}
-          height={heroDuo.height}
-          fetchpriority="high"
-          decoding="async"
+          sizes={heroSizes}
+          width={heroPhoto.width}
+          height={heroPhoto.height}
+          alt={c.hero.alt}
           loading="eager"
+          decoding="async"
+          fetchpriority="high"
         />
       </div>
-      <div class="lp-hero-inner">
-        <div class="lp-hero-eyebrow">
-          <span class="dot" aria-hidden="true"></span>
-          <span class="eyebrow">{c.hero.eyebrow}</span>
+    </section>
+
+    <section class="lp-offer" id="offer">
+      <div class="lp-wrap lp-offer-inner">
+        <div>
+          <h2>{c.offer.title}</h2>
+          <p>{c.offer.intro}</p>
         </div>
-
-        <h1>
-          {c.hero.h1Line1}<br />{c.hero.h1Line2Lead}<em>{c.hero.h1Emph}</em>
-        </h1>
-
-        <p class="lp-hero-sub" set:html={c.hero.sub} />
-
-        <div class="lp-hero-area">
-          {c.hero.area.map((chip, i) => (
-            <>
-              <span set:html={chip} />
-              {i < c.hero.area.length - 1 && <span class="sep">◆</span>}
-            </>
-          ))}
+        <div>
+          <a class="btn btn-ghost" href="#book" data-cta="offer">{c.offer.cta}</a>
+          <p class="lp-offer-terms">{c.offer.terms} {c.alcohol}</p>
         </div>
-
-        {promoLive && (
-          <div class="lp-offer-pill">
-            <span class="tag">{promo.pillTag}</span>
-            <span class="txt">{promo.pillText}</span>
-          </div>
-        )}
-
-        <div class="lp-hero-cta">
-          <a href="#book" class="btn btn-solid" data-cta="hero">
-            {c.cta} <span class="arr">→</span>
-          </a>
-          <a href={TEL} class="btn btn-ghost" data-cta="hero-call">{c.hero.call}</a>
-        </div>
-
       </div>
     </section>
 
-    {/* ── Limited-time offer — SWAPPABLE MODULE.
-           Copy, the master switch and the book-by date all live in
-           src/i18n/promo.ts. Set `ACTIVE = false` there to pull it, or let it
-           expire itself after the deadline. Nothing else on the page changes. */}
-    {promoLive && (
-      <section class="lp-offer" id="offer" aria-label={promo.aria}>
-        <div class="wrap">
-          <div class="lp-offer-inner">
-            <div>
-              <span class="eyebrow amber">{promo.eyebrow}</span>
-              <div class="lp-offer-free lp-offer-head" style="margin-top:14px">
-                {promo.headLine1}<br /><em>{promo.headLine2}</em>
-              </div>
-              <p class="lp-offer-lead lp-offer-sentence">{promo.lead}</p>
-              <a href="#book" class="btn btn-solid lp-offer-cta" data-cta="offer">
-                {c.cta} <span class="arr">→</span>
-              </a>
-            </div>
-            <div>
-              <span class="eyebrow dim">{promo.termsLabel}</span>
-              <ul class="lp-offer-terms" style="margin-top:14px">
-                {promo.terms.map((term) => (
-                  <li>
-                    <span class="n">{term.n}</span>
-                    <span class="t">{term.t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+    <section class="lp-wrap lp-section lp-split lp-experience" id="experience">
+      <figure>
+        <Pic src={barPhoto} alt={c.experience.photoAlt} kind="half" />
+      </figure>
+      <div>
+        <h2>{c.experience.title}</h2>
+        <p class="lp-intro">{c.experience.intro}</p>
+        <h3>{c.experience.included}</h3>
+        <ul class="lp-inclusions">
+          {c.experience.items.map(item => <li>{item}</li>)}
+        </ul>
+        <h3>{c.experience.upgrades}</h3>
+        <p>{c.experience.upgradeDetails}</p>
+        <div class="lp-price" id="prices">
+          <h3>{c.experience.price}</h3>
+          <p>{c.experience.quote}</p>
+          <a href="#book" class="btn btn-solid" data-cta="prices">{c.cta}</a>
         </div>
-      </section>
-    )}
+      </div>
+    </section>
 
-    {/* ── What you get ── */}
-    <section class="lp-section" id="experience">
-      <div class="wrap">
-        <div class="lp-head">
-          <div class="ix">{c.get.ix}</div>
-          <h2>{c.get.h2Lead}<span class="it">{c.get.h2It}</span></h2>
-          <p>{c.get.intro}</p>
-        </div>
-        <div class="lp-get-grid">
-          <figure class="lp-get-photo">
-            <Pic src={heroPuma} alt={c.get.photoAlt} kind="portrait" />
-            <figcaption>{c.get.photoCap}</figcaption>
+    <section class="lp-band" id="gallery">
+      <div class="lp-wrap lp-section">
+        <div class="lp-split lp-events">
+          <div>
+            <h2>{c.events.title}</h2>
+            <p class="lp-intro">{c.events.intro}</p>
+            <ul class="lp-event-list">
+              {c.events.types.map(type => <li>{type}</li>)}
+            </ul>
+          </div>
+          <figure>
+            <Pic src={eventPhoto} alt={c.events.photoAlt} kind="half" />
           </figure>
-          <div>
-            <div class="lp-feats">
-              {c.get.features.map((f) => (
-                <div class="lp-feat">
-                  <span class="n">{f.n}</span>
-                  <div>
-                    <h3 set:html={f.h} />
-                    <p set:html={f.p} />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div class="lp-incl">
-              <span class="eyebrow dim">{c.get.inclLabel}</span>
-              <ul>
-                {c.get.incl.map((item) => (
-                  <li><span class="d" aria-hidden="true"></span>{item}</li>
+        </div>
+        <div class="lp-photo-pair">
+          <Pic src={cocktailPhoto} alt={c.events.photos[0]} kind="half" />
+          <Pic src={creamBarPhoto} alt={c.events.photos[1]} kind="half" />
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-wrap lp-section lp-cred" id="why">
+      <h2>{c.brands}</h2>
+      <ul class="lp-brand-list" role="list">
+        {brands.map(brand => (
+          <li><img src={`/client-logos/${brand.asset}.webp`} alt={brand.name} width="116" height="51" loading="lazy" decoding="async" /></li>
+        ))}
+      </ul>
+      <dl class="lp-stats">
+        {Object.values(houseStats[lang]).map(stat => (
+          <div><dt>{stat.label}</dt><dd>{stat.b}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <GoogleReviews lang={lang} market="miami" featuredOnly />
+
+    <section class="lp-wrap lp-section" id="how">
+      <h2>{c.how.title}</h2>
+      <ol class="lp-steps">
+        {c.how.steps.map(([title, description]) => (
+          <li><h3>{title}</h3><p>{description}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="lp-band lp-book" id="book" tabindex="-1" aria-labelledby="book-title">
+      <div class="lp-wrap lp-section lp-book-inner">
+        <div>
+          <h2 id="book-title">{c.cta}</h2>
+          <p class="lp-intro">{c.book.intro}</p>
+          <p class="lp-contact-label">{c.book.contact}</p>
+          <div class="lp-contact">
+            <a href={phone} data-cta="call">{c.book.call} · 215-939-0476</a>
+            <a href="mailto:hospitality@woacocktails.com">{c.book.email}</a>
+          </div>
+          <details class="lp-schedule" data-schedule>
+            <summary>{c.book.schedule}</summary>
+            <div class="lp-calendly" data-embed-calendly aria-label={c.book.calendarTitle}></div>
+          </details>
+        </div>
+        <div class="lp-form-surface">
+          <iframe
+            loading="lazy"
+            height="1100"
+            title={c.book.tallyTitle}
+            class="lp-tally"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-wrap lp-section" id="faq">
+      <h2>{c.faqTitle}</h2>
+      <div class="lp-faq">
+        {c.faq.map(({ q, a }) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="lp-band" id="area">
+      <div class="lp-wrap lp-section">
+        <h2>{c.area.title}</h2>
+        <p class="lp-intro">{c.area.intro}</p>
+        <ul class="lp-county-list" role="list">
+          {coverage.map((county, i) => (
+            <li>
+              <h3>{c.area.counties[i]}</h3>
+              <ul class="lp-area-links" role="list">
+                {markets.flatMap(slug => county.filter(area => area.slug === slug)).map(area => (
+                  <li><a href={local(areaPath(area.slug))}>{area.name}</a></li>
                 ))}
               </ul>
-              <p class="lp-incl-foot">{c.get.inclFoot}</p>
-            </div>
-            <div class="lp-price">
-              <div class="lp-price-main">
-                <span class="from">{c.get.priceFrom}</span>
-                <b>{c.get.priceAmount}</b>
-              </div>
-              <p set:html={c.get.priceNote} />
-            </div>
-            <div class="lp-occasions">
-              {c.get.occasions.map((o) => (
-                <span><b>·</b> {o}</span>
-              ))}
-            </div>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
+        <a class="lp-text-link" href={googleReviews.miami.mapsUrl}>{c.area.maps}<span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    {/* ── Starting prices — all four service lines, from the shared rate
-           card (src/i18n/pricing.ts). Identical figures to /pricing. ── */}
-    <section class="lp-section lp-rates-sec" id="prices">
-      <div class="wrap">
-        <div class="lp-head">
-          <div class="ix">{c.prices.ix}</div>
-          <h2>{c.prices.h2Lead}<span class="it">{c.prices.h2It}</span></h2>
-          <p>{c.prices.intro}</p>
-        </div>
-        <div class="lp-rates">
-          {rates.map((r) => (
-            <div class="lp-rate">
-              <span class="name">{r.label}</span>
-              <span class="fig">
-                <b>{r.amount}</b>{r.unitLabel && <span class="unit">{r.unitLabel}</span>}
-              </span>
-              {r.conditionLabel && <span class="cond">{r.conditionLabel}</span>}
-            </div>
-          ))}
-        </div>
-        <div class="lp-rates-foot">
-          <p>{c.prices.note}</p>
-          <a href="#book" class="btn btn-ghost" data-cta="prices">
-            {c.prices.cta} <span class="arr">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    {/* ── Real event photography ── */}
-    <section class="lp-section lp-gallery-sec" id="gallery">
-      <div class="wrap">
-        <div class="lp-head">
-          <div class="ix">{c.gallery.ix}</div>
-          <h2>{c.gallery.h2Lead}<span class="it">{c.gallery.h2It}</span></h2>
-          <p>{c.gallery.intro}</p>
-        </div>
-        <div class="lp-gallery">
-          {c.gallery.shots.map((shot, i) => (
-            <figure class="lp-shot">
-              <Pic src={shots[i]} alt={shot.alt} kind="card" />
-              <figcaption set:html={shot.cap} />
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* ── Credibility ── */}
-    <section class="lp-section lp-cred" id="why">
-      <div class="wrap">
-        <div class="lp-head">
-          <div class="ix">{c.cred.ix}</div>
-          <h2>{c.cred.h2Lead}<span class="it">{c.cred.h2It}</span></h2>
-          <p>{c.cred.intro}</p>
-        </div>
-
-        <div class="lp-stats">
-          {c.cred.stats.map((s) => (
-            <div class="lp-stat"><b>{s.b}</b><span>{s.label}</span></div>
-          ))}
-        </div>
-
-        <div class="lp-testi-row" style="margin-top:0">
-          {c.cred.testi.map((t) => (
-            <article class="lp-testi">
-              <div class="stars">★ ★ ★ ★ ★</div>
-              <div class="body">"{t.body}"</div>
-              <div class="who"><b>{t.who}</b>{t.role}</div>
-            </article>
-          ))}
-        </div>
-
-        <div class="lp-press">
-          <span class="amb">{c.cred.pressLabel}</span>
-          {c.cred.press.map((p, i) => (
-            <>
-              <span>{p}</span>
-              {i < c.cred.press.length - 1 && <span>·</span>}
-            </>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* ── How it works ── */}
-    <section class="lp-section" id="how">
-      <div class="wrap">
-        <div class="lp-head">
-          <div class="ix">{c.how.ix}</div>
-          <h2>{c.how.h2Lead}<span class="it">{c.how.h2It}</span></h2>
-        </div>
-        <div class="lp-steps">
-          {c.how.steps.map((s) => (
-            <div class="lp-step">
-              <span class="n">{s.n}</span>
-              <h3 set:html={s.h} />
-              <p>{s.p}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* ── Conversion block — Tally + Calendly + click-to-call ── */}
-    <section class="lp-section lp-book" id="book">
-      <div class="wrap">
-        <div class="lp-head">
-          <div class="ix">{c.book.ix}</div>
-          <h2>{c.book.h2Lead}<span class="it">{c.book.h2It}</span></h2>
-          <p>{c.book.intro}</p>
-        </div>
-
-        <div class="lp-book-grid">
-          {/* Tally — request a quote (src injected by LandingLayout, with gclid) */}
-          <div class="lp-panel">
-            <div class="lp-panel-head">
-              <span class="mark" aria-hidden="true">◆</span>
-              <span>{c.book.quoteHead}</span>
-              <span class="meta">{c.book.quoteMeta}</span>
-            </div>
-            <div class="lp-form-surface">
-              <iframe
-                loading="lazy"
-                width="100%"
-                height="1100"
-                frameborder="0"
-                marginheight="0"
-                marginwidth="0"
-                title={c.book.tallyTitle}
-                class="lp-tally"></iframe>
-            </div>
-            <div class="lp-panel-foot">
-              <span set:html={c.book.quoteFoot} />
-              <span set:html={c.book.quoteReply} />
-            </div>
-          </div>
-
-          {/* Calendly — book a call (inline widget injected by LandingLayout) */}
-          <div class="lp-panel">
-            <div class="lp-panel-head">
-              <span class="mark" aria-hidden="true">◆</span>
-              <span>{c.book.callHead}</span>
-              <span class="meta">{c.book.callMeta}</span>
-            </div>
-            <div class="lp-calendly" data-embed-calendly style="min-width:280px;height:660px"></div>
-            <div class="lp-panel-foot">
-              <span>{c.book.callFoot}</span>
-              <span class="pwby">{c.book.poweredBy} <b>Calendly</b></span>
-            </div>
-          </div>
-        </div>
-
-        {/* click-to-call — secondary */}
-        <div class="lp-call-row">
-          <div class="lhs">
-            <span class="eyebrow dim">{c.book.callRowEyebrow}</span>
-            <a href={TEL} class="num" data-cta="call">{c.book.callNumber} <small>{c.book.callNumberSub}</small></a>
-          </div>
-          <a href={TEL} class="btn btn-ghost" data-cta="call">{c.book.callTap}</a>
-        </div>
-      </div>
-    </section>
-
-    {/* ── Service area + brief FAQ ── */}
-    <section class="lp-section" id="area">
-      <div class="wrap">
-        <div class="lp-area-grid">
-          <div>
-            <div class="lp-head">
-              <div class="ix">{c.area.ix}</div>
-              <h2>{c.area.h2Lead}<span class="it">{c.area.h2It}</span></h2>
-              <p>{c.area.intro}</p>
-            </div>
-            <div class="lp-counties">
-              {c.area.counties.map((co) => (
-                <div class="lp-county"><b>{co.name}</b><span>{co.areas}</span></div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <div class="eyebrow" style="margin-bottom:12px">{c.area.faqEyebrow}</div>
-            <div class="lp-faq">
-              {c.area.faq.map((f, i) => (
-                <details open={i === 0}>
-                  <summary>{f.q}</summary>
-                  <div class="ans">{f.a}</div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </div>
+    <section class="lp-wrap lp-section lp-services">
+      <h2>{c.services.title}</h2>
+      <div class="lp-service-list">
+        {services.map((path, i) => (
+          <article>
+            <h3><a href={local(path)}>{c.services.names[i]} <span aria-hidden="true">↗</span></a></h3>
+            <p class="lp-service-rate">{c.services.rates[i]}</p>
+            <p>{c.services.notes[i]}</p>
+          </article>
+        ))}
       </div>
     </section>
   </main>
 
-  {/* ── Shared site footer (same as the rest of the site) ── */}
   <Footer lang={lang} />
-
-  {/* ── Sticky mobile CTA ── */}
   <div class="lp-sticky">
-    <a href="#book" class="btn btn-solid" data-cta="sticky">{c.cta} →</a>
-    <a href={TEL} class="call" aria-label={callAria} data-cta="sticky-call">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-      </svg>
-    </a>
+    <a href="#book" class="btn btn-solid" data-cta="sticky">{c.cta}</a>
+    <a href={phone} class="btn btn-ghost" data-cta="sticky-call">{c.book.call}</a>
   </div>
 </div>
 
-{/* Cookie consent — same banner as the rest of the site (tracking embeds + GTM). */}
 <CookieConsent lang={lang} />

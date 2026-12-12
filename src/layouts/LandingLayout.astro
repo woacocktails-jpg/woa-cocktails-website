@@ -2,14 +2,14 @@
 // LandingLayout — standalone document shell for the paid Mobile Bar Cart
 // landing page. Deliberately does NOT use the site Layout: this is a
 // single-purpose, noindex conversion page with its own minimal nav + footer
-// (rendered by the page body), no shared Nav/Footer/CookieConsent, and its own
+// (rendered by the page body), and its own
 // tracking surface (GCLID capture + dataLayer conversion events).
 //
 // It still loads the same self-hosted fonts and global stylesheet as the rest
 // of the site, plus the page-specific woa-lp-cart.css.
-import type { Lang } from '../i18n/lp-cart';
-// Social-share card — same image the rest of the site uses for OG.
-import ogImg from '../assets/img/hero-bridge.jpg';
+import { getImage } from 'astro:assets';
+import type { Lang } from '../i18n/ui';
+import ogImg from '../assets/img/refresh/home-mixology-classes.webp';
 
 export interface Props {
   lang: Lang;
@@ -22,7 +22,8 @@ const { lang, title, description } = Astro.props;
 // Absolute URLs for social tags. Page is noindex (no canonical/hreflang needed),
 // but OG/Twitter make a shared ad link preview cleanly.
 const ogUrl = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(ogImg.src, Astro.site).href;
+const socialImage = await getImage({ src: ogImg, width: ogImg.width, format: 'jpeg' });
+const ogImage = new URL(socialImage.src, Astro.site).href;
 const ogLocale = lang === 'es' ? 'es_LA' : 'en_US';
 ---
 
@@ -146,40 +147,41 @@ const ogLocale = lang === 'es' ? 'es_LA' : 'en_US';
         }
       });
 
-      // ── Nav scroll state ───────────────────────────────────────────
-      // Matches the site nav: the WOA wordmark expands to "Work · Of · Art ◆"
-      // once scrolled away from the top (the .logo also expands on hover via CSS).
-      const nav = document.querySelector('.lp-nav');
-      const logo = nav ? nav.querySelector('.logo') : null;
-      if (nav) {
-        const onScroll = () => {
-          const scrolled = window.scrollY > 30;
-          nav.classList.toggle('scrolled', scrolled);
-          if (logo) logo.classList.toggle('peek', scrolled);
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
+      const attribution = new URLSearchParams();
+      for (const [key, value] of new URLSearchParams(window.location.search)) {
+        if (/^(utm_[a-z0-9_]+|gclid|dclid|gbraid|wbraid|gad_source|gad_campaignid|msclkid|fbclid)$/i.test(key)) {
+          attribution.append(key, value);
+        }
+      }
+      const languageLink = document.querySelector<HTMLAnchorElement>('.lp-language');
+      if (languageLink && attribution.size) {
+        const localeUrl = new URL(languageLink.href);
+        localeUrl.search = attribution.toString();
+        languageLink.href = localeUrl.href;
       }
 
-      // ── Smooth-scroll the in-page CTAs to #book (offset for fixed nav) ──
+      // Load the inquiry form on CTA activation and move keyboard focus to it.
       document.addEventListener('click', (e) => {
         const target = e.target as HTMLElement;
-        const a = target.closest && (target.closest('a[href="#book"]') as HTMLAnchorElement | null);
-        if (!a) return;
-        const el = document.getElementById('book');
-        if (!el) return;
+        const anchor = target.closest('a[href="#book"]');
+        const book = document.getElementById('book');
+        if (!anchor || !book) return;
         e.preventDefault();
-        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
-        loadCalendly();
+        book.focus({ preventScroll: true });
+        book.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         loadTally();
       });
 
       // ── Deferred embeds: Calendly + Tally ──────────────────────────
       const CALENDLY_URL = 'https://calendly.com/woacocktails/30min?hide_gdpr_banner=1&background_color=0b0907&text_color=ebe3d2&primary_color=c5302d';
       function buildTallySrc(g: string): string {
-        const qs = ['alignLeft=1', 'hideTitle=1', 'transparentBackground=1', 'dynamicHeight=1'];
-        if (g) qs.push('gclid=' + encodeURIComponent(g));
-        return 'https://tally.so/embed/2ERkDj?' + qs.join('&');
+        const qs = new URLSearchParams(attribution);
+        qs.set('alignLeft', '1');
+        qs.set('hideTitle', '1');
+        qs.set('transparentBackground', '1');
+        qs.set('dynamicHeight', '1');
+        if (g) qs.set('gclid', g);
+        return 'https://tally.so/embed/2ERkDj?' + qs.toString();
       }
 
       function loadScript(src: string): Promise<void> {
@@ -224,25 +226,28 @@ const ogLocale = lang === 'es' ? 'es_LA' : 'en_US';
         });
       }
 
-      // Load each embed just before #book scrolls into view.
+      const schedule = document.querySelector<HTMLDetailsElement>('[data-schedule]');
+      schedule?.addEventListener('toggle', () => {
+        if (schedule.open) loadCalendly();
+      });
+
+      // Load the inquiry form just before #book scrolls into view.
       const book = document.getElementById('book');
       if ('IntersectionObserver' in window && book) {
         const io = new IntersectionObserver((entries, obs) => {
           entries.forEach((en) => {
             if (!en.isIntersecting) return;
-            loadCalendly();
             loadTally();
             obs.disconnect();
           });
         }, { rootMargin: '300px 0px' });
         io.observe(book);
       } else {
-        loadCalendly();
         loadTally();
       }
 
       // Deep link (#book) loads its embeds immediately.
-      if (location.hash === '#book') { loadCalendly(); loadTally(); }
+      if (location.hash === '#book') loadTally();
     </script>
   </body>
 </html>
