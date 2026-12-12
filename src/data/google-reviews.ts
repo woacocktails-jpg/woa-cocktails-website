@@ -65,3 +65,21 @@ export const googleReviews = {
     reviews: [adam, charlene],
   },
 };
+
+// The Miami paid landing page uses the excerpts supplied by WOA.
+export const miamiLandingReviews: GoogleReview[] = [
+  adam,
+  {
+    name: 'Cindy Duque',
+    rating: 5,
+    paragraphs: [
+      'Always professional, on time, great prices, responsive … mocktails + cocktails you name it they have the set up for everything. Highly recommend.',
+    ],
+  },
+  {
+    ...charlene,
+    paragraphs: [
+      'What a Fabulous experience I recently had with WOA Cocktails! Fabio was The Best, the biggest hit at my 75th b’day party at my home in Boca Raton … They are a Pleasure to do business with!',
+    ],
+  },
+];

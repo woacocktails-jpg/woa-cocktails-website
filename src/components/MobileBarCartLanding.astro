@@ -267,6 +267,8 @@ const faqSchema = {
 <CookieConsent lang={lang} />
 
 <script>
+  import { initReviewCarousel } from '../scripts/review-carousel';
+
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const headerMark = document.querySelector('.lp-header-mark');
@@ -278,47 +280,7 @@ const faqSchema = {
     }, 320);
   }
 
-  document.querySelectorAll<HTMLElement>('[data-review-carousel]').forEach(carousel => {
-    const track = carousel.querySelector<HTMLElement>('.lp-review-track');
-    const controls = carousel.querySelector<HTMLElement>('.lp-review-controls');
-    const status = carousel.querySelector<HTMLElement>('[data-review-status]');
-    if (!track || !controls || !status) return;
-
-    const cards = [...track.querySelectorAll<HTMLElement>('.testi-card')];
-    if (cards.length < 2) return;
-
-    let current = 0;
-    let scrollFrame = 0;
-    const position = (index: number) => cards[index].offsetLeft - cards[0].offsetLeft;
-    const show = (step: number) => {
-      const index = (current + step + cards.length) % cards.length;
-      track.scrollTo({ left: position(index), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-    };
-
-    cards[0].classList.add('is-current');
-    controls.hidden = false;
-    controls.querySelector('[data-review-prev]')?.addEventListener('click', () => show(-1));
-    controls.querySelector('[data-review-next]')?.addEventListener('click', () => show(1));
-    track.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      show(event.key === 'ArrowLeft' ? -1 : 1);
-    });
-    track.addEventListener('scroll', () => {
-      if (scrollFrame) return;
-      scrollFrame = requestAnimationFrame(() => {
-        scrollFrame = 0;
-        const index = cards.reduce((closest, _, candidate) =>
-          Math.abs(position(candidate) - track.scrollLeft) < Math.abs(position(closest) - track.scrollLeft)
-            ? candidate : closest, current);
-        if (index === current) return;
-        cards[current].classList.remove('is-current');
-        cards[index].classList.add('is-current');
-        current = index;
-        status.textContent = cards[index].querySelector('figcaption')?.textContent ?? '';
-      });
-    }, { passive: true });
-  });
+  document.querySelectorAll<HTMLElement>('[data-review-carousel]').forEach(initReviewCarousel);
 
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const sectionObserver = new IntersectionObserver((entries, observer) => {
