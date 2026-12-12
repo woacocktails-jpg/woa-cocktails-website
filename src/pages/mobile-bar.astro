@@ -8,11 +8,10 @@ import mbServices from '../assets/img/mb-services.webp';
 import mbOfficeWhite from '../assets/img/mb-office-white.jpg';
 import cocktailFoam from '../assets/img/cocktail-foam.jpg';
 import PriceTag from '../components/PriceTag.astro';
-import { priceFrom } from '../i18n/pricing';
+import { MIAMI_RENTAL, priceFrom } from '../i18n/pricing';
 
 const fullServicePhoto = refreshPhoto('full-service-mobile-bar', mbServices);
 
-const rentalRange = priceFrom('rentals', 'en');
 
 // ── Chapter 02 — Make it yours (customizable, NOT a fixed package) ──
 const INCLUDES = [
@@ -268,9 +267,8 @@ const MB_FAQ = [
               <li><span class="d" />You run service your way</li>
             </ul>
             <p class="mb-rental-foot">
-              Rentals run <b style="color:var(--fg)">{rentalRange}</b>, set by the build you
-              choose, the date and the venue. Change your mind? You can add WOA
-              bartenders, a custom menu, or full service to any rental, at any point.
+              <b style="color:var(--fg)">{MIAMI_RENTAL.en.starting}</b> in Miami and South Florida.
+              {MIAMI_RENTAL.en.included} WOA bartenders, custom menus and full service are available separately.
             </p>
             <a href="/bar-rentals" class="btn btn-ghost mb-rental-cta">
               See bar rentals <span class="arr">→</span>

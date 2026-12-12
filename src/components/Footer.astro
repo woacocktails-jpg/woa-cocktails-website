@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="brand">WOA<span class="diamond"></span></div>
+        <slot name="brand"><div class="brand">WOA<span class="diamond"></span></div></slot>
         <p style="color:var(--fg-dim);max-width:32ch;font-size:14px;line-height:1.7">
           {t(lang, 'footer.blurb')}
         </p>

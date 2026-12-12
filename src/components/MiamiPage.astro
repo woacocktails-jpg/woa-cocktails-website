@@ -6,6 +6,7 @@ import GoogleReviews from './GoogleReviews.astro';
 import ExperienceGallery from './ExperienceGallery.astro';
 import PrivateHospitalityLink from './PrivateHospitalityLink.astro';
 import { areaPath, coverage, coverageLabels } from '../i18n/south-florida';
+import { MIAMI_RENTAL } from '../i18n/pricing';
 import { localizePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import photo0 from '../assets/img/miami/hero.webp';
@@ -33,8 +34,8 @@ const description = spanish
   ? 'Barras móviles y bartenders profesionales para bodas, eventos corporativos y fiestas privadas en Miami y Miami Beach.'
   : 'Book mobile bars and professional bartenders for weddings, corporate events, and private parties in Miami and Miami Beach.';
 const services = [
-  { path: '/bar-rentals', image: photo1, alt: '', title: spanish ? 'Renta de barras' : 'Bar Rentals',
-    detail: spanish ? 'Barras portátiles para eventos en Miami, con opciones de entrega y montaje.' : 'Rent a portable bar for your Miami event, with delivery and setup options.' },
+  { path: '/bar-rentals', image: photo1, alt: '', title: MIAMI_RENTAL[lang].starting,
+    detail: MIAMI_RENTAL[lang].included },
   { path: '/staffing', image: refreshPhoto('miami-gallery-welcome-service', refreshPhoto('miami-staffing', photo2)),
     alt: refreshPhotoAlt('miami-gallery-welcome-service', refreshPhotoAlt('miami-staffing', '', lang), lang), title: spanish ? 'Bartenders y personal' : 'Bartending & Staffing',
     detail: spanish ? 'Bartenders y personal de servicio para su evento en Miami.' : 'Professional bartenders and event staff for your Miami event.' },

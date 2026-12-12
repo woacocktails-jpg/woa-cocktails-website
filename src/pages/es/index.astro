@@ -22,7 +22,7 @@ import cocktailHectorMocktail from '../../assets/img/cocktail-hector-mocktail.we
 import founderFabioPortrait from '../../assets/img/founder-fabio-portrait.jpg';
 import cocktailSunsetMarg from '../../assets/img/cocktail-sunset-marg.webp';
 import evGrandopeningWoabar from '../../assets/img/ev-grandopening-woabar.webp';
-import { priceFrom } from '../../i18n/pricing';
+import { MIAMI_RENTAL, priceFrom } from '../../i18n/pricing';
 
 const SERVICES = [
   {
@@ -55,8 +55,8 @@ const SERVICES = [
     id: 'svc-bar-rentals',
     n: '04', img: evGrandopeningWoabar, tag: 'Solo barra', href: '/es/bar-rentals',
     title: ['Renta de'], it: ' Barras',
-    desc: 'Solo la barra. La entregamos, la montamos estilizada y lista para servir, y la recogemos después. Usted la abastece, la atiende y maneja la noche a su manera.',
-    list: ['Entrega y montaje', 'Estilizada al llegar', 'Recogida incluida', 'Agregue personal'],
+    desc: 'Renta de barras de lujo para eventos en Miami y el sur de Florida. Puede contar con su propio personal o contratar bartenders de WOA.',
+    list: [MIAMI_RENTAL.es.included],
     meta: priceFrom('rentals', 'es'),
   },
   {

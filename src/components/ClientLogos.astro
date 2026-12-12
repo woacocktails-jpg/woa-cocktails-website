@@ -1,38 +1,59 @@
 ---
 import { existsSync } from 'node:fs';
 
-interface Props { lang?: 'en' | 'es' }
-const { lang = 'en' } = Astro.props;
+interface Props {
+  lang?: 'en' | 'es';
+  landingHeading?: string;
+}
+const { lang = 'en', landingHeading } = Astro.props;
+const landing = Boolean(landingHeading);
+const Container = landing ? 'div' : 'section';
 const brands = [['Nike','nike'],['Adobe','adobe'],['Adidas','adidas'],['StockX','stockx'],['PUMA','puma'],['Soho House','soho-house'],['Ligne Roset','ligne-roset'],['Fujifilm','fujifilm'],['Solana','solana'],['Inbox Monster','inbox-monster'],['Mijenta Tequila','mijenta'],['Bosscal Mezcal','bosscal'],['Chinola','chinola']];
 const pendingLogos = [['Ripmart', 'ripmart'], ['ilili', 'ilili']];
 const brandNames = [...brands, ...pendingLogos].map(([name]) => name).concat('Ann Sacks', 'My Elyssian');
 const logoPath = (file: string) => `/client-logos/${file}.webp`;
-const logos = [...brands, ...pendingLogos.filter(([, file]) => existsSync(`public${logoPath(file)}`))];
+const landingBrands = ['puma', 'ligne-roset', 'solana', 'soho-house', 'adobe'];
+const logos = landing
+  ? landingBrands.flatMap(asset => brands.filter(([, file]) => file === asset))
+  : [...brands, ...pendingLogos.filter(([, file]) => existsSync(`public${logoPath(file)}`))];
+const headingId = landing ? 'lp-client-strip-title' : 'client-strip-title';
+const carouselId = landing ? 'lp-client-logos' : 'client-logos';
 const spanish = lang === 'es';
+const controls = spanish
+  ? { pause: landing ? 'Pausar' : 'Pausar el carrusel de logos', play: landing ? 'Reproducir' : 'Reanudar el carrusel de logos' }
+  : { pause: landing ? 'Pause' : 'Pause logo carousel', play: landing ? 'Play' : 'Resume logo carousel' };
 ---
-<section class="client-strip" id="brands-weve-worked-with" aria-labelledby="client-strip-title">
+<Container class:list={['client-strip', { 'landing-strip': landing }]}
+  id={landing ? undefined : 'brands-weve-worked-with'} aria-labelledby={headingId}>
   <div class="client-heading">
-    <h2 id="client-strip-title">{spanish ? 'Marcas con las que hemos trabajado' : 'Brands We’ve Worked With'}</h2>
-    <ul class="brand-names" role="list">
-      {brandNames.map(name => <li>{name}</li>)}
-    </ul>
+    <h2 id={headingId}>{landingHeading ?? (spanish ? 'Marcas con las que hemos trabajado' : 'Brands We’ve Worked With')}</h2>
+    {!landing && (
+      <ul class="brand-names" role="list">
+        {brandNames.map(name => <li>{name}</li>)}
+      </ul>
+    )}
   </div>
-  <div class="logo-window" id="client-logos" aria-hidden="true">
+  <div class="logo-window" id={carouselId} aria-hidden={landing ? undefined : 'true'}>
     <div class="logo-track">
       {[0, 1].map(copy => (
-        <ul class:list={['logo-group', { duplicate: copy === 1 }]}>
-          {logos.map(([, file]) => (
-            <li><img src={logoPath(file)} alt="" width="196" height="94" loading="lazy" decoding="async" /></li>
+        <ul class:list={['logo-group', { duplicate: copy === 1 }]}
+          role={landing ? 'list' : undefined} aria-hidden={landing && copy === 1 ? 'true' : undefined}>
+          {logos.map(([name, file]) => (
+            <li class:list={{ 'light-logo': landing && ['puma', 'ligne-roset', 'soho-house'].includes(file) }}>
+              <img src={logoPath(file)} alt="" width="196" height="94" loading="lazy" decoding="async" />
+              {landing && <span>{name}</span>}
+            </li>
           ))}
         </ul>
       ))}
     </div>
   </div>
-  <button type="button" class="logo-toggle" aria-controls="client-logos"
-    data-pause={spanish ? 'Pausar el carrusel de logos' : 'Pause logo carousel'}
-    data-play={spanish ? 'Reanudar el carrusel de logos' : 'Resume logo carousel'}
-  >{spanish ? 'Pausar el carrusel de logos' : 'Pause logo carousel'}</button>
-</section>
+  <button type="button" class="logo-toggle" aria-controls={carouselId}
+    aria-describedby={landing ? headingId : undefined}
+    data-pause={controls.pause}
+    data-play={controls.play}
+  >{controls.pause}</button>
+</Container>
 <script>
   document.querySelectorAll<HTMLButtonElement>('.logo-toggle').forEach(button => {
     button.addEventListener('click', () => {
@@ -57,4 +78,35 @@ img { width:196px; height:94px; object-fit:contain; filter:none !important; opac
 @keyframes client-scroll { to { transform:translateX(-50%); } }
 @media(max-width:600px) { .client-strip { padding:36px 0 24px; } .client-heading { margin-bottom:16px; } .logo-group li { flex-basis:176px; width:176px; height:80px; } img { width:148px; height:76px; } }
 @media(prefers-reduced-motion:reduce) { .logo-track { animation:none; } .logo-window { overflow-x:auto; mask-image:none; } .duplicate,.logo-toggle { display:none; } }
+
+.landing-strip { background:transparent; border:0; padding:0; color:inherit; }
+.landing-strip .client-heading { margin:0 0 26px; padding:0; }
+.landing-strip .logo-window { container-type:inline-size; }
+.landing-strip .logo-track { animation-duration:42s; }
+.landing-strip .logo-group li {
+  flex:0 0 max(132px, 20cqw);
+  width:max(132px, 20cqw);
+  height:auto;
+  flex-direction:column;
+  gap:10px;
+  padding:7px 12px 2px;
+  text-align:center;
+}
+.landing-strip .logo-group img {
+  width:min(100%, 124px);
+  height:54px;
+  mix-blend-mode:normal;
+}
+.landing-strip .light-logo img { filter:brightness(0) invert(.94) !important; }
+.landing-strip .logo-group span { color:var(--lp-muted); font-size:.88rem; }
+.landing-strip .logo-toggle { color:var(--lp-muted); font-size:.76rem; min-height:44px; }
+@media(max-width:600px) {
+  .landing-strip .logo-track { animation-duration:28s; }
+  .landing-strip .logo-group img { width:100px; height:46px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .landing-strip .logo-window { overflow:visible; }
+  .landing-strip .logo-track { width:100%; }
+  .landing-strip .logo-group { flex:1 1 auto; justify-content:center; flex-wrap:wrap; }
+}
 </style>

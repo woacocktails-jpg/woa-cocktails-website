@@ -22,7 +22,7 @@ import cocktailHectorMocktail from '../assets/img/cocktail-hector-mocktail.webp'
 import founderFabioPortrait from '../assets/img/founder-fabio-portrait.jpg';
 import cocktailSunsetMarg from '../assets/img/cocktail-sunset-marg.webp';
 import evGrandopeningWoabar from '../assets/img/ev-grandopening-woabar.webp';
-import { priceFrom } from '../i18n/pricing';
+import { MIAMI_RENTAL, priceFrom } from '../i18n/pricing';
 
 const SERVICES = [
   {
@@ -55,8 +55,8 @@ const SERVICES = [
     id: 'svc-bar-rentals',
     n: '04', img: evGrandopeningWoabar, tag: 'Bar only', href: '/bar-rentals',
     title: ['Bar'], it: ' Rentals',
-    desc: 'Just the bar. We deliver it, set it up styled and service ready, and collect it after. You stock it, you staff it, you run the night your way.',
-    list: ['Delivery & setup', 'Styled on arrival', 'Pickup included', 'Add staff any time'],
+    desc: 'Luxury bar rentals for Miami and South Florida events. Bring your own bartenders or add WOA staff.',
+    list: [MIAMI_RENTAL.en.included],
     meta: priceFrom('rentals', 'en'),
   },
   {

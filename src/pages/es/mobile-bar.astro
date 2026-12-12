@@ -8,11 +8,10 @@ import mbServices from '../../assets/img/mb-services.webp';
 import mbOfficeWhite from '../../assets/img/mb-office-white.jpg';
 import cocktailFoam from '../../assets/img/cocktail-foam.jpg';
 import PriceTag from '../../components/PriceTag.astro';
-import { priceFrom } from '../../i18n/pricing';
+import { MIAMI_RENTAL, priceFrom } from '../../i18n/pricing';
 
 const fullServicePhoto = refreshPhoto('full-service-mobile-bar', mbServices);
 
-const rentalRange = priceFrom('rentals', 'es');
 
 // ── Chapter 02 — Make it yours (customizable, NOT a fixed package) ──
 const INCLUDES = [
@@ -270,10 +269,8 @@ const MB_FAQ = [
               <li><span class="d" />Tú manejas el servicio a tu manera</li>
             </ul>
             <p class="mb-rental-foot">
-              Las rentas van <b style="color:var(--fg)">{rentalRange}</b>, según el modelo de
-              barra que elija, la fecha y el venue. ¿Cambia de opinión? Puede agregar
-              bartenders de WOA, un menú personalizado o servicio completo a cualquier
-              renta, en cualquier momento.
+              <b style="color:var(--fg)">{MIAMI_RENTAL.es.starting}</b> en Miami y el sur de Florida.
+              {MIAMI_RENTAL.es.included} Puede añadir bartenders de WOA, un menú personalizado o el servicio completo.
             </p>
             <a href="/es/bar-rentals" class="btn btn-ghost mb-rental-cta">
               Ver renta de barras <span class="arr">→</span>
