@@ -3,6 +3,7 @@ import { areaPhoto } from '../data/area-photos';
 import Layout from '../layouts/Layout.astro';
 import Pic from './Pic.astro';
 import { areaPath, coverage, southFloridaAreas } from '../i18n/south-florida';
+import { MIAMI_RENTAL } from '../i18n/pricing';
 import { localizePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
@@ -44,7 +45,7 @@ const nearby = coverage.find(group => group.includes(area))?.filter(item => item
         <ul>
           <li><a class="link-arrow" href={L('/staffing')}>{spanish ? 'Bartenders y personal' : 'Bartending & Staffing'}</a></li>
           <li><a class="link-arrow" href={L('/mobile-bar')}>{spanish ? 'Barra móvil con servicio completo' : 'Full-Service Mobile Bar'}</a></li>
-          <li><a class="link-arrow" href={L('/bar-rentals')}>{spanish ? 'Renta de barras' : 'Bar Rentals'}</a></li>
+          <li><a class="link-arrow" href={L('/bar-rentals')}>{MIAMI_RENTAL[lang].starting}</a><br />{MIAMI_RENTAL[lang].included}</li>
         </ul>
       </div>
     </section>

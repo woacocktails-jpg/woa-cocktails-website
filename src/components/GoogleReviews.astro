@@ -5,21 +5,22 @@ import type { Lang } from '../i18n/ui';
 interface Props {
   lang: Lang;
   market?: ReviewMarket;
+  featuredOnly?: boolean;
 }
 
-const { lang, market } = Astro.props;
+const { lang, market, featuredOnly = false } = Astro.props;
 const markets: ReviewMarket[] = market ? [market] : ['nyc', 'miami'];
 const copy = {
   en: {
     label: 'From our hosts',
     title: 'Google Reviews',
-    google: 'View on Google Maps',
+    google: featuredOnly ? 'Read More Google Reviews' : 'View on Google Maps',
     rating: (value: number) => `${value} out of 5 stars`,
   },
   es: {
     label: 'De nuestros anfitriones',
     title: 'Reseñas de Google',
-    google: 'Ver en Google Maps',
+    google: featuredOnly ? 'Leer más reseñas en Google' : 'Ver en Google Maps',
     rating: (value: number) => `${value} de 5 estrellas`,
   },
 }[lang];
@@ -41,7 +42,7 @@ const copy = {
                aria-label={`${copy.google} · ${location.name[lang]}`}>{copy.google}</a>
           </div>
           <div class="testi-grid google-reviews">
-            {(market ? location.reviews : location.featured).map((review) => (
+            {(market && !featuredOnly ? location.reviews : location.featured).map((review) => (
               <figure class="testi-card">
                 <div class="stars">
                   <span aria-hidden="true">{'★ '.repeat(review.rating).trim()}</span>

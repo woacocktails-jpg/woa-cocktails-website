@@ -26,10 +26,9 @@ const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
 
 // The confirmed public figures (mirrors AMOUNT in src/i18n/pricing.ts).
-const ALLOWED = ['$275', '$850', '$55', '$125', '$650'];
-// Files allowed to contain a literal dollar figure.
-const NYC_RENTAL_ONLY = new Set(['$950', '$450', '$300', '$550']);
-// This size-specific rate is published on the NYC rental pages.
+const ALLOWED = ['$275', '$850', '$55'];
+// Individual rates published only in the NYC rental catalog.
+const NYC_RENTAL_ONLY = new Set(['$950', '$450', '$300', '$550', '$650']);
 const NYC_RENTAL_PAGE = /^dist\/(?:es\/)?bar-rentals-nyc\/index\.html$/;
 // NYC ad campaign page is a deliberate, separate promotional offer.
 // This exception does not change public pricing or permit other files to hard-code prices.
@@ -109,7 +108,14 @@ for (const file of htmlFiles) {
   const visible = html
     .replace(/<script[\s\S]*?<\/script>/g, '')
     .replace(/<!--[\s\S]*?-->/g, '');
-  const dashes = (visible.match(/\u2014/g) || []).length;
+  let copy = visible;
+  // The Miami redesign brief prescribes these two lines verbatim.
+  if (/^dist\/(mobile-bar-cart|bar-rentals)\/index\.html$/.test(rel)) {
+    copy = copy
+      .replaceAll('Get a Full Hour of Open Bar Service — On Us.', '')
+      .replaceAll('You provide the space — we take care of the rest.', '');
+  }
+  const dashes = (copy.match(/\u2014/g) || []).length;
   if (dashes) {
     errors.push(`${rel}  ${dashes} em dash(es) in client-facing copy (house style: use a comma, colon or period)`);
   }
