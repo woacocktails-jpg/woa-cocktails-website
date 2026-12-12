@@ -113,11 +113,15 @@
 .lp-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(25px, 6vw, 90px); align-items: center; }
 .lp-split figure, .lp-photo-pair figure { margin: 0; overflow: hidden; }
 .lp-split figure img { width: 100%; height: auto; }
-.lp-experience-photos {
+.lp-experience-photos, .lp-experience-cocktails {
   display: grid;
   gap: clamp(12px, 2vw, 26px);
 }
-.lp-spray-photo { width: min(56%, 250px); justify-self: end; }
+.lp-experience-cocktails {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.lp-experience-cocktails figure { aspect-ratio: 2 / 3; }
+.lp .lp-experience-cocktails img { height: 100%; object-fit: cover; }
 .lp-experience h3 { margin-top: 25px; }
 .lp-experience h3 + p, .lp-service-list h3 + p { margin-top: 7px; }
 .lp-experience ul, .lp-event-list { margin-block: 10px 0; padding-inline-start: 20px; }
@@ -252,7 +256,6 @@
   .lp-hero-media { aspect-ratio: 1.13; }
   .lp-hero-media img { object-position: center 35%; }
   .lp-experience-photos { grid-row: 2; }
-  .lp-spray-photo { width: min(62%, 250px); }
   .lp .lp-header-mark { font-size: clamp(16px, 4.7vw, 25px); }
   .lp-steps, .lp-county-list, .lp-service-list { grid-template-columns: 1fr; }
   .lp-steps { padding-left: 18px; }
@@ -298,7 +301,7 @@
   .lp-hero h1 { animation: lp-section-enter 560ms ease-out backwards; }
   .lp-hero-media { animation: lp-section-enter 680ms ease-out backwards; }
   .lp-hero [data-cta="hero"] { animation: lp-section-enter 520ms ease-out 100ms backwards; }
-  .lp-spray-photo.lp-entered { animation-delay: 95ms; }
+  .lp-experience-cocktails.lp-entered { animation-delay: 95ms; }
   .lp #testimonials.lp-entered .is-current .stars { animation: lp-stars-enter 420ms ease-out; }
   .lp #how.lp-entered .lp-steps li { animation: lp-section-enter 460ms ease-out backwards; }
   .lp #how.lp-entered .lp-steps li:nth-child(2) { animation-delay: 95ms; }

@@ -19,6 +19,9 @@ const logos = landing
 const headingId = landing ? 'lp-client-strip-title' : 'client-strip-title';
 const carouselId = landing ? 'lp-client-logos' : 'client-logos';
 const spanish = lang === 'es';
+const controls = spanish
+  ? { pause: landing ? 'Pausar' : 'Pausar el carrusel de logos', play: landing ? 'Reproducir' : 'Reanudar el carrusel de logos' }
+  : { pause: landing ? 'Pause' : 'Pause logo carousel', play: landing ? 'Play' : 'Resume logo carousel' };
 ---
 <Container class:list={['client-strip', { 'landing-strip': landing }]}
   id={landing ? undefined : 'brands-weve-worked-with'} aria-labelledby={headingId}>
@@ -46,9 +49,10 @@ const spanish = lang === 'es';
     </div>
   </div>
   <button type="button" class="logo-toggle" aria-controls={carouselId}
-    data-pause={spanish ? 'Pausar el carrusel de logos' : 'Pause logo carousel'}
-    data-play={spanish ? 'Reanudar el carrusel de logos' : 'Resume logo carousel'}
-  >{spanish ? 'Pausar el carrusel de logos' : 'Pause logo carousel'}</button>
+    aria-describedby={landing ? headingId : undefined}
+    data-pause={controls.pause}
+    data-play={controls.play}
+  >{controls.pause}</button>
 </Container>
 <script>
   document.querySelectorAll<HTMLButtonElement>('.logo-toggle').forEach(button => {

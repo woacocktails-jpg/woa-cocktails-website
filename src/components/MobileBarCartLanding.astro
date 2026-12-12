@@ -7,6 +7,7 @@ import GoogleReviews from './GoogleReviews.astro';
 import Pic from './Pic.astro';
 import WoaWordmark from './WoaWordmark.astro';
 import { googleReviews } from '../data/google-reviews';
+import { refreshPhotoAlt } from '../data/refresh-photos';
 import { houseStats } from '../i18n/house';
 import { lpCartContent } from '../i18n/lp-cart';
 import { areaPath, coverage } from '../i18n/south-florida';
@@ -15,6 +16,7 @@ import { localizePath } from '../i18n/utils';
 import heroPhoto from '../assets/img/refresh/miami-staffing.webp';
 import barPhoto from '../assets/img/refresh/full-service-mobile-bar.webp';
 import sprayPhoto from '../assets/img/refresh/bar-consulting.webp';
+import highballPhoto from '../assets/img/refresh/bar-consulting-hero.webp';
 import eventPhoto from '../assets/img/miami/coconut-service.webp';
 import cocktailPhoto from '../assets/img/refresh/home-hero.webp';
 import creamBarPhoto from '../assets/img/refresh/miami-hero.webp';
@@ -28,6 +30,7 @@ const c = lpCartContent[lang];
 const spanish = lang === 'es';
 const local = (path: string) => localizePath(path, lang);
 const phone = 'tel:+12159390476';
+const cocktailSizes = '(max-width: 760px) 44vw, (max-width: 1440px) 23vw, 300px';
 const heroSizes = '(max-width: 760px) 100vw, (max-width: 1440px) 53vw, 760px';
 const hero = await getImage({
   src: heroPhoto,
@@ -106,9 +109,14 @@ const faqSchema = {
         <figure data-lp-reveal>
           <Pic src={barPhoto} alt={c.experience.photoAlt} kind="half" />
         </figure>
-        <figure class="lp-spray-photo" data-lp-reveal>
-          <Pic src={sprayPhoto} alt={c.experience.sprayAlt} kind="portrait" sizes="(max-width: 540px) 58vw, 250px" />
-        </figure>
+        <div class="lp-experience-cocktails" data-lp-reveal>
+          <figure>
+            <Pic src={highballPhoto} alt={refreshPhotoAlt('bar-consulting-hero', '', lang)} kind="portrait" sizes={cocktailSizes} />
+          </figure>
+          <figure>
+            <Pic src={sprayPhoto} alt={c.experience.sprayAlt} kind="portrait" sizes={cocktailSizes} />
+          </figure>
+        </div>
       </div>
       <div class="lp-experience-copy" data-lp-reveal>
         <h2>{c.experience.title}</h2>
