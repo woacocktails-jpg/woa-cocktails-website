@@ -1,4 +1,4 @@
-const READING_TIME_MS = 18_000;
+const ROTATION_INTERVAL_MS = 4_000;
 const SCROLL_SETTLE_MS = 160;
 
 export function initReviewCarousel(carousel: HTMLElement) {
@@ -27,6 +27,7 @@ export function initReviewCarousel(carousel: HTMLElement) {
   let active = 1;
   let target = active;
   let autoplay = 0;
+  let nextAdvanceAt = 0;
   let settle = 0;
   let pointer: number | undefined;
   let inView = false;
@@ -39,9 +40,13 @@ export function initReviewCarousel(carousel: HTMLElement) {
 
   const restart = () => {
     window.clearTimeout(autoplay);
-    if (paused || hovered || pointer !== undefined || reducedMotion.matches || !inView
-      || document.hidden || carousel.contains(document.activeElement)) return;
-    autoplay = window.setTimeout(() => move(1), READING_TIME_MS);
+    if (paused || hovered || pointer !== undefined || reducedMotion.matches || !inView || document.hidden) {
+      nextAdvanceAt = 0;
+      return;
+    }
+    const now = performance.now();
+    if (!nextAdvanceAt) nextAdvanceAt = now + ROTATION_INTERVAL_MS;
+    autoplay = window.setTimeout(() => move(1), Math.max(0, nextAdvanceAt - now));
   };
 
   const finishScroll = () => {
@@ -63,6 +68,8 @@ export function initReviewCarousel(carousel: HTMLElement) {
 
   const move = (step: number, manual = false) => {
     window.clearTimeout(autoplay);
+    // An automatic slide counts toward the four-second cadence. Manual navigation gets a fresh interval.
+    nextAdvanceAt = manual ? 0 : performance.now() + ROTATION_INTERVAL_MS;
     target = Math.max(0, Math.min(cards.length + 1, target + step));
     announce = manual;
     track.scrollTo({ left: position(target), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -104,16 +111,22 @@ export function initReviewCarousel(carousel: HTMLElement) {
     toggle.textContent = paused ? toggle.dataset.play! : toggle.dataset.pause!;
     restart();
   });
-  carousel.addEventListener('pointerenter', event => {
+  track.addEventListener('pointerenter', event => {
     hovered = event.pointerType === 'mouse';
     restart();
   });
-  carousel.addEventListener('pointerleave', () => {
+  track.addEventListener('pointerleave', () => {
     hovered = false;
     restart();
   });
-  carousel.addEventListener('focusin', restart);
-  carousel.addEventListener('focusout', () => queueMicrotask(restart));
+  carousel.addEventListener('focusin', () => {
+    nextAdvanceAt = 0;
+    restart();
+  });
+  track.addEventListener('wheel', () => {
+    nextAdvanceAt = 0;
+    restart();
+  }, { passive: true });
   document.addEventListener('visibilitychange', restart);
   reducedMotion.addEventListener('change', restart);
 
