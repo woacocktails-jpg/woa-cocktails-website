@@ -1,5 +1,5 @@
 ---
-import { googleReviews, type ReviewMarket } from '../data/google-reviews';
+import { googleReviews, miamiLandingReviews, type ReviewMarket } from '../data/google-reviews';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -16,6 +16,8 @@ const copy = {
     label: 'From our hosts',
     previous: 'Previous review',
     next: 'Next review',
+    pause: 'Pause reviews',
+    play: 'Play reviews',
     browse: 'Browse customer reviews',
     title: 'Google Reviews',
     google: featuredOnly ? 'Read More Google Reviews' : 'View on Google Maps',
@@ -25,6 +27,8 @@ const copy = {
     label: 'De nuestros anfitriones',
     previous: 'Reseña anterior',
     next: 'Siguiente reseña',
+    pause: 'Pausar reseñas',
+    play: 'Reproducir reseñas',
     browse: 'Explorar reseñas de clientes',
     title: 'Reseñas de Google',
     google: featuredOnly ? 'Leer más reseñas en Google' : 'Ver en Google Maps',
@@ -41,7 +45,9 @@ const copy = {
     </div>
     {markets.map((key) => {
       const location = googleReviews[key];
-      const reviews = market && !featuredOnly ? location.reviews : location.featured;
+      const reviews = carousel && key === 'miami'
+        ? miamiLandingReviews
+        : market && !featuredOnly ? location.reviews : location.featured;
       const trackId = carousel ? `review-track-${key}` : undefined;
       return (
         <section class="review-market" aria-labelledby={`reviews-${key}`} data-review-carousel={carousel || undefined}>
@@ -52,6 +58,8 @@ const copy = {
           </div>
           {carousel && (
             <div class="lp-review-controls" hidden>
+              <button type="button" class="lp-review-toggle" aria-controls={trackId} data-review-toggle
+                data-pause={copy.pause} data-play={copy.play}>{copy.pause}</button>
               <button type="button" aria-label={copy.previous} aria-controls={trackId} data-review-prev>←</button>
               <button type="button" aria-label={copy.next} aria-controls={trackId} data-review-next>→</button>
               <span class="visually-hidden" aria-live="polite" aria-atomic="true" data-review-status></span>
