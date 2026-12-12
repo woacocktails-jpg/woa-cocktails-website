@@ -9,7 +9,7 @@
 // of the site, plus the page-specific woa-lp-cart.css.
 import { getImage } from 'astro:assets';
 import type { Lang } from '../i18n/ui';
-import ogImg from '../assets/img/refresh/home-mixology-classes.webp';
+import ogImg from '../assets/img/miami/coconut-service.webp';
 
 export interface Props {
   lang: Lang;
@@ -22,7 +22,7 @@ const { lang, title, description } = Astro.props;
 // Absolute URLs for social tags. Page is noindex (no canonical/hreflang needed),
 // but OG/Twitter make a shared ad link preview cleanly.
 const ogUrl = new URL(Astro.url.pathname, Astro.site).href;
-const socialImage = await getImage({ src: ogImg, width: ogImg.width, format: 'jpeg' });
+const socialImage = await getImage({ src: ogImg, width: ogImg.width, height: Math.round(ogImg.width * 679 / 1086), fit: 'cover', format: 'jpeg' });
 const ogImage = new URL(socialImage.src, Astro.site).href;
 const ogLocale = lang === 'es' ? 'es_LA' : 'en_US';
 ---

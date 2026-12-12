@@ -1,5 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
+import ClientLogos from './ClientLogos.astro';
 import CookieConsent from './CookieConsent.astro';
 import Footer from './Footer.astro';
 import GoogleReviews from './GoogleReviews.astro';
@@ -12,7 +13,7 @@ import type { Lang } from '../i18n/ui';
 import { localizePath } from '../i18n/utils';
 import heroPhoto from '../assets/img/refresh/miami-staffing.webp';
 import barPhoto from '../assets/img/refresh/full-service-mobile-bar.webp';
-import eventPhoto from '../assets/img/refresh/home-mixology-classes.webp';
+import eventPhoto from '../assets/img/miami/coconut-service.webp';
 import cocktailPhoto from '../assets/img/refresh/home-hero.webp';
 import creamBarPhoto from '../assets/img/refresh/miami-hero.webp';
 
@@ -32,11 +33,6 @@ const hero = await getImage({
   format: 'webp',
 });
 const markets = ['miami-beach', 'brickell', 'coral-gables', 'key-biscayne', 'fort-lauderdale', 'boca-raton'];
-const brands = [
-  { name: 'PUMA', asset: 'puma' },
-  { name: 'Ligne Roset', asset: 'ligne-roset' },
-  { name: 'Solana', asset: 'solana' },
-];
 const services = ['/staffing', '/bar-rentals', '/classes'];
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -69,7 +65,7 @@ const faqSchema = {
     <section class="lp-hero lp-wrap" aria-labelledby="hero-title">
       <div class="lp-hero-copy">
         <p class="lp-kicker">WOA COCKTAILS <span aria-hidden="true">/</span> MIAMI</p>
-        <h1 id="hero-title">{c.hero.title}</h1>
+        <h1 id="hero-title">{c.hero.lead} <span class="lp-hero-accent">{c.hero.highlight}</span> {c.hero.tail}</h1>
         <p class="lp-intro">{c.hero.intro}</p>
         <div class="lp-actions">
           <a href="#book" class="btn btn-solid" data-cta="hero">{c.cta}</a>
@@ -99,7 +95,6 @@ const faqSchema = {
         </div>
         <div>
           <a class="btn btn-ghost" href="#book" data-cta="offer">{c.offer.cta}</a>
-          <p class="lp-offer-terms">{c.offer.terms} {c.alcohol}</p>
         </div>
       </div>
     </section>
@@ -120,6 +115,7 @@ const faqSchema = {
         <div class="lp-price" id="prices">
           <h3>{c.experience.price}</h3>
           <p>{c.experience.quote}</p>
+          <p class="lp-package-terms">{c.experience.terms}</p>
           <a href="#book" class="btn btn-solid" data-cta="prices">{c.cta}</a>
         </div>
       </div>
@@ -135,27 +131,28 @@ const faqSchema = {
               {c.events.types.map(type => <li>{type}</li>)}
             </ul>
           </div>
-          <figure>
+          <figure class="lp-event-photo">
             <Pic src={eventPhoto} alt={c.events.photoAlt} kind="half" />
           </figure>
         </div>
         <div class="lp-photo-pair">
-          <Pic src={cocktailPhoto} alt={c.events.photos[0]} kind="half" />
-          <Pic src={creamBarPhoto} alt={c.events.photos[1]} kind="half" />
+          <figure><Pic src={cocktailPhoto} alt={c.events.photos[0]} kind="half" /></figure>
+          <figure><Pic src={creamBarPhoto} alt={c.events.photos[1]} kind="half" /></figure>
         </div>
       </div>
     </section>
 
     <section class="lp-wrap lp-section lp-cred" id="why">
-      <h2>{c.brands}</h2>
-      <ul class="lp-brand-list" role="list">
-        {brands.map(brand => (
-          <li><img src={`/client-logos/${brand.asset}.webp`} alt={brand.name} width="116" height="51" loading="lazy" decoding="async" /></li>
-        ))}
-      </ul>
+      <ClientLogos lang={lang} landingHeading={c.brands} />
       <dl class="lp-stats">
         {Object.values(houseStats[lang]).map(stat => (
-          <div><dt>{stat.label}</dt><dd>{stat.b}</dd></div>
+          <div class="lp-stat">
+            <dt>{stat.label}</dt>
+            <dd>
+              <span class="lp-screen-reader">{stat.b}</span>
+              <span data-stat-value={stat.b} aria-hidden="true">{stat.b}</span>
+            </dd>
+          </div>
         ))}
       </dl>
     </section>
@@ -250,3 +247,56 @@ const faqSchema = {
 </div>
 
 <CookieConsent lang={lang} />
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('lp-entered');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+    document.querySelectorAll('.lp main > section:not(.lp-hero)').forEach(section => {
+      // Above-the-fold content is already visible when the page starts.
+      if (section.getBoundingClientRect().top >= innerHeight) sectionObserver.observe(section);
+    });
+
+    const formatCount = new Intl.NumberFormat('en-US');
+    const statObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const number = entry.target.querySelector<HTMLElement>('[data-stat-value]');
+        const finalValue = number?.dataset.statValue;
+        if (!number || !finalValue || reducedMotion.matches) continue;
+        const total = Number(finalValue.replace(/[^0-9]/g, ''));
+        const start = performance.now();
+
+        const count = (time: number) => {
+          if (reducedMotion.matches || time - start >= 800) {
+            number.textContent = finalValue;
+            return;
+          }
+          const progress = Math.max(0, (time - start) / 800);
+          const eased = 1 - (1 - progress) ** 3;
+          number.textContent = `${formatCount.format(Math.floor(total * eased))}+`;
+          requestAnimationFrame(count);
+        };
+        requestAnimationFrame(count);
+      }
+    }, { threshold: 0.35 });
+    document.querySelectorAll<HTMLElement>('.lp-stat').forEach(stat => {
+      statObserver.observe(stat);
+      stat.addEventListener('click', () => {
+        if (reducedMotion.matches) return;
+        stat.animate([{ scale: '1' }, { scale: '1.035' }, { scale: '1' }], {
+          duration: 260,
+          easing: 'ease-out',
+        });
+      });
+    });
+  }
+</script>
