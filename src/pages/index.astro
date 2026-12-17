@@ -81,7 +81,7 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
 
 <Layout title="WOA Cocktails. Luxury Hospitality & Beverage House · NYC & Miami">
   {/* ── Hero ── */}
-  <section class="hero" id="top">
+  <section class="hero home-hero" id="top">
     <div class="hero-bg">
       <HomeHeroPhoto lang="en" />
     </div>
@@ -113,9 +113,8 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
             ))}
           </div>
           <div class="hero-private">
-            <h2 class="display h-sm">{privateHospitality.en.title}</h2>
-            <p class="eyebrow">{privateHospitality.en.promise}</p>
-            <PrivateHospitalityLink lang="en" label={privateHospitality.en.ndaLink} />
+            <PrivateHospitalityLink lang="en" label={privateHospitality.en.title} />
+            <p>Discreet, NDA-compliant service.</p>
           </div>
         </aside>
       </div>

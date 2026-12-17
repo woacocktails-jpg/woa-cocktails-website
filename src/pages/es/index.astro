@@ -81,7 +81,7 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
 
 <Layout lang="es" title="WOA Cocktails. Casa de hospitalidad y bebidas de lujo · NYC y Miami" description="WOA Cocktails es una casa de hospitalidad y bebidas de lujo de servicio completo: experiencias de barra móvil, cócteles de autor y activaciones producidas para bodas, eventos corporativos y momentos de marca en Nueva York y Miami.">
   {/* ── Hero ── */}
-  <section class="hero" id="top">
+  <section class="hero home-hero" id="top">
     <div class="hero-bg">
       <HomeHeroPhoto lang="es" />
     </div>
@@ -113,9 +113,8 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
             ))}
           </div>
           <div class="hero-private">
-            <h2 class="display h-sm">{privateHospitality.es.title}</h2>
-            <p class="eyebrow">{privateHospitality.es.promise}</p>
-            <PrivateHospitalityLink lang="es" label={privateHospitality.es.ndaLink} />
+            <PrivateHospitalityLink lang="es" label={privateHospitality.es.title} />
+            <p>Servicio discreto bajo acuerdo de confidencialidad.</p>
           </div>
         </aside>
       </div>
