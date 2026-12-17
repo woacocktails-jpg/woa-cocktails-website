@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Pic from './Pic.astro';
 import privateCocktail from '../assets/img/refresh/bar-consulting.webp';
+import foundersPhoto from '../assets/img/refresh/private-founders.webp';
+import { houseStats } from '../i18n/house';
 import { privateHospitality } from '../i18n/private-hospitality';
 import type { Lang } from '../i18n/ui';
 
@@ -27,6 +29,7 @@ const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'O
         <div>
           <p class="eyebrow">{copy.promise}</p>
           <h1 id="private-title" class="display h-xl">{copy.title}</h1>
+          <p class="private-markets">{copy.markets}</p>
           <p class="private-lede">{copy.intro}</p>
           <a class="btn btn-solid" href={consultationHref} data-private-consultation>{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
         </div>
@@ -57,13 +60,33 @@ const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'O
 
     <section class="private-consultation" id="private-consultation" aria-labelledby="private-consultation-title">
       <div class="wrap private-consultation-grid">
-        <div>
+        <div class="private-confidentiality">
           <h2 id="private-consultation-title" class="display h-md">{copy.confidentialityHeading}</h2>
           <p>{copy.confidentiality}</p>
         </div>
-        <div>
-          <p>{copy.contactNote}</p>
-          <a class="btn btn-solid" href={consultationHref} data-private-consultation>{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
+        <div class="private-founders">
+          <figure>
+            <Pic src={foundersPhoto} alt={copy.foundersAlt} kind="half" />
+          </figure>
+          <div class="private-founders-copy">
+            <h2 class="display h-md">{copy.foundersHeading}</h2>
+            <p>{copy.foundersIntro}</p>
+            <p class="private-experience">{houseStats[lang].experience.b} {houseStats[lang].experience.label}</p>
+            <div class="private-founder-contacts">
+              <div>
+                <span class="founder-name">Fabio Perez</span>
+                <span class="founder-region">{copy.fabioRegion}</span>
+                <a href="tel:+12159390476">{copy.callFabio} <span aria-hidden="true">→</span></a>
+              </div>
+              <div>
+                <span class="founder-name">Hector Taveras</span>
+                <span class="founder-region">{copy.hectorRegion}</span>
+                <a href="tel:+16463386739">{copy.callHector} <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <a class="btn btn-solid" href={consultationHref} data-private-consultation>{copy.consultation} <span class="arr" aria-hidden="true">→</span></a>
+            <p class="private-contact-note">{copy.contactNote}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -111,7 +134,8 @@ const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'O
     dialog.addEventListener('close', () => {
       frame?.remove();
       frame = null;
-      trigger?.focus();
+      if (trigger?.getClientRects().length && !trigger.closest('[aria-hidden="true"]')) trigger.focus();
+      else document.querySelector<HTMLAnchorElement>('.private-hero [data-private-consultation]')?.focus();
       trigger = null;
     });
 
@@ -169,6 +193,7 @@ const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'O
   }
   .private-hero h1 { max-width: 13ch; margin: 18px auto 0; }
   .private-hero .eyebrow { margin: 0; }
+  .private-markets { margin: 18px 0 0; color: var(--fg-dim); font-size: 12px; letter-spacing: .09em; line-height: 1.6; text-transform: uppercase; }
   .private-lede { max-width: 50ch; margin: 24px auto; color: var(--fg); font-size: clamp(16px, 2vw, 19px); }
   .private-page .btn { justify-content: center; text-align: center; }
   .private-services, .private-consultation-grid { padding-block: clamp(48px, 8vw, 100px); }
@@ -195,9 +220,37 @@ const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'O
   .private-services-grid p, .private-consultation p { color: var(--fg-dim); line-height: 1.7; }
   .private-services-grid p { margin: 12px 0 0; }
   .private-consultation { background: var(--surface); border-block: 1px solid var(--line); scroll-margin-top: 96px; }
-  .private-consultation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
-  .private-consultation p { margin: 14px 0 0; max-width: 56ch; }
-  .private-consultation .btn { margin-top: 20px; }
+  .private-consultation-grid { grid-template-columns: 1fr; gap: clamp(32px, 5vw, 66px); }
+  .private-confidentiality, .private-founders {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 20px clamp(30px, 6vw, 84px);
+    align-items: center;
+  }
+  .private-confidentiality { align-items: baseline; }
+  .private-confidentiality p { margin: 0; max-width: 67ch; }
+  .private-founders { padding-top: clamp(32px, 5vw, 58px); border-top: 1px solid var(--line); }
+  .private-founders figure { margin: 0; min-width: 0; }
+  .private-founders figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 65%;
+  }
+  .private-founders-copy { min-width: 0; }
+  .private-founders-copy p { margin: 14px 0 0; max-width: 56ch; }
+  .private-founders-copy .private-experience { color: var(--fg); font-size: 12px; letter-spacing: .07em; text-transform: uppercase; }
+  .private-founder-contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 24px 0; padding-block: 20px; border-block: 1px solid var(--line); }
+  .private-founder-contacts > div { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+  .founder-name { color: var(--fg); font-weight: 600; font-size: 16px; }
+  .founder-region { color: var(--fg-dim); font-size: 13px; line-height: 1.5; }
+  .private-founder-contacts a { color: var(--fg); min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; }
+  .private-founder-contacts a:hover { color: var(--crimson-text); }
+  .private-founder-contacts a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+  .private-founders-copy .private-contact-note { font-size: 13px; }
+  .private-consultation .btn { max-width: 100%; white-space: normal; }
   .consultation-dialog {
     width: min(680px, calc(100% - 24px));
     height: min(760px, calc(100dvh - 24px));
@@ -231,7 +284,10 @@ const openInNewTab = lang === 'es' ? 'Abrir el formulario en otra pestaña' : 'O
   }
   .consultation-dialog iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: white; }
   @media (max-width: 720px) {
-    .private-hero-grid, .private-services-grid, .private-consultation-grid { grid-template-columns: 1fr; }
+    .private-hero-grid, .private-services-grid, .private-confidentiality, .private-founders { grid-template-columns: 1fr; }
+    .private-founders figure { width: 100%; max-width: 480px; margin-inline: auto; }
+    .private-founder-contacts { gap: 12px; }
+    .private-founders-copy .btn { width: 100%; }
     .private-hero-grid figure :global(img) { max-height: 420px; }
   }
 </style>

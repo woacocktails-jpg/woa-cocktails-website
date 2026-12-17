@@ -3,12 +3,16 @@
 // + language switcher. Interactivity is a tiny vanilla island; no framework runtime.
 import { services, type Lang } from '../i18n/ui';
 import { t, localizePath, stripLocale } from '../i18n/utils';
+import { privateHospitality, privateHospitalityPath } from '../i18n/private-hospitality';
 
 const { lang = 'en', solid = false } = Astro.props as { lang?: Lang; solid?: boolean };
 
 const base = stripLocale(Astro.url.pathname);
 const isHome = base === '/';
 const L = (path: string) => localizePath(path, lang);
+const isPrivate = base === privateHospitalityPath;
+const bookingHref = isPrivate ? 'https://tally.so/r/QoAezG' : L('/contact#inquiry-form');
+const bookingLabel = isPrivate ? privateHospitality[lang].navConsultation : t(lang, 'nav.book');
 
 const otherLang: Lang = lang === 'es' ? 'en' : 'es';
 const switchHref = localizePath(base, otherLang);
@@ -81,8 +85,8 @@ const navServices = services.map((s) => ({
         </a>
       )
     }
-    <a href={L('/contact#inquiry-form')} class="btn btn-solid nav-book">
-      {t(lang, 'nav.book')}
+    <a href={bookingHref} class="btn btn-solid nav-book" data-private-consultation={isPrivate ? 'true' : undefined}>
+      {bookingLabel}
     </a>
     <button class="nav-burger" aria-label={t(lang, 'nav.openMenu')} aria-expanded="false" data-burger>
       <span></span><span></span><span></span>
@@ -120,8 +124,8 @@ const navServices = services.map((s) => ({
     <a href={L('/contact#inquiry-form')}>{t(lang, 'nav.contact')}</a>
     <a href={switchHref} class="drawer-lang">{t(lang, 'lang.switchTo')}</a>
     <div class="nav-drawer-foot">
-      <a href={L('/contact#inquiry-form')} class="btn btn-solid">
-        {t(lang, 'nav.book')}
+      <a href={bookingHref} class="btn btn-solid" data-private-consultation={isPrivate ? 'true' : undefined}>
+        {bookingLabel}
       </a>
     </div>
   </div>
