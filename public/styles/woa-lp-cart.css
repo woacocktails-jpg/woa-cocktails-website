@@ -251,8 +251,18 @@
 .lp-schedule { margin-top: 10px; }
 .lp-schedule summary { width: fit-content; padding-block: 9px; cursor: pointer; }
 .lp-calendly { width: 100%; height: 660px; }
-.lp-form-surface { min-width: 0; }
-.lp-tally { display: block; width: 100%; border: 0; }
+/* Tally uses dark labels and transparent embeds. Give the form an opaque,
+   light surface so its native fields and instructions keep their contrast. */
+.lp-form-surface {
+  min-width: 0;
+  padding: clamp(14px, 2.8vw, 30px);
+  border: 1px solid #dfd6cc;
+  border-radius: 12px;
+  background: #f6f1ea;
+  color: #191716;
+  color-scheme: light;
+}
+.lp-tally { display: block; width: 100%; border: 0; background: #f6f1ea; color-scheme: light; }
 
 .lp-faq { margin-top: 23px; }
 .lp-faq details { border-bottom: 1px solid var(--lp-border); }
