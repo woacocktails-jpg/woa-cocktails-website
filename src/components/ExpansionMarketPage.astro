@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Pic from './Pic.astro';
 import { expansionPhoto, type ExpansionMarket, type ExpansionService } from '../data/expansion-markets';
+import { expansionInquiryFormId, expansionInquiryLinks } from '../data/expansion-inquiry';
 interface Props { market: ExpansionMarket; service: ExpansionService }
 const { market, service } = Astro.props;
 const page = market[service];
@@ -9,7 +10,8 @@ const isClass = service === 'mixology';
 const serviceName = isClass ? 'Mixology classes' : 'Bartending services';
 const title = isClass ? `Mixology Classes & Cocktail Demonstrations in ${market.city} | WOA Cocktails` : `Bartending Services in ${market.city} | WOA Cocktails`;
 const hero = expansionPhoto(...page.hero);
-const quoteHref = `/contact?market=${encodeURIComponent(market.city)}&service=${encodeURIComponent(serviceName)}#inquiry-form`;
+const formService = isClass ? 'Mixology Classes' : 'Bartending Services';
+const { publicUrl: quoteHref, embedUrl: quoteEmbedHref } = expansionInquiryLinks(market.city, formService);
 const mailHref = 'mailto:hospitality@woacocktails.com?subject=' + encodeURIComponent(`${market.city} — ${serviceName} inquiry`) + '&body=' + encodeURIComponent(`Hello WOA,\n\nI'm interested in ${serviceName.toLowerCase()} in ${market.city}.\nEvent date:\nVenue/address:\nGuest count:\nEvent type:\n\nThank you!`);
 const siblingHref = isClass ? `/${market.slug}` : `/${market.slug}/mixology-classes`;
 const scope = isClass ? [
@@ -41,7 +43,7 @@ const jsonLd = {
   url: new URL(Astro.url.pathname, Astro.site).href,
 };
 ---
-<Layout title={title} description={page.subheading + (isClass ? ' Founder-led live cocktail demonstrations, available by advance reservation.' : ' Request a tailored bartender staffing proposal.')} breadcrumbLabel={`${market.city} · ${serviceName}`} shareImage={hero.src} englishOnly solidNav>
+<Layout title={title} description={page.subheading + (isClass ? ' Founder-led live cocktail demonstrations, available by advance reservation.' : ' Request a tailored bartender staffing proposal.')} breadcrumbLabel={`${market.city} · ${serviceName}`} shareImage={hero.src} englishOnly solidNav expansionInquiryHref={quoteHref}>
   <main class:list={['expansion-page', `layout-${page.layout}`, `gallery-${page.gallery}`]}>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <section class="market-hero">
@@ -53,7 +55,7 @@ const jsonLd = {
           </h1>
           <p class="market-subtitle">{page.subheading}</p>
           <div class="market-actions">
-            <a href={quoteHref} class="btn btn-solid">Request a proposal <span aria-hidden="true">→</span></a>
+            <a href={quoteHref} class="btn btn-solid" data-expansion-inquiry>Request a proposal <span aria-hidden="true">→</span></a>
             <a href="#experience" class="link-arrow">Explore the experience</a>
           </div>
           <p class="market-note">{isClass ? 'Founder-led · Available by advance reservation' : 'Professional bartender staffing · Subject to availability'}</p>
@@ -121,14 +123,93 @@ const jsonLd = {
         <h2 class="display market-section-title">Let's plan your {isClass ? 'experience' : 'event'}.</h2>
         <p>Tell us your date, venue and guest count. We'll confirm availability and prepare a proposal for your {market.city} {isClass ? 'mixology experience' : 'event'}.</p>
         <div class="market-actions">
-          <a href={quoteHref} class="btn btn-solid">Request a proposal</a>
+          <a href={quoteHref} class="btn btn-solid" data-expansion-inquiry>Request a proposal</a>
           <a href={mailHref} class="btn btn-ghost">Email our team</a>
         </div>
       </div>
     </section>
+    <dialog id="expansion-inquiry-form" class="inquiry-dialog" aria-labelledby="expansion-inquiry-title" data-city={market.city} data-service={formService} data-form-id={expansionInquiryFormId}>
+      <div class="inquiry-dialog-bar">
+        <h2 id="expansion-inquiry-title">Let's plan your event.</h2>
+        <button type="button" data-inquiry-close aria-label="Close form" autofocus>×</button>
+        <p>{market.city} · {formService}</p>
+        <a href={quoteHref} target="_blank" rel="noopener noreferrer">Open form in a new tab</a>
+      </div>
+      <template data-inquiry-frame>
+        <iframe src={quoteEmbedHref} title={`WOA Cocktails inquiry · ${market.city}`} referrerpolicy="no-referrer"></iframe>
+      </template>
+    </dialog>
   </main>
 </Layout>
+<script>
+  const inquiryDialog = document.querySelector<HTMLDialogElement>('#expansion-inquiry-form');
+  const inquiryTemplate = inquiryDialog?.querySelector<HTMLTemplateElement>('[data-inquiry-frame]');
+  const inquiryClose = inquiryDialog?.querySelector<HTMLButtonElement>('[data-inquiry-close]');
+
+  if (inquiryDialog && inquiryTemplate && inquiryClose && typeof inquiryDialog.showModal === 'function') {
+    let frame: HTMLIFrameElement | null = null;
+    let trigger: HTMLAnchorElement | null = null;
+    let submitted = false;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-expansion-inquiry]')) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', inquiryDialog.id);
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (inquiryDialog.open) { event.preventDefault(); return; }
+        const iframe = inquiryTemplate.content.querySelector('iframe')?.cloneNode() as HTMLIFrameElement | undefined;
+        if (!iframe) return;
+        try { inquiryDialog.showModal(); } catch { return; }
+        event.preventDefault();
+        trigger = link;
+        submitted = false;
+        frame = iframe;
+        inquiryDialog.append(iframe);
+      });
+    }
+    inquiryClose.addEventListener('click', () => inquiryDialog.close());
+    inquiryDialog.addEventListener('close', () => {
+      frame?.remove();
+      frame = null;
+      if (trigger?.getClientRects().length && !trigger.closest('[aria-hidden="true"]')) trigger.focus();
+      else document.querySelector<HTMLAnchorElement>('.market-hero [data-expansion-inquiry]')?.focus();
+      trigger = null;
+    });
+    window.addEventListener('message', (event) => {
+      if (!frame || !inquiryDialog.open || submitted || event.origin !== 'https://tally.so' || event.source !== frame.contentWindow) return;
+      let message: unknown = event.data;
+      if (typeof message === 'string') {
+        try { message = JSON.parse(message); } catch { return; }
+      }
+      if (!message || typeof message !== 'object' || !('event' in message) || message.event !== 'Tally.FormSubmitted') return;
+      submitted = true;
+      try { if (localStorage.getItem('woa-cookie-consent') !== 'accepted') return; } catch { return; }
+      // Use the existing lead-submit event only after a confirmed submission and consent.
+      // Do not send Tally's payload (it can contain personal answers) to analytics.
+      const analytics = window as Window & { dataLayer?: Array<Record<string, string | undefined>> };
+      (analytics.dataLayer ??= []).push({
+        event: 'woa_lead_submit',
+        form: 'tally_request_quote',
+        form_id: inquiryDialog.dataset.formId,
+        landing_city: inquiryDialog.dataset.city,
+        landing_service: inquiryDialog.dataset.service,
+      });
+    });
+  }
+</script>
 <style>
+  .inquiry-dialog {
+    width: min(680px, calc(100% - 24px)); height: min(830px, calc(100dvh - 24px));
+    max-width: none; max-height: none; padding: 0; margin: auto;
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg);
+  }
+  .inquiry-dialog[open] { display: flex; flex-direction: column; }
+  .inquiry-dialog::backdrop { background: rgb(11 9 7 / 80%); }
+  .inquiry-dialog-bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 16px; }
+  .inquiry-dialog-bar h2 { font: 400 22px var(--display); margin: 0; }
+  .inquiry-dialog-bar p { margin: 0; color: var(--fg-dim); font-size: 12px; }
+  .inquiry-dialog-bar a { width: fit-content; color: var(--fg); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+  .inquiry-dialog-bar button { grid-row: span 3; width: 44px; height: 44px; background: transparent; color: var(--fg); border: 1px solid var(--line-strong); font-size: 23px; cursor: pointer; }
+  .inquiry-dialog :global(iframe) { flex: 1; width: 100%; min-height: 0; border: 0; background: white; color-scheme: light; }
   .expansion-page { overflow: hidden; }
   .market-hero { padding: clamp(110px, 10vw, 155px) 0 64px; border-bottom: 1px solid var(--line); }
   .market-hero-grid { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 6vw, 100px); }

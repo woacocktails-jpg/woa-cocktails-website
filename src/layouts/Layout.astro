@@ -18,6 +18,8 @@ export interface Props {
   solidNav?: boolean;
   /** English-only routes do not advertise nonexistent Spanish alternates. */
   englishOnly?: boolean;
+  /** Dedicated inquiry URL on expansion-market pages only. */
+  expansionInquiryHref?: string;
   /** Optional route-specific share photography. */
   shareImage?: ImageMetadata;
   /** Locale override; defaults to detection from the URL (/es → es). */
@@ -41,6 +43,7 @@ const {
   useBrandShareImage = false,
   solidNav = false,
   englishOnly = false,
+  expansionInquiryHref,
   shareImage,
   description = defaultDescription[lang],
   styles = [],
@@ -209,9 +212,9 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T74DWRHV"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <Nav lang={lang} solid={solidNav} englishOnly={englishOnly} />
+    <Nav lang={lang} solid={solidNav} englishOnly={englishOnly} expansionInquiryHref={expansionInquiryHref} />
     <slot />
-    <Footer lang={lang} />
+    <Footer lang={lang} expansionInquiryHref={expansionInquiryHref} />
     <CookieConsent lang={lang} />
   </body>
 </html>
