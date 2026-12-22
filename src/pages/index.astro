@@ -23,6 +23,9 @@ import founderFabioPortrait from '../assets/img/founder-fabio-portrait.jpg';
 import cocktailSunsetMarg from '../assets/img/cocktail-sunset-marg.webp';
 import evGrandopeningWoabar from '../assets/img/ev-grandopening-woabar.webp';
 import { MIAMI_RENTAL, priceFrom } from '../i18n/pricing';
+import { expansionMarkets } from '../data/expansion-markets';
+
+const otherCities = [...expansionMarkets].sort((a, b) => a.city.localeCompare(b.city));
 
 const SERVICES = [
   {
@@ -123,6 +126,14 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
         <div class="markets">
           <a class="link-arrow" href="/new-york"><span class="dotmark" aria-hidden="true"></span>Explore New York →</a>
           <a class="link-arrow" href="/miami"><span class="dotmark" aria-hidden="true"></span>Explore Miami →</a>
+          <details class="city-dropdown" data-city-dropdown>
+            <summary class="link-arrow"><span class="dotmark" aria-hidden="true"></span>Explore other cities <span class="city-chevron" aria-hidden="true"></span></summary>
+            <ul class="city-dropdown-list" aria-label="Other WOA locations">
+              {otherCities.map(({ slug, city }) => (
+                <li><a href={`/${slug}/`}>{city}<span aria-hidden="true">→</span></a></li>
+              ))}
+            </ul>
+          </details>
         </div>
         <span>Featured · Weddings · Corporate · Brand Activations</span>
       </div>
@@ -346,3 +357,55 @@ const MARQUEE_ALL = [...MARQUEE, ...MARQUEE];
     </div>
   </section>
 </Layout>
+<style>
+  .city-dropdown { position: relative; }
+  .city-dropdown summary { cursor: pointer; list-style: none; white-space: nowrap; }
+  .city-dropdown summary::-webkit-details-marker { display: none; }
+  .city-dropdown summary::marker { content: ""; }
+  .city-chevron { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; margin-left: 2px; }
+  .city-dropdown[open] .city-chevron { transform: translateY(2px) rotate(225deg); }
+  .city-dropdown-list {
+    position: absolute; z-index: 5; bottom: calc(100% + 12px); right: 0;
+    width: 240px; max-width: calc(100vw - 48px); margin: 0; padding: 7px 14px;
+    list-style: none; background: var(--surface); border: 1px solid var(--line-strong);
+    border-top: 2px solid var(--crimson); box-shadow: 0 12px 36px rgba(0,0,0,.38);
+  }
+  .city-dropdown-list li + li { border-top: 1px solid var(--line); }
+  .city-dropdown-list a {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 2px; color: var(--fg); font-size: 13px; font-weight: 500;
+    line-height: 1.45; letter-spacing: .045em; text-transform: none;
+  }
+  .city-dropdown-list a:hover, .city-dropdown[open] summary { color: var(--crimson-text); }
+  .city-dropdown-list a span { color: var(--crimson-text); }
+  .city-dropdown summary:focus-visible, .city-dropdown-list a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .hero-meta .markets { gap: 14px 24px; }
+    .city-dropdown { flex-basis: 100%; }
+    .city-dropdown-list { position: static; margin-top: 12px; }
+  }
+</style>
+<script>
+  const cityDropdown = document.querySelector<HTMLDetailsElement>('[data-city-dropdown]');
+  if (cityDropdown) {
+    cityDropdown.addEventListener('toggle', () => {
+      if (!cityDropdown.open || window.matchMedia('(max-width: 760px)').matches) return;
+      const panel = cityDropdown.querySelector('.city-dropdown-list');
+      const nav = document.querySelector('.nav');
+      if (!panel || !nav) return;
+      const clearance = nav.getBoundingClientRect().bottom + 12;
+      const top = panel.getBoundingClientRect().top;
+      if (top < clearance) window.scrollBy(0, top - clearance);
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !cityDropdown.contains(event.target)) cityDropdown.open = false;
+    });
+    cityDropdown.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && cityDropdown.open) {
+        event.preventDefault();
+        cityDropdown.open = false;
+        cityDropdown.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

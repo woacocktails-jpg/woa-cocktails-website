@@ -4,15 +4,15 @@ import type { ImageMetadata } from 'astro';
 import photo0 from '../assets/img/staff-shake.jpg';
 import photo1 from '../assets/img/new-york-full-bar.webp';
 import photo2 from '../assets/img/staff-jeimy.webp';
-import photo3 from '../assets/img/cocktail-oldfashioned.webp';
+import photo3 from '../assets/img/mb-solana.jpg';
 import photo4 from '../assets/img/class-hero.webp';
 import photo5 from '../assets/img/class-guest.webp';
 import photo6 from '../assets/img/hero-bridge.jpg';
 import photo7 from '../assets/img/founder-hector.jpg';
 import photo8 from '../assets/img/refresh/home-bartending-staffing.webp';
-import photo9 from '../assets/img/mb-office-white.jpg';
+import photo9 from '../assets/img/mb-hero-puma.webp';
 import photo10 from '../assets/img/refresh/brand-experiences-hero.webp';
-import photo11 from '../assets/img/refresh/home-hero.webp';
+import photo11 from '../assets/img/ny-promo-indoor.jpg';
 import photo12 from '../assets/img/refresh/mixology-classes.webp';
 import photo13 from '../assets/img/class-corporate.webp';
 import photo14 from '../assets/img/cocktail-beet-pom.webp';
@@ -30,7 +30,7 @@ import photo25 from '../assets/img/ev-opening-wine.webp';
 import photo26 from '../assets/img/miami/staffing.webp';
 import photo27 from '../assets/img/gal-rooftop-portrait.jpg';
 import photo28 from '../assets/img/refresh/bartending-staffing.webp';
-import photo29 from '../assets/img/founders-bar.jpg';
+import photo29 from '../assets/img/gal-rooftop-bartender.jpg';
 import photo30 from '../assets/img/hero-pour.jpg';
 import photo31 from '../assets/img/cocktail-hector-mocktail.webp';
 import photo32 from '../assets/img/mb-lobby-shake.jpg';
@@ -38,9 +38,9 @@ import photo33 from '../assets/img/bx-takeover-shake.jpg';
 import photo34 from '../assets/img/svc-popup.jpg';
 import photo35 from '../assets/img/miami/mint-cocktail.webp';
 import photo36 from '../assets/img/bx-takeover-popup.webp';
-import photo37 from '../assets/img/bx-takeover-toss.jpg';
+import photo37 from '../assets/img/miami/outdoor-event.webp';
 import photo38 from '../assets/img/cocktail-sunset-marg.webp';
-import photo39 from '../assets/img/bx-takeover-crew.jpg';
+import photo39 from '../assets/img/founder-fabio.jpg';
 import photo40 from '../assets/img/ev-wedding-bartender.webp';
 import photo41 from '../assets/img/ev-wedding-menu.webp';
 import photo42 from '../assets/img/miami/drink-service.webp';
@@ -54,7 +54,7 @@ import photo49 from '../assets/img/mb-team-brick.jpg';
 import photo50 from '../assets/img/refresh/miami-gallery-welcome-service.webp';
 import photo51 from '../assets/img/new-york-mocktail-service.webp';
 import photo52 from '../assets/img/new-york-cocktails.webp';
-import photo53 from '../assets/img/bx-consult-koncon.webp';
+import photo53 from '../assets/img/miami/coconut-service.webp';
 import photo54 from '../assets/img/refresh/miami-mojito-cart.webp';
 import photo55 from '../assets/img/bx-takeover-menu.jpg';
 
@@ -74,15 +74,15 @@ const photos: Record<string, ImageMetadata> = {
   "staff-shake.jpg": photo0,
   "new-york-full-bar.webp": photo1,
   "staff-jeimy.webp": photo2,
-  "cocktail-oldfashioned.webp": photo3,
+  "mb-solana.jpg": photo3,
   "class-hero.webp": photo4,
   "class-guest.webp": photo5,
   "hero-bridge.jpg": photo6,
   "founder-hector.jpg": photo7,
   "refresh/home-bartending-staffing.webp": photo8,
-  "mb-office-white.jpg": photo9,
+  "mb-hero-puma.webp": photo9,
   "refresh/brand-experiences-hero.webp": photo10,
-  "refresh/home-hero.webp": photo11,
+  "ny-promo-indoor.jpg": photo11,
   "refresh/mixology-classes.webp": photo12,
   "class-corporate.webp": photo13,
   "cocktail-beet-pom.webp": photo14,
@@ -100,7 +100,7 @@ const photos: Record<string, ImageMetadata> = {
   "miami/staffing.webp": photo26,
   "gal-rooftop-portrait.jpg": photo27,
   "refresh/bartending-staffing.webp": photo28,
-  "founders-bar.jpg": photo29,
+  "gal-rooftop-bartender.jpg": photo29,
   "hero-pour.jpg": photo30,
   "cocktail-hector-mocktail.webp": photo31,
   "mb-lobby-shake.jpg": photo32,
@@ -108,9 +108,9 @@ const photos: Record<string, ImageMetadata> = {
   "svc-popup.jpg": photo34,
   "miami/mint-cocktail.webp": photo35,
   "bx-takeover-popup.webp": photo36,
-  "bx-takeover-toss.jpg": photo37,
+  "miami/outdoor-event.webp": photo37,
   "cocktail-sunset-marg.webp": photo38,
-  "bx-takeover-crew.jpg": photo39,
+  "founder-fabio.jpg": photo39,
   "ev-wedding-bartender.webp": photo40,
   "ev-wedding-menu.webp": photo41,
   "miami/drink-service.webp": photo42,
@@ -124,7 +124,7 @@ const photos: Record<string, ImageMetadata> = {
   "refresh/miami-gallery-welcome-service.webp": photo50,
   "new-york-mocktail-service.webp": photo51,
   "new-york-cocktails.webp": photo52,
-  "bx-consult-koncon.webp": photo53,
+  "miami/coconut-service.webp": photo53,
   "refresh/miami-mojito-cart.webp": photo54,
   "bx-takeover-menu.jpg": photo55,
 };
@@ -155,14 +155,14 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "Conferences & client events",
           "Bartenders for beverage stations at scheduled breaks, evening receptions and client gatherings.",
-          "staff-jeimy.webp",
-          "Guests socializing with drinks at an event"
+          "mb-solana.jpg",
+          "WOA bartenders serving at an indoor corporate reception with guests"
         ],
         [
           "Private celebrations",
           "Professional service for milestones, dinners and wedding receptions using your venue’s bar.",
-          "cocktail-oldfashioned.webp",
-          "Old fashioned cocktail presentation"
+          "refresh/bar-consulting-hero.webp",
+          "Contemporary clear cocktail in a tall glass over ice with a green garnish"
         ]
       ],
       "hero": [
@@ -223,20 +223,20 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "Product launches",
           "Keep drinks flowing while the focus stays on the product, presentation and guests.",
-          "mb-office-white.jpg",
-          "Prepared beverage station in a contemporary office space"
+          "mb-hero-puma.webp",
+          "Bartender at a retail brand activation with guests and a staffed beverage station"
         ],
         [
           "Investor & networking receptions",
           "Attentive cocktail service for relationship-driven gatherings and executive mixers.",
           "refresh/brand-experiences-hero.webp",
-          "A cocktail presented on a dark countertop"
+          "A suited bartender setting an orange cocktail in a stemmed glass on a bar"
         ],
         [
           "Office celebrations",
           "Approachable, professional service with beer, wine, cocktails or a zero-proof menu as arranged.",
-          "refresh/home-hero.webp",
-          "Two carefully garnished drinks on a dark bar"
+          "staff-jeimy.webp",
+          "Guests smiling, chatting and enjoying drinks together at a WOA reception"
         ]
       ],
       "hero": [
@@ -269,8 +269,8 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "Zero-proof inclusion",
           "Discuss non-alcoholic variations so more of the team can take part.",
-          "refresh/bar-consulting-hero.webp",
-          "Clear highball with ice and a green garnish"
+          "cocktail-hector-mocktail.webp",
+          "WOA bartender presenting a ruby-red mocktail"
         ]
       ],
       "hero": [
@@ -383,8 +383,8 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "Private dinners",
           "A considered cocktail, wine or non-alcoholic service for your guests.",
-          "gal-rooftop-portrait.jpg",
-          "A bartender demonstrating a cocktail preparation technique outdoors"
+          "ny-promo-indoor.jpg",
+          "Bartender at an indoor bar with bottles and service supplies"
         ]
       ],
       "hero": [
@@ -405,25 +405,25 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "Research & corporate teams",
           "A structured, welcoming group session for colleagues and leadership teams.",
-          "founders-bar.jpg",
-          "Two WOA beverage professionals behind a warmly lit bar"
+          "refresh/bartending-staffing.webp",
+          "Two WOA beverage professionals at a station with glassware, citrus and bar tools"
         ],
         [
           "Technique & ingredients",
           "Explore the fundamentals of preparation and flavor pairing in an accessible format.",
-          "hero-pour.jpg",
-          "Bartender measuring an ingredient with a jigger"
+          "gal-rooftop-portrait.jpg",
+          "Bartender demonstrating a long pour into a cocktail glass"
         ],
         [
           "Inclusive menus",
           "Build a thoughtful cocktail and zero-proof tasting around the group.",
-          "cocktail-hector-mocktail.webp",
-          "Bartender presenting a red drink"
+          "new-york-mocktail-service.webp",
+          "Bartender handing a guest a zero-proof drink at a WOA event"
         ]
       ],
       "hero": [
-        "refresh/bartending-staffing.webp",
-        "Two beverage professionals at a well-prepared demonstration station"
+        "hero-pour.jpg",
+        "WOA mixologist measuring an ingredient with a jigger"
       ],
       "question": "Is a non-alcoholic program possible?",
       "answer": "Yes. We can propose a zero-proof demonstration or include non-alcoholic options where suitable for your group and venue."
@@ -479,8 +479,8 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "Creative teams",
           "A lively shared experience for agency teams and company celebrations.",
-          "bx-takeover-toss.jpg",
-          "Mixology technique in action"
+          "gal-rooftop-bartender.jpg",
+          "Three people preparing cocktails together at an outdoor beverage station"
         ],
         [
           "Fresh flavors",
@@ -491,8 +491,8 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "A relaxed gathering",
           "Make a private occasion or business retreat a little more memorable.",
-          "bx-takeover-crew.jpg",
-          "Beverage professionals together during an event"
+          "miami/outdoor-event.webp",
+          "Guests socializing and celebrating together at an outdoor event"
         ]
       ],
       "hero": [
@@ -570,8 +570,8 @@ export const expansionMarkets: ExpansionMarket[] = [
         ]
       ],
       "hero": [
-        "founders-cheers.jpg",
-        "WOA founders sharing a toast"
+        "founder-fabio.jpg",
+        "WOA co-founder Fabio Perez smiling while shaking a cocktail"
       ],
       "question": "Can this be a feature inside a private dinner?",
       "answer": "Yes. We can plan the demonstration before dinner, during cocktail hour or as a separate experience, subject to your venue and schedule."
@@ -605,8 +605,8 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "Private celebrations",
           "A polished approach for dinner parties, business milestones and social events.",
-          "new-york-mocktail-service.webp",
-          "Mocktail service at a WOA event"
+          "miami/coconut-service.webp",
+          "Guests gathering around a bartender as fresh coconut drinks are served"
         ]
       ],
       "hero": [
@@ -627,8 +627,8 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "Leadership & client entertainment",
           "Give guests a fresh shared activity during a retreat or reception.",
-          "bx-consult-koncon.webp",
-          "Professionals at a warmly lit bar"
+          "founders-cheers.jpg",
+          "WOA co-founders sharing a toast at a warmly lit bar"
         ],
         [
           "Guided preparation",
@@ -652,4 +652,3 @@ export const expansionMarkets: ExpansionMarket[] = [
     }
   }
 ];
-
