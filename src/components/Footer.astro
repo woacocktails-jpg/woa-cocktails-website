@@ -2,9 +2,10 @@
 // Shared site footer.
 import { privateHospitality, privateHospitalityPath } from '../i18n/private-hospitality';
 import type { Lang } from '../i18n/ui';
+import { expansionMarkets } from '../data/expansion-markets';
 import { t, localizePath } from '../i18n/utils';
 
-const { lang = 'en' } = Astro.props as { lang?: Lang };
+const { lang = 'en', expansionInquiryHref } = Astro.props as { lang?: Lang; expansionInquiryHref?: string };
 const L = (path: string) => localizePath(path, lang);
 const year = new Date().getFullYear();
 ---
@@ -51,7 +52,7 @@ const year = new Date().getFullYear();
           <li><a href={L('/pricing')}>{t(lang, 'footer.house.pricing')}</a></li>
           <li><a href={L('/#testimonials')}>{t(lang, 'footer.house.testimonials')}</a></li>
           <li><a href={L('/contact')}>{t(lang, 'footer.house.faq')}</a></li>
-          <li><a href={L('/contact#inquiry-form')}>{t(lang, 'footer.house.contact')}</a></li>
+          <li><a href={expansionInquiryHref ?? L('/contact#inquiry-form')} data-expansion-inquiry={expansionInquiryHref ? 'true' : undefined}>{t(lang, 'footer.house.contact')}</a></li>
         </ul>
       </div>
       <div>
@@ -62,9 +63,12 @@ const year = new Date().getFullYear();
             <span style="color:var(--fg-mute);font-size:12px">{t(lang, 'footer.ny.sub')}</span>
           </li>
           <li style="margin-top:8px">
-            <b style="color:var(--fg)">{t(lang, 'footer.mia')}</b><br />
+            <a href={L('/miami')} style="color:var(--fg)">{t(lang, 'footer.mia')}</a><br />
             <span style="color:var(--fg-mute);font-size:12px">{t(lang, 'footer.mia.sub')}</span>
           </li>
+          {lang === 'en' && expansionMarkets.map((market) => (
+            <li class="foot-expansion-market"><a href={`/${market.slug}`}>{market.city}</a></li>
+          ))}
         </ul>
       </div>
     </div>
@@ -93,6 +97,7 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  .foot-expansion-market { margin-top: 7px; }
   .knot-badge {
     display: flex;
     justify-content: center;

@@ -1,0 +1,10 @@
+---
+import { expansionMarkets } from '../data/expansion-markets';
+import ExpansionMarketPage from '../components/ExpansionMarketPage.astro';
+export function getStaticPaths() {
+  return expansionMarkets.map(market => ({ params: { city: market.slug }, props: { market } }));
+}
+const { market } = Astro.props;
+---
+<ExpansionMarketPage market={market} service="bartending" />
+

@@ -5,13 +5,14 @@ import { services, type Lang } from '../i18n/ui';
 import { t, localizePath, stripLocale } from '../i18n/utils';
 import { privateHospitality, privateHospitalityPath } from '../i18n/private-hospitality';
 
-const { lang = 'en', solid = false } = Astro.props as { lang?: Lang; solid?: boolean };
+const { lang = 'en', solid = false, englishOnly = false, expansionInquiryHref } = Astro.props as { lang?: Lang; solid?: boolean; englishOnly?: boolean; expansionInquiryHref?: string };
 
 const base = stripLocale(Astro.url.pathname);
 const isHome = base === '/';
 const L = (path: string) => localizePath(path, lang);
 const isPrivate = base === privateHospitalityPath;
-const bookingHref = isPrivate ? 'https://tally.so/r/QoAezG' : L('/contact#inquiry-form');
+const contactHref = expansionInquiryHref ?? L('/contact#inquiry-form');
+const bookingHref = isPrivate ? 'https://tally.so/r/QoAezG' : contactHref;
 const bookingLabel = isPrivate ? privateHospitality[lang].navConsultation : t(lang, 'nav.book');
 
 const otherLang: Lang = lang === 'es' ? 'en' : 'es';
@@ -60,12 +61,12 @@ const navServices = services.map((s) => ({
     </div>
     <a href={L('/pricing')}>{t(lang, 'nav.pricing')}</a>
     <a href={L('/about')}>{t(lang, 'nav.about')}</a>
-    <a href={L('/contact#inquiry-form')}>{t(lang, 'nav.contact')}</a>
+    <a href={contactHref} data-expansion-inquiry={expansionInquiryHref ? 'true' : undefined}>{t(lang, 'nav.contact')}</a>
   </div>
   <div class="nav-right">
-    <a href={switchHref} class="nav-lang" lang={otherLang} hreflang={otherLang} aria-label={`${languageLabel} · ${switchLabel}`} title={switchLabel}>
+    {!englishOnly && <a href={switchHref} class="nav-lang" lang={otherLang} hreflang={otherLang} aria-label={`${languageLabel} · ${switchLabel}`} title={switchLabel}>
       {languageLabel}
-    </a>
+    </a>}
     {
       !isHome && (
         <a href={L('/')} class="nav-home" aria-label={t(lang, 'nav.home')} title={t(lang, 'nav.home')}>
@@ -85,7 +86,7 @@ const navServices = services.map((s) => ({
         </a>
       )
     }
-    <a href={bookingHref} class="btn btn-solid nav-book" data-private-consultation={isPrivate ? 'true' : undefined}>
+    <a href={bookingHref} class="btn btn-solid nav-book" data-private-consultation={isPrivate ? 'true' : undefined} data-expansion-inquiry={expansionInquiryHref ? 'true' : undefined}>
       {bookingLabel}
     </a>
     <button class="nav-burger" aria-label={t(lang, 'nav.openMenu')} aria-expanded="false" data-burger>
@@ -121,10 +122,10 @@ const navServices = services.map((s) => ({
     <a href={L('/')}>{t(lang, 'nav.home')}</a>
     <a href={L('/pricing')}>{t(lang, 'nav.pricing')}</a>
     <a href={L('/about')}>{t(lang, 'nav.about')}</a>
-    <a href={L('/contact#inquiry-form')}>{t(lang, 'nav.contact')}</a>
-    <a href={switchHref} class="drawer-lang">{t(lang, 'lang.switchTo')}</a>
+    <a href={contactHref} data-expansion-inquiry={expansionInquiryHref ? 'true' : undefined}>{t(lang, 'nav.contact')}</a>
+    {!englishOnly && <a href={switchHref} class="drawer-lang">{t(lang, 'lang.switchTo')}</a>}
     <div class="nav-drawer-foot">
-      <a href={bookingHref} class="btn btn-solid" data-private-consultation={isPrivate ? 'true' : undefined}>
+      <a href={bookingHref} class="btn btn-solid" data-private-consultation={isPrivate ? 'true' : undefined} data-expansion-inquiry={expansionInquiryHref ? 'true' : undefined}>
         {bookingLabel}
       </a>
     </div>

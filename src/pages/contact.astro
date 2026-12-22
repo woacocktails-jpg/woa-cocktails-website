@@ -4,6 +4,7 @@ import Pic from '../components/Pic.astro';
 import foundersCheers from '../assets/img/founders-cheers.jpg';
 
 import { bookingMinimum, houseStats, replyTime } from '../i18n/house';
+import { expansionMarkets } from '../data/expansion-markets';
 
 // Live Calendly scheduler URL (dark-themed via params).
 const CALENDLY_URL = "https://calendly.com/woacocktails/30min?hide_gdpr_banner=1&background_color=0b0907&text_color=ebe3d2&primary_color=c5302d";
@@ -97,6 +98,11 @@ const FAQS = [
             Get a <span class="it" style="color:var(--crimson-text)">quote.</span>
           </h2>
           <p>Send the details and we'll come back with ideas and a tailored quote. We accept credit cards, Apple Pay, and ACH transfers.</p>
+          <p data-market-inquiry data-market-names={JSON.stringify(expansionMarkets.map(market => market.city))} hidden>
+            <strong data-market-summary></strong> Select the city and service in your inquiry.
+            <a data-market-direct href="https://tally.so/r/1WE98Q" class="link-arrow">Open the dedicated inquiry form</a>
+            <a data-market-email href="mailto:hospitality@woacocktails.com" class="link-arrow">Email this request instead</a>
+          </p>
         </div>
 
         <div class="cx-form-layout">
@@ -154,7 +160,7 @@ const FAQS = [
               </div>
               <div class="cx-aside-stat">
                 <b>NYC · MIA</b>
-                <span>Where we serve</span>
+                <span>Full-service markets</span>
               </div>
             </div>
 
@@ -311,6 +317,7 @@ const FAQS = [
       click, keeping the initial Contact page light (LCP) and free of eager
       third-party cookies. ── */}
 <script>
+  import { expansionInquiryLinks } from '../data/expansion-inquiry';
   const CALENDLY_URL = "https://calendly.com/woacocktails/30min?hide_gdpr_banner=1&background_color=0b0907&text_color=ebe3d2&primary_color=c5302d";
   const TALLY_SRC = "https://tally.so/embed/2ERkDj?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
 
@@ -345,13 +352,39 @@ const FAQS = [
   }
   calWrap?.querySelector('[data-embed-trigger]')?.addEventListener('click', loadCalendly);
 
+  // Preserve older draft market-entry links; ordinary contact visits retain the original form.
+  const marketContext = document.querySelector<HTMLElement>('[data-market-inquiry]');
+  if (marketContext) {
+    const params = new URLSearchParams(location.search);
+    const market = params.get('market') ?? '';
+    const service = params.get('service') ?? '';
+    const names = JSON.parse(marketContext.dataset.marketNames ?? '[]') as string[];
+    if (names.includes(market) && ['Bartending services', 'Mixology classes'].includes(service)) {
+      const summary = marketContext.querySelector<HTMLElement>('[data-market-summary]');
+      const email = marketContext.querySelector<HTMLAnchorElement>('[data-market-email]');
+      const direct = marketContext.querySelector<HTMLAnchorElement>('[data-market-direct]');
+      const frame = document.querySelector<HTMLIFrameElement>('iframe.cx-tally');
+      const links = expansionInquiryLinks(market, service === 'Mixology classes' ? 'Mixology Classes' : 'Bartending Services');
+      if (direct) direct.href = links.publicUrl;
+      if (frame) {
+        const embed = new URL(links.embedUrl);
+        embed.searchParams.set('transparentBackground', '1');
+        embed.searchParams.set('dynamicHeight', '1');
+        frame.dataset.tallySrc = embed.href;
+      }
+      if (summary) summary.textContent = `Your inquiry: ${market} · ${service}.`;
+      if (email) email.href = 'mailto:hospitality@woacocktails.com?subject=' + encodeURIComponent(`${market} — ${service} inquiry`) + '&body=' + encodeURIComponent(`Hello WOA,\n\nI'm interested in ${service.toLowerCase()} in ${market}.\nEvent date:\nVenue/address:\nGuest count:\nEvent type:\n\nThank you!`);
+      marketContext.hidden = false;
+    }
+  }
+
   // ── Tally (deferred) ──
   const tally = document.querySelector('iframe.cx-tally') as HTMLIFrameElement | null;
   let tallyDone = false;
   function loadTally() {
     if (tallyDone || !tally) return;
     tallyDone = true;
-    if (!tally.src) tally.src = TALLY_SRC;
+    if (!tally.getAttribute('src')) tally.src = tally.dataset.tallySrc || TALLY_SRC;
     loadScript('https://tally.so/widgets/embed.js').then(() => {
       const T = (window as any).Tally;
       if (T) T.loadEmbeds();

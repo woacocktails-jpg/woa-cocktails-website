@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { getLang, alternates, stripLocale } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import type { ImageMetadata } from 'astro';
 // Social-share image. Imported (not a /public URL) so it survives the move to
 // src/assets; `.src` is the hashed, build-emitted path.
 import ogImage from '../assets/img/hero-bridge.jpg';
@@ -15,6 +16,12 @@ export interface Props {
   breadcrumbLabel?: string;
   useBrandShareImage?: boolean;
   solidNav?: boolean;
+  /** English-only routes do not advertise nonexistent Spanish alternates. */
+  englishOnly?: boolean;
+  /** Dedicated inquiry URL on expansion-market pages only. */
+  expansionInquiryHref?: string;
+  /** Optional route-specific share photography. */
+  shareImage?: ImageMetadata;
   /** Locale override; defaults to detection from the URL (/es → es). */
   lang?: Lang;
   /** Extra stylesheet paths (under /styles) loaded after the global sheet. */
@@ -35,6 +42,9 @@ const {
   breadcrumbLabel,
   useBrandShareImage = false,
   solidNav = false,
+  englishOnly = false,
+  expansionInquiryHref,
+  shareImage,
   description = defaultDescription[lang],
   styles = [],
   headScripts = [],
@@ -51,7 +61,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_LA';
 // Spanish-language knowledge result, and it carries no LinkedIn (per brand).
 const origin = Astro.site ? Astro.site.origin : 'https://www.woacocktails.com';
 const logoUrl = new URL(logoImg.src, Astro.site).href;
-const imageUrl = useBrandShareImage ? logoUrl : new URL(ogImage.src, Astro.site).href;
+const imageUrl = useBrandShareImage ? logoUrl : new URL((shareImage ?? ogImage).src, Astro.site).href;
 const homeUrl = lang === 'es' ? `${origin}/es/` : `${origin}/`;
 const orgId = `${origin}/#organization`;
 
@@ -168,7 +178,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={alt.en} />
-    <link rel="alternate" hreflang="es" href={alt.es} />
+    {!englishOnly && <link rel="alternate" hreflang="es" href={alt.es} />}
     <link rel="alternate" hreflang="x-default" href={alt.xDefault} />
 
     <meta property="og:type" content="website" />
@@ -176,7 +186,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale} />
-    <meta property="og:locale:alternate" content={ogLocaleAlt} />
+    {!englishOnly && <meta property="og:locale:alternate" content={ogLocaleAlt} />}
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content={useBrandShareImage ? 'summary' : 'summary_large_image'} />
 
@@ -202,9 +212,9 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T74DWRHV"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <Nav lang={lang} solid={solidNav} />
+    <Nav lang={lang} solid={solidNav} englishOnly={englishOnly} expansionInquiryHref={expansionInquiryHref} />
     <slot />
-    <Footer lang={lang} />
+    <Footer lang={lang} expansionInquiryHref={expansionInquiryHref} />
     <CookieConsent lang={lang} />
   </body>
 </html>
