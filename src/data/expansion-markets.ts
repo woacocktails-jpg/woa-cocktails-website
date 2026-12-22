@@ -41,8 +41,8 @@ import photo36 from '../assets/img/bx-takeover-popup.webp';
 import photo37 from '../assets/img/miami/outdoor-event.webp';
 import photo38 from '../assets/img/cocktail-sunset-marg.webp';
 import photo39 from '../assets/img/founder-fabio.jpg';
-import photo40 from '../assets/img/ev-wedding-bartender.webp';
-import photo41 from '../assets/img/ev-wedding-menu.webp';
+import photo40 from '../assets/img/refresh/miami-hero.webp';
+import photo41 from '../assets/img/mb-wedding-cane.jpg';
 import photo42 from '../assets/img/miami/drink-service.webp';
 import photo43 from '../assets/img/cocktail-ruby.jpg';
 import photo44 from '../assets/img/founders-cheers.jpg';
@@ -111,8 +111,8 @@ const photos: Record<string, ImageMetadata> = {
   "miami/outdoor-event.webp": photo37,
   "cocktail-sunset-marg.webp": photo38,
   "founder-fabio.jpg": photo39,
-  "ev-wedding-bartender.webp": photo40,
-  "ev-wedding-menu.webp": photo41,
+  "refresh/miami-hero.webp": photo40,
+  "mb-wedding-cane.jpg": photo41,
   "miami/drink-service.webp": photo42,
   "cocktail-ruby.jpg": photo43,
   "founders-cheers.jpg": photo44,
@@ -519,8 +519,8 @@ export const expansionMarkets: ExpansionMarket[] = [
         [
           "Weddings & milestones",
           "Thoughtful cocktail-hour and reception service for wedding parties and special celebrations.",
-          "ev-wedding-menu.webp",
-          "Wedding beverage menu and service details"
+          "mb-wedding-cane.jpg",
+          "Two formally dressed WOA bartenders ready to serve drinks at a wedding reception"
         ],
         [
           "Private residences",
@@ -536,8 +536,8 @@ export const expansionMarkets: ExpansionMarket[] = [
         ]
       ],
       "hero": [
-        "ev-wedding-bartender.webp",
-        "Bartender in formal attire at an event bar"
+        "refresh/miami-hero.webp",
+        "WOA bartender at a refined indoor beverage counter with glassware and chilled bottles"
       ],
       "question": "Do you provide the furniture and full mobile bar?",
       "answer": "This Dallas service is bartending staffing. The host or venue supplies the suitable bar and equipment; any additional requirements must be arranged and confirmed separately."
