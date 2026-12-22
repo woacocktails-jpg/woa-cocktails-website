@@ -5,7 +5,7 @@ import { services, type Lang } from '../i18n/ui';
 import { t, localizePath, stripLocale } from '../i18n/utils';
 import { privateHospitality, privateHospitalityPath } from '../i18n/private-hospitality';
 
-const { lang = 'en', solid = false } = Astro.props as { lang?: Lang; solid?: boolean };
+const { lang = 'en', solid = false, englishOnly = false } = Astro.props as { lang?: Lang; solid?: boolean; englishOnly?: boolean };
 
 const base = stripLocale(Astro.url.pathname);
 const isHome = base === '/';
@@ -63,9 +63,9 @@ const navServices = services.map((s) => ({
     <a href={L('/contact#inquiry-form')}>{t(lang, 'nav.contact')}</a>
   </div>
   <div class="nav-right">
-    <a href={switchHref} class="nav-lang" lang={otherLang} hreflang={otherLang} aria-label={`${languageLabel} · ${switchLabel}`} title={switchLabel}>
+    {!englishOnly && <a href={switchHref} class="nav-lang" lang={otherLang} hreflang={otherLang} aria-label={`${languageLabel} · ${switchLabel}`} title={switchLabel}>
       {languageLabel}
-    </a>
+    </a>}
     {
       !isHome && (
         <a href={L('/')} class="nav-home" aria-label={t(lang, 'nav.home')} title={t(lang, 'nav.home')}>
@@ -122,7 +122,7 @@ const navServices = services.map((s) => ({
     <a href={L('/pricing')}>{t(lang, 'nav.pricing')}</a>
     <a href={L('/about')}>{t(lang, 'nav.about')}</a>
     <a href={L('/contact#inquiry-form')}>{t(lang, 'nav.contact')}</a>
-    <a href={switchHref} class="drawer-lang">{t(lang, 'lang.switchTo')}</a>
+    {!englishOnly && <a href={switchHref} class="drawer-lang">{t(lang, 'lang.switchTo')}</a>}
     <div class="nav-drawer-foot">
       <a href={bookingHref} class="btn btn-solid" data-private-consultation={isPrivate ? 'true' : undefined}>
         {bookingLabel}

@@ -1,0 +1,227 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Pic from './Pic.astro';
+import { expansionPhoto, type ExpansionMarket, type ExpansionService } from '../data/expansion-markets';
+interface Props { market: ExpansionMarket; service: ExpansionService }
+const { market, service } = Astro.props;
+const page = market[service];
+const isClass = service === 'mixology';
+const serviceName = isClass ? 'Mixology classes' : 'Bartending services';
+const title = isClass ? `Mixology Classes & Cocktail Demonstrations in ${market.city} | WOA Cocktails` : `Bartending Services in ${market.city} | WOA Cocktails`;
+const hero = expansionPhoto(...page.hero);
+const quoteHref = `/contact?market=${encodeURIComponent(market.city)}&service=${encodeURIComponent(serviceName)}#inquiry-form`;
+const mailHref = 'mailto:hospitality@woacocktails.com?subject=' + encodeURIComponent(`${market.city} — ${serviceName} inquiry`) + '&body=' + encodeURIComponent(`Hello WOA,\n\nI'm interested in ${serviceName.toLowerCase()} in ${market.city}.\nEvent date:\nVenue/address:\nGuest count:\nEvent type:\n\nThank you!`);
+const siblingHref = isClass ? `/${market.slug}` : `/${market.slug}/mixology-classes`;
+const scope = isClass ? [
+  ['60–90 minutes', 'A focused, instructor-led cocktail demonstration with time for questions.'],
+  ['2–3 cocktails', 'A curated lineup, with zero-proof options available by arrangement.'],
+  ['Shared stations', 'Typically two or three stations and optional participation from selected guests, not one kit per guest.'],
+  ['Founder-led experience', 'Hosted by WOA co-founder Fabio Perez, by advance reservation and subject to confirmation.'],
+] : [
+  ['Professional bartenders', 'A proposed bartender team matched to your guest count, beverage menu and service hours.'],
+  ['A defined service plan', 'We align the schedule, bar service and agreed setup and breakdown responsibilities with your event coordinator.'],
+  ['Your venue’s setup', 'Bartender-only service using a suitable bar, equipment and supplies arranged by the host or venue.'],
+  ['Tailored proposal', 'Staffing, timing, menu requirements and any additional costs are confirmed before you book.'],
+];
+const faq = [
+  [page.question, page.answer],
+  isClass
+    ? ['What does the class include?', 'The experience centers on live cocktail demonstrations, guided tasting, techniques and optional volunteer participation. Ingredients, glassware, equipment, any support staff and applicable travel costs are itemized or clarified in the proposal.']
+    : ['Is alcohol or a mobile bar included?', 'No. This is bartender staffing, not an alcohol or mobile bar package. The host or venue arranges the bar, permitted beverage supply and other supplies as agreed. We confirm the service requirements and applicable venue rules with you.'],
+  isClass
+    ? ['How do I book a date?', 'Send the event date, venue, group size and desired experience in advance. We confirm instructor availability, venue requirements and the final proposal before taking a reservation.']
+    : ['How much does bartending service cost?', 'Share the date, location, guest count, service hours and proposed drink menu. We provide a tailored quote, subject to staffing availability and venue requirements.'],
+];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Service',
+  name: `${serviceName} in ${market.city}`, description: page.subheading,
+  serviceType: isClass ? 'Interactive cocktail demonstration' : 'Event bartending',
+  provider: { '@type': 'Organization', '@id': 'https://www.woacocktails.com/#organization', name: 'WOA Cocktails' },
+  areaServed: { '@type': 'City', name: market.city, containedInPlace: { '@type': 'State', name: market.state } },
+  url: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+<Layout title={title} description={page.subheading + (isClass ? ' Founder-led live cocktail demonstrations, available by advance reservation.' : ' Request a tailored bartender staffing proposal.')} breadcrumbLabel={`${market.city} · ${serviceName}`} shareImage={hero.src} englishOnly solidNav>
+  <main class:list={['expansion-page', `layout-${page.layout}`, `gallery-${page.gallery}`]}>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <section class="market-hero">
+      <div class="wrap market-hero-grid">
+        <div class="market-hero-copy">
+          <h1 class="market-h1">
+            <span class="eyebrow market-service">{serviceName} · {market.city}, {market.state}</span>
+            <span class="display market-headline">{page.headline}</span>
+          </h1>
+          <p class="market-subtitle">{page.subheading}</p>
+          <div class="market-actions">
+            <a href={quoteHref} class="btn btn-solid">Request a proposal <span aria-hidden="true">→</span></a>
+            <a href="#experience" class="link-arrow">Explore the experience</a>
+          </div>
+          <p class="market-note">{isClass ? 'Founder-led · Available by advance reservation' : 'Professional bartender staffing · Subject to availability'}</p>
+        </div>
+        <figure class:list={['market-hero-photo', { 'hero-landscape': hero.src.width > hero.src.height }]} >
+          <Pic src={hero.src} alt={hero.alt} kind={page.layout === 'wide' ? 'hero' : 'half'} priority />
+        </figure>
+      </div>
+    </section>
+
+    <section class="market-intro" id="experience">
+      <div class="wrap market-intro-grid">
+        <h2 class="display market-section-title">{page.section}</h2>
+        <p>{page.intro}</p>
+      </div>
+    </section>
+
+    <section class="market-uses" aria-label={`Experiences in ${market.city}`}>
+      <div class="wrap">
+        <div class="market-card-grid">
+          {page.cards.map(([name, desc, photo, alt]) => (
+            <article class="market-card">
+              <figure><Pic src={expansionPhoto(photo, alt).src} alt={alt} kind={page.gallery === 'feature' ? 'half' : 'card'} /></figure>
+              <div class="market-card-text">
+                <h3>{name}</h3>
+                <p>{desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="market-photo-note">Selected WOA portfolio imagery; actual venue and service setup vary. <a href="/#about">Discover WOA Cocktails.</a></p>
+      </div>
+    </section>
+
+    <section class="market-scope">
+      <div class="wrap">
+        <header class="market-scope-head">
+          <h2 class="display market-section-title">{isClass ? 'What the experience looks like.' : 'What we provide.'}</h2>
+          <p>{isClass ? 'A demonstration-based experience designed around your venue, group and occasion.' : 'A focused professional bartending service using your venue’s existing setup.'}</p>
+        </header>
+        <dl class="market-facts">
+          {scope.map(([label, desc]) => (
+            <div><dt>{label}</dt><dd>{desc}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="market-areas">
+      <div class="wrap market-area-grid">
+        <div>
+          <h2 class="display market-section-title">{market.city} &amp; surrounding areas.</h2>
+          <p>{market.areas}. Event locations, service arrangements and availability are confirmed individually.</p>
+          <a href={siblingHref} class="link-arrow">{isClass ? `Explore bartending in ${market.city}` : `Explore mixology classes in ${market.city}`} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="market-faq">
+          <h2 class="market-faq-title">Frequently asked questions</h2>
+          {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="market-bottom">
+      <div class="wrap">
+        <h2 class="display market-section-title">Let's plan your {isClass ? 'experience' : 'event'}.</h2>
+        <p>Tell us your date, venue and guest count. We'll confirm availability and prepare a proposal for your {market.city} {isClass ? 'mixology experience' : 'event'}.</p>
+        <div class="market-actions">
+          <a href={quoteHref} class="btn btn-solid">Request a proposal</a>
+          <a href={mailHref} class="btn btn-ghost">Email our team</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+<style>
+  .expansion-page { overflow: hidden; }
+  .market-hero { padding: clamp(110px, 10vw, 155px) 0 64px; border-bottom: 1px solid var(--line); }
+  .market-hero-grid { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 6vw, 100px); }
+  .market-hero-copy { min-width: 0; }
+  .market-h1 { margin: 0; font-weight: 300; }
+  .market-service { display: block; line-height: 1.6; margin-bottom: 26px; letter-spacing: .22em; }
+  .market-headline { display: block; font-size: clamp(52px, 6.1vw, 96px); line-height: .98; letter-spacing: -.025em; text-wrap: balance; }
+  .market-subtitle { font-size: clamp(17px, 1.5vw, 22px); color: var(--fg-dim); max-width: 45ch; margin: 24px 0 31px; line-height: 1.5; }
+  .market-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 25px; }
+  .market-note { color: var(--fg-mute); font-size: 13px; margin: 21px 0 0; }
+  .market-hero-photo, .market-card figure { margin: 0; overflow: hidden; background: var(--surface); }
+  .market-hero-photo { aspect-ratio: 4 / 4.2; max-height: 700px; }
+  .market-hero-photo :global(img), .market-card figure :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .layout-reverse .market-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+  .layout-reverse .market-hero-photo { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 4.6; }
+  .layout-reverse .market-hero-copy { grid-column: 2; grid-row: 1; }
+  .expansion-page:not(.layout-wide) .market-hero-photo.hero-landscape { aspect-ratio: 4 / 3; }
+  .layout-wide .market-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .layout-wide .market-hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 1000px; margin: auto; }
+  .layout-wide .market-service { margin-bottom: 20px; }
+  .layout-wide .market-headline { font-size: clamp(56px, 7.2vw, 108px); }
+  .layout-wide .market-subtitle { max-width: 60ch; }
+  .layout-wide .market-actions { justify-content: center; }
+  .layout-wide .market-hero-photo { aspect-ratio: 2.15 / 1; max-height: 610px; }
+  .market-intro { padding: clamp(58px, 7vw, 112px) 0 38px; scroll-margin-top: 100px; }
+  .market-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(48px, 8vw, 140px); align-items: center; }
+  .market-section-title { font-size: clamp(39px, 4.7vw, 69px); line-height: 1.03; margin: 0; text-wrap: balance; }
+  .market-intro p, .market-scope-head p, .market-areas p, .market-bottom p { font-size: clamp(16px, 1.3vw, 19px); color: var(--fg-dim); line-height: 1.7; margin: 0; }
+  .market-uses { padding: 0 0 clamp(52px, 7vw, 100px); }
+  .market-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.3vw, 36px); }
+  .market-card figure { aspect-ratio: 3 / 2; }
+  .market-card-text { padding: 20px 0 15px; }
+  .market-card h3 { font-family: var(--display); font-size: clamp(27px, 2.5vw, 40px); font-weight: 400; line-height: 1.05; margin: 0 0 12px; }
+  .market-card p { color: var(--fg-dim); font-size: 16px; line-height: 1.6; margin: 0; max-width: 43ch; }
+  .gallery-feature .market-card-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .gallery-feature .market-card:first-child { grid-row: span 2; }
+  .gallery-feature .market-card:first-child figure { aspect-ratio: 1.3; }
+  .gallery-feature .market-card:not(:first-child) { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+  .gallery-feature .market-card:not(:first-child) figure { aspect-ratio: 1; }
+  .gallery-feature .market-card:not(:first-child) .market-card-text { padding: 8px 0; }
+  .gallery-strip .market-card:nth-child(2) { margin-top: 42px; }
+  .gallery-strip .market-card:nth-child(3) { margin-top: 84px; }
+  .gallery-strip .market-card figure { aspect-ratio: 4 / 4.5; }
+  .market-photo-note a { text-decoration: underline; text-underline-offset: 3px; }
+  .market-photo-note { font-size: 12px; color: var(--fg-mute); margin: 14px 0 0; }
+  .market-scope { padding: clamp(50px, 7vw, 96px) 0; background: var(--surface); border-block: 1px solid var(--line); }
+  .market-scope-head { display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; gap: 24px; margin-bottom: 42px; }
+  .market-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 0; }
+  .market-facts div { border-top: 1px solid var(--line-strong); padding-top: 20px; }
+  .market-facts dt { font-family: var(--display); color: var(--fg); font-size: clamp(25px, 2.3vw, 34px); line-height: 1.12; margin-bottom: 12px; }
+  .market-facts dd { color: var(--fg-dim); font-size: 15px; line-height: 1.65; margin: 0; }
+  .market-areas { padding: clamp(60px, 8vw, 110px) 0; }
+  .market-area-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 100px); }
+  .market-area-grid > div:first-child p { margin: 22px 0; max-width: 46ch; }
+  .market-faq-title { font: 400 22px var(--display); margin: 0 0 18px; }
+  .market-faq details { border-top: 1px solid var(--line-strong); padding: 18px 0; }
+  .market-faq details:last-child { border-bottom: 1px solid var(--line-strong); }
+  .market-faq summary { cursor: pointer; font-size: 16px; line-height: 1.4; color: var(--fg); }
+  .market-faq p { font-size: 15px; margin: 14px 0 0; }
+  .market-bottom { padding: clamp(56px, 7vw, 96px) 0; background: var(--petrol); border-top: 1px solid var(--line); }
+  .market-bottom .wrap { text-align: center; }
+  .market-bottom p { margin: 20px auto 28px; max-width: 62ch; }
+  .market-bottom .market-actions { justify-content: center; }
+  .market-actions a:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+  @media(max-width: 1020px) {
+    .market-hero-grid, .layout-reverse .market-hero-grid { gap: 35px; }
+    .market-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery-feature .market-card:not(:first-child) { grid-template-columns: 1fr; gap: 0; }
+    .gallery-feature .market-card:not(:first-child) figure { aspect-ratio: 2 / 1; }
+    .market-card h3 { font-size: 29px; }
+  }
+  @media(max-width: 720px) {
+    .market-hero { padding-top: 100px; padding-bottom: 36px; }
+    .market-hero-grid, .layout-reverse .market-hero-grid, .market-intro-grid, .market-scope-head, .market-area-grid, .market-card-grid, .gallery-feature .market-card-grid { grid-template-columns: 1fr; gap: 30px; }
+    .layout-reverse .market-hero-photo, .layout-reverse .market-hero-copy { grid-row: auto; grid-column: auto; }
+    .market-headline, .layout-wide .market-headline { font-size: clamp(49px, 12vw, 73px); }
+    .market-service { margin-bottom: 16px; }
+    .market-subtitle { margin: 20px 0 25px; }
+    .market-hero-photo, .layout-wide .market-hero-photo, .layout-reverse .market-hero-photo { aspect-ratio: 4 / 3.6; max-height: 440px; }
+    .expansion-page:not(.layout-wide) .market-hero-photo.hero-landscape { aspect-ratio: 4 / 3; }
+    .market-intro { padding-bottom: 30px; }
+    .market-card figure, .gallery-strip .market-card figure { aspect-ratio: 4 / 3; }
+    .gallery-feature .market-card:first-child { grid-row: auto; }
+    .gallery-feature .market-card:not(:first-child) { display: block; border: 0; padding: 0; }
+    .gallery-feature .market-card:not(:first-child) figure { aspect-ratio: 4 / 3; }
+    .gallery-feature .market-card:not(:first-child) .market-card-text { padding: 20px 0 15px; }
+    .gallery-strip .market-card:nth-child(n) { margin-top: 0; }
+    .market-facts { gap: 22px 18px; }
+    .market-actions { gap: 18px; }
+    .market-actions .btn { letter-spacing: .17em; }
+  }
+  @media(max-width: 375px) {
+    .market-facts { grid-template-columns: 1fr; }
+    .market-headline, .layout-wide .market-headline { font-size: 46px; }
+  }
+</style>
